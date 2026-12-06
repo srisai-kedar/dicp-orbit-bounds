@@ -45,11 +45,11 @@ ablations: ["no drag term", "fixed eps (beta = 0)", "no Mondrian groups", "no AC
 secondary_levels: [0.05, 0.01]
 
 lock:
-  git_commit: null
-  config_sha256: null
-  silver_sha256: null
-  gold_sha256: null
-  locked_on: null
+  git_commit: "2f8599f62c6b4cac7fa988e460cb43f09d12dc4f"
+  config_sha256: "52ed8180aaa61e4dc00646a7568012d9a7fbd7f0b643bc050bad2f080c1c37a5"
+  silver_sha256: "c70ec574bea55df0291820f7e30c417eefd9296f507d548c0ab97c48629ae86e"
+  gold_sha256: "c3b46f31e76b22d1e1aa2b730e9c94c9a2c5f6304343f9773b8704fc9b171e10"
+  locked_on: "2026-12-06 (before any method was run on real data)"
 
 amendments:
   - id: A1
