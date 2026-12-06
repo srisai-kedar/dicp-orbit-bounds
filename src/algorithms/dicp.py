@@ -1,0 +1,119 @@
+"""DI-CP: drag-invariant conformal prediction for TLE/SGP4 orbit-prediction errors.
+
+Normalised score  r = max_c |e_c| / z_c(tau, x),  c in {R, S, W}
+  z_S = s0_S + s1_S tau + (3/4) n eps(Kp) |adot_hat| tau^2
+  z_R = s0_R + s1_R tau + eps(Kp) |adot_hat| tau
+  z_W = s0_W + s1_W tau
+eps(Kp) = eps0 (1 + beta max(Kp - 3, 0)).  Region: box  e_c in [-q z_c, q z_c].
+
+Derivation of the drag terms (near-circular orbit): adot = -B rho sqrt(mu a); a fractional error eps in the
+drag rate gives delta_a(tau) = eps |adot| tau and delta_n = -(3/2)(n/a) delta_a, hence an along-track
+error a * integral(delta_n) = (3/4) n eps |adot| tau^2.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
+
+from .conformal import aci_online, conformal_quantile, group_keys, lookup, mondrian_quantiles
+
+DAY = 86400.0
+AXES = ("e_R", "e_S", "e_W")
+
+
+class DragNormalizer:
+    def __init__(self, eps0=0.15, beta=0.30, use_drag=True, use_kp=True, floor=50.0):
+        self.eps0, self.beta = eps0, beta
+        self.use_drag, self.use_kp, self.floor = use_drag, use_kp, floor
+        self.s = {"R": (100.0, 0.0), "S": (500.0, 0.0), "W": (100.0, 0.0)}
+
+    def eps(self, df):
+        if not self.use_kp or "kp_now" not in df or df.kp_now.isna().all():
+            return np.full(len(df), self.eps0)
+        kp = df.kp_now.fillna(3.0).to_numpy()
+        return self.eps0 * (1.0 + self.beta * np.maximum(kp - 3.0, 0.0))
+
+    def drag_terms(self, df):
+        tau = df.tau.to_numpy() * DAY
+        if not self.use_drag:
+            return np.zeros(len(df)), np.zeros(len(df))
+        ad = np.abs(df.adot_hat.to_numpy())
+        e = self.eps(df)
+        return e * ad * tau, 0.75 * df.n.to_numpy() * e * ad * tau ** 2
+
+    def z(self, df):
+        tau = df.tau.to_numpy() * DAY
+        dR, dS = self.drag_terms(df)
+        zR = self.s["R"][0] + self.s["R"][1] * tau + dR
+        zS = self.s["S"][0] + self.s["S"][1] * tau + dS
+        zW = self.s["W"][0] + self.s["W"][1] * tau
+        return np.maximum(np.stack([zR, zS, zW], 1), self.floor)
+
+    def fit_floors(self, dev: pd.DataFrame):
+        """Fit s0, s1 per axis on DEVELOPMENT data only: least squares in log space, drag term fixed."""
+        tau = dev.tau.to_numpy() * DAY
+        dR, dS = self.drag_terms(dev)
+        drag = {"R": dR, "S": dS, "W": np.zeros(len(dev))}
+        for ax, col in zip("RSW", AXES):
+            y = np.log(np.abs(dev[col].to_numpy()) + 1.0) + 0.6352   # E log|Z| = -0.6352 for Z~N(0,1)
+
+            def loss(p):
+                z = np.exp(p[0]) + np.exp(p[1]) * tau + drag[ax]
+                return np.mean((y - np.log(z)) ** 2)
+
+            res = minimize(loss, x0=[np.log(300.0), np.log(1e-3)], method="Nelder-Mead",
+                           options={"maxiter": 2000, "xatol": 1e-4, "fatol": 1e-8})
+            self.s[ax] = (float(np.exp(res.x[0])), float(np.exp(res.x[1])))
+        return self
+
+
+class DICP:
+    """Full method: physics normaliser + Mondrian groups + causal ACI (each switchable for ablation)."""
+
+    name = "DI-CP"
+
+    def __init__(self, cfg, use_drag=True, use_kp=True, use_groups=True, use_aci=True, name=None):
+        n = cfg["normalizer"]
+        self.cfg = cfg
+        self.norm = DragNormalizer(n["eps0"], n["beta"] if use_kp else 0.0, use_drag, use_kp, n["c_floor_m"])
+        self.use_groups, self.use_aci = use_groups, use_aci
+        if name:
+            self.name = name
+
+    def scores(self, df):
+        z = self.norm.z(df)
+        e = np.abs(df[list(AXES)].to_numpy())
+        return (e / z).max(1), z
+
+    def fit(self, dev, cal, alpha):
+        self.norm.fit_floors(dev)
+        self.alpha = alpha
+        s, _ = self.scores(cal)
+        self.cal_s = s
+        self.cal_k = group_keys(cal, self.cfg) if self.use_groups else np.zeros(len(cal), int)
+        fb = group_keys(cal, self.cfg, use_alt=False) if self.use_groups else None
+        self.q, self.qglob = mondrian_quantiles(s, self.cal_k, alpha, self.cfg["groups"]["min_group_cal"], fb)
+        return self
+
+    def predict(self, test):
+        s, z = self.scores(test)
+        keys = group_keys(test, self.cfg) if self.use_groups else np.zeros(len(test), int)
+        if self.use_aci:
+            q = aci_online(s, keys, test.t_k.to_numpy(), (test.t_k + test.tau).to_numpy(),
+                           self.cal_s, self.cal_k, self.alpha, self.cfg["aci"]["gamma"], self.cfg["aci"]["window"])
+        else:
+            q = lookup(self.q, keys, self.qglob)
+        half = q[:, None] * z
+        return box_result(test, half)
+
+
+def box_result(test, half, lo=None, hi=None):
+    e = test[list(AXES)].to_numpy()
+    if lo is None:
+        lo, hi = -half, half
+    covered = np.all((e >= lo) & (e <= hi), axis=1)
+    width = hi - lo
+    return {"covered": covered, "covered_S": (e[:, 1] >= lo[:, 1]) & (e[:, 1] <= hi[:, 1]),
+            "width_S": width[:, 1], "lo_S": lo[:, 1], "hi_S": hi[:, 1],
+            "log_volume": np.sum(np.log(np.maximum(width, 1e-9)), axis=1), "region": "box"}

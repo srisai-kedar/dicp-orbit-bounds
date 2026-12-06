@@ -1,0 +1,54 @@
+# DI-CP analysis plan. Written 2026-12-06 BEFORE any real data was downloaded.
+# Lock procedure: before the confirmatory run, record the git commit hash and the sha256 of
+# configs/default.yaml and of the processed datasets in this file (section `lock`). Any later
+# change is a dated amendment below; amendments never delete earlier text.
+
+study: "DI-CP: drag-invariant conformal bounds for TLE/SGP4 LEO orbit prediction"
+
+data:
+  silver: "Space-Track gp_history 2023-01-01..2025-07-07; ~450 LEO objects (RCS LARGE, ecc < 0.01,
+           rocket bodies and debris first), stratified by altitude <450 / 450-600 / 600-900 km;
+           truth = SGP4 state of a later TLE of the same object at its own epoch"
+  gold: "TU Graz ITSG reduced-dynamic orbits (Swarm A/B/C, GRACE-FO 1/2, TerraSAR-X, TanDEM-X, Sentinel-3A)"
+  exclusions: "objects with < 50 TLEs; prediction windows spanning a flagged manoeuvre/outlier step;
+               SGP4 error codes != 0"
+  known_bias: "object list drawn from the current catalogue (survivor bias: objects that re-entered
+               during 2023-2025 are missing)"
+
+splits:
+  development_and_calibration: "prediction epochs before 2024-04-01"
+  test: "prediction epochs 2024-04-01 .. 2025-06-30 (contains the 10-11 May 2024 G5 and 10-11 Oct 2024 G4 storms)"
+  objects: "per seed (0-4): 20 % DEV, 40 % CAL, 40 % TEST objects, disjoint"
+  gold: "gold satellites are never in DEV/CAL of the silver study; gold analysis calibrates on gold data before
+         2024-04-01 and tests after, unit of inference = ISO week x satellite"
+
+development_only:
+  - "s0, s1 floors are fitted on DEV objects/epochs only (Nelder-Mead, log-space)"
+  - "eps0 = 0.15 and beta = 0.30 are priors fixed now; they are not tuned"
+  - "any design change made after looking at DEV results is logged below before the confirmatory run"
+
+endpoints:
+  validity_bar: "marginal joint coverage >= 88 % AND worst-group coverage >= 80 % over horizon band,
+                 altitude band and space-weather regime (quiet / active Kp>=4 / storm Kp>=5 within the window)"
+  primary_H1: "DI-CP meets the validity bar on the silver TEST set for all 5 seeds (alpha = 0.10)"
+  primary_H2: "storm-window interval score: per-object mean along-track Winkler score restricted to prediction
+               windows with max Kp >= 5 (a proper score, so over-wide intervals are penalised) is lower for DI-CP
+               than for each comparator (Lookup-Cov, ML-Var (GP), CGKF, CQR, Group-SCP, ACI); two-sided sign-flip
+               test on per-object differences averaged over seeds, 1e5 draws, Holm over the 6 comparators,
+               claim if p_Holm < 0.05. Storm-window joint coverage is reported alongside."
+  secondary_H3: "along-track Winkler score vs comparators that themselves meet the validity bar; same test"
+  mechanism: "Kolmogorov-Smirnov distance between quiet and storm test-score distributions: DI-CP normalised
+              score vs globally standardised raw score (Proposition: physics normalisation shrinks it)"
+  gold_replication: "H1 and H2 repeated on gold data (exploratory if fewer than 20 storm-window weeks)"
+
+ablations: ["no drag term", "fixed eps (beta = 0)", "no Mondrian groups", "no ACI (static)"]
+secondary_levels: [0.05, 0.01]
+
+lock:
+  git_commit: null
+  config_sha256: null
+  silver_sha256: null
+  gold_sha256: null
+  locked_on: null
+
+amendments: []

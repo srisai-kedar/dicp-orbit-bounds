@@ -1,0 +1,51 @@
+# DI-CP: Drag-Invariant Conformal bounds for TLE-based LEO orbit prediction.
+# Every constant below is fixed a priori or estimated on the DEVELOPMENT split only.
+# Changing any value after confirmatory scoring requires a dated amendment in
+# configs/analysis_plan.yaml.
+
+seed_list: [0, 1, 2, 3, 4]
+alpha: 0.10                 # primary target: 90 % joint (R,S,W) box coverage
+alpha_secondary: [0.05, 0.01]
+
+horizons_days: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 7.0]   # bin edges used for horizon features / groups
+max_horizon_days: 7.0
+min_horizon_days: 0.05
+
+data:
+  # silver truth: SGP4(TLE_k, t_j) vs SGP4(TLE_j, t_j) for a later TLE j of the same object
+  silver_max_pairs_per_tle: 12
+  decay_window_days: 3.0     # past TLEs used to estimate the decay rate at t_k (no look-ahead)
+  decay_min_tles: 3
+  kp_lookback_hours: 24      # Kp feature = max Kp over the 24 h before t_k
+  maneuver_dn_sigma: 6.0     # flag TLE pairs whose mean-motion jump exceeds this many robust sigmas
+  storm_kp: 5.0              # a prediction window is "storm" if max Kp over [t_k, t_k+tau] >= 5 (evaluation label only)
+  active_kp: 4.0
+
+groups:                      # Mondrian partition (quantities known at prediction time)
+  horizon_edges_days: [0.0, 1.0, 3.0, 7.01]
+  altitude_edges_km: [0.0, 450.0, 600.0, 2000.0]
+  min_group_cal: 200         # fall back to horizon-only key if a group has fewer calibration points
+
+normalizer:
+  # z_S(tau) = s0_S + s1_S*tau + 0.75 * n * eps(Kp) * |adot_hat| * tau^2   (along-track)
+  # z_R(tau) = s0_R + eps(Kp) * |adot_hat| * tau                         (radial)
+  # z_W(tau) = s0_W + s1_W*tau                                            (cross-track)
+  # eps(Kp) = eps0 * (1 + beta * max(Kp - 3, 0)) : fractional drag-rate error.
+  # eps0, beta are PRIORS (literature-level thermospheric density model error, ~15 % quiet),
+  # not fitted. s0_*, s1_* are fitted on the development split only, then frozen.
+  eps0: 0.15
+  beta: 0.30
+  c_floor_m: 50.0
+
+aci:
+  gamma: 0.005               # ACI step size (Gibbs & Candes 2021), fixed a priori
+  window: 2000               # rolling window of most recent normalized scores per group
+
+cqr:
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+
+gp_variance:
+  n_train: 3000              # Moody-Axelrad style: GP trained on a small subsample
+  length_scale_init: 1.0
