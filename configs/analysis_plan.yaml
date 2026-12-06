@@ -51,4 +51,31 @@ lock:
   gold_sha256: null
   locked_on: null
 
-amendments: []
+amendments:
+  - id: A1
+    date: "2026-12-06"
+    written_before_any_real_data_method_run: true
+    reason: "Space-Track account not available. Element sets now come from the public SpaceTrack-TimeSeries
+             dataset (Figshare 10.6084/m9.figshare.29067764.v1, TLE/full_data), which only spans
+             2024-04-28..2025-03-31 and holds ~1 element set per object per day (daily snapshots).
+             TerraSAR-X and TanDEM-X have no TU Graz orbits after 2017."
+    data:
+      silver: "447 objects chosen by tools/convert_stts.py (seed 2027): 14.0-16.2 rev/day, median ecc < 0.01,
+               coverage 2024-05-05..2025-03-01 with >= 250 element sets, constellations excluded by name;
+               per altitude band (<450 / 450-600 / 600-900 km) up to 60 rocket bodies, 50 debris, 40 payloads,
+               topped up in that order to 150 (the <450 band has only 147 candidates). Records rebuilt as TLEs
+               with sgp4init; round-trip position difference <= 3.3 m at 1 day (convert_log.json)."
+      gold: "Swarm A/B/C, GRACE-FO 1/2, Sentinel-3A; TU Graz orbits thinned to 60 s (tools/thin_orbit.py);
+             5 of 2196 satellite-days absent upstream."
+      known_bias: "unchanged; additionally the daily-snapshot cadence lowers the number of short-horizon pairs"
+    splits:
+      primary: "DEV/CAL: prediction epoch >= data start and LABEL time (t_k + tau) < 2024-10-01 (contains the
+                May 2024 Kp 9 and Aug 2024 Kp 8 storms). TEST: prediction epochs 2024-10-01..2025-03-31
+                (contains the 10-11 Oct 2024 Kp 8.7 and 1 Jan 2025 Kp 8.0 storms). Objects 20/40/40 per seed as
+                before. Every calibration label is observed before the first test prediction."
+      gold: "time-only split on the 6 gold satellites: DEV = first half of the calibration window by label time,
+             CAL = second half (labels < 2024-10-01), TEST = epochs from 2024-10-01; unit = ISO week x satellite"
+      sensitivity_S1: "reversed time (non-causal, reported as sensitivity only): CAL label times in
+                       [2024-10-01, 2025-03-31], TEST epochs 2024-05-01..2024-09-24 (puts the May 2024 storm in
+                       TEST); same object split"
+    endpoints: "H1, H2, H3, mechanism, ablations, secondary alpha levels unchanged; they apply to the primary split"

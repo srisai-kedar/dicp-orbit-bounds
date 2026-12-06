@@ -53,27 +53,38 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
     ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--cal-end", required=True, help="ISO date; DEV/CAL epochs strictly before")
+    ap.add_argument("--cal-start", default=None, help="ISO date; DEV/CAL prediction epochs on/after")
+    ap.add_argument("--cal-end", required=True, help="ISO date; DEV/CAL LABEL times (t_k + tau) strictly before")
     ap.add_argument("--test-start", required=True, help="ISO date; TEST epochs on/after")
     ap.add_argument("--test-end", default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-gp", action="store_true")
     ap.add_argument("--max-cal", type=int, default=200_000)
     ap.add_argument("--label", default="")
+    ap.add_argument("--time-only-split", action="store_true",
+                    help="gold mode: all objects in every split; DEV = first half of the calibration window by "
+                         "label time, CAL = second half")
+    ap.add_argument("--unit-col", default="norad", help="unit of inference for per-unit tests")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(args.config))
     df = pd.read_parquet(args.data) if args.data.endswith(".parquet") else pd.read_csv(args.data)
     df = df.dropna(subset=["e_R", "e_S", "e_W", "adot_hat", "alt_km"]).reset_index(drop=True)
+    if args.unit_col == "week_sat" and "week_sat" not in df:
+        wk = pd.to_datetime(df.t_k - 2440587.5, unit="D").dt.isocalendar()
+        df["week_sat"] = df.get("gold_sat", df.norad).astype(str) + "|" + wk.year.astype(str) + "-W" + wk.week.astype(str).str.zfill(2)
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     meta = {"data": args.data, "data_sha256": hashlib.sha256(open(args.data, "rb").read()).hexdigest(),
             "config_sha256": hashlib.sha256(open(args.config, "rb").read()).hexdigest(),
-            "cal_end": args.cal_end, "test_start": args.test_start, "test_end": args.test_end,
+            "cal_start": args.cal_start, "cal_end": args.cal_end, "time_only_split": args.time_only_split,
+            "unit_col": args.unit_col, "test_start": args.test_start, "test_end": args.test_end,
             "label": args.label, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     json.dump(meta, open(out / "meta.json", "w"), indent=2)
 
     objs = np.sort(df.norad.unique())
     t_cal, t_test = jd(args.cal_end), jd(args.test_start)
+    t_cal0 = jd(args.cal_start) if args.cal_start else -np.inf
+    t_label = df.t_k + df.tau
     t_end = jd(args.test_end) if args.test_end else np.inf
     summaries, units, samples = [], [], {}
     for seed in cfg["seed_list"]:
@@ -81,9 +92,15 @@ def main():
         perm = rng.permutation(objs)
         nd, nc = int(0.2 * len(objs)), int(0.4 * len(objs))
         dev_o, cal_o, test_o = perm[:nd], perm[nd:nd + nc], perm[nd + nc:]
-        early = df.t_k < t_cal
-        dev = df[df.norad.isin(dev_o) & early]
-        cal = df[df.norad.isin(cal_o) & early]
+        early = (df.t_k >= t_cal0) & (t_label < t_cal)
+        if args.time_only_split:
+            dev_o = cal_o = test_o = objs
+            mid = 0.5 * (max(t_cal0, float(df.t_k.min())) + t_cal)
+            dev = df[early & (t_label < mid)]
+            cal = df[early & (df.t_k >= mid)]
+        else:
+            dev = df[df.norad.isin(dev_o) & early]
+            cal = df[df.norad.isin(cal_o) & early]
         if len(cal) > args.max_cal:
             cal = cal.sample(args.max_cal, random_state=seed)
         test = df[df.norad.isin(test_o) & (df.t_k >= t_test) & (df.t_k < t_end)].reset_index(drop=True)
@@ -101,7 +118,7 @@ def main():
                 summaries.append(s)
                 if seed == cfg["seed_list"][0] and alpha == cfg["alpha"]:
                     samples[m.name] = res
-                u = per_unit(test, res, alpha).reset_index()
+                u = per_unit(test, res, alpha, unit_col=args.unit_col).reset_index()
                 u["method"], u["seed"], u["alpha"] = m.name, seed, alpha
                 units.append(u)
                 print(f"  a={alpha:.2f} {m.name:22s} cov={s['coverage']:.3f} worst={s['worst_group_coverage']:.3f} "
