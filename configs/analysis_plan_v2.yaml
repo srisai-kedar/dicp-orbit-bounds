@@ -92,3 +92,17 @@ amendments:
       (iv) DISCLOSURE: one smoke test of the pipeline (baseline Lookup|static, gold, alpha 0.10) was run on the
       confirmatory gold test set to verify that the runner executes (coverage 0.919); no decision depended on it.
       Input digests: confirmatory/processed_sha256.txt.
+  - id: B2
+    date: "2026-12-07, after the gold confirmatory results were known, before any silver confirmatory result was computed"
+    text: >
+      (i) The silver confirmatory arm is run with a reduced method list (DICP+bal|static, DICP|static,
+      DICP-nodrag+bal|static, DICP+bal|rolling, Lookup+bal|static, KpLookup+bal|rolling) because the rolling/online
+      trackers take ~3 h per seed on 6 M test rows; the full panel was run on gold only. (ii) The CQR, GP-variance and
+      conformal-Mahalanobis comparators listed in the plan were NOT run in the confirmatory study (they were not ported to
+      the v2 framework); this is a deviation from plan v2. (iii) H3's Holm family is all valid panel members of the
+      gold run, which include DI-CP's own ablations (13 tests); a baseline-only family is also reported.
+      (iv) After an independent review, a post-hoc robustness analysis (per-satellite and per-horizon volume ratios,
+      satellite-resampled bootstrap, arithmetic-mean volume; evaluation/conf_robust.py) was added; it is exploratory.
+      (v) The 'zenodo_doi' field above was filled after the deposit, so the repository plan differs from the deposited one
+      by that field and by this amendment block; the deposited archive is dicp_preregistration_v2.zip
+      (sha256 67f7633f37cd6d7c561605fb2dc356507e5b743dd801aba21c458cf2e35c544b).
