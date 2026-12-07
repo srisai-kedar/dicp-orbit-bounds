@@ -163,8 +163,12 @@ class CQR:
     def fit(self, dev, cal, alpha):
         self.alpha = alpha
         rng = np.random.default_rng(self.seed)
-        perm = rng.permutation(len(cal))
-        tr, ca = cal.iloc[perm[: len(cal) // 2]], cal.iloc[perm[len(cal) // 2:]]
+        # amendment A3 (bug fix): split the calibration set by OBJECT, not by row. A row split puts the same
+        # objects (and the same TLEs) in both halves, so the conformal half is not exchangeable with new objects.
+        objs = rng.permutation(np.unique(cal.norad.to_numpy()))
+        tr_o = set(objs[: len(objs) // 2].tolist())
+        in_tr = cal.norad.isin(tr_o).to_numpy()
+        tr, ca = cal[in_tr], cal[~in_tr]
         X = features(tr)
         c = self.cfg["cqr"]
         self.models = []

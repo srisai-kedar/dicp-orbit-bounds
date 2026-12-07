@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--time-only-split", action="store_true",
                     help="gold mode: all objects in every split; DEV = first half of the calibration window by "
                          "label time, CAL = second half")
+    ap.add_argument("--only", default=None, help="comma-separated method names to run (others skipped)")
     ap.add_argument("--unit-col", default="norad", help="unit of inference for per-unit tests")
     args = ap.parse_args()
 
@@ -111,6 +112,8 @@ def main():
         print(f"seed {seed}: dev {len(dev)}  cal {len(cal)}  test {len(test)}", flush=True)
         for alpha in [cfg["alpha"]] + cfg["alpha_secondary"]:
             for m in methods(cfg, seed, include_gp=not args.no_gp):
+                if args.only and m.name not in args.only.split(","):
+                    continue
                 if hasattr(m, "history"):
                     m.history = df   # causal per-object scale only reads labels observed before each forecast
                 t0 = time.time()

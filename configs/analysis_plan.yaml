@@ -113,3 +113,15 @@ amendments:
       silver_sha256: "c70ec574bea55df0291820f7e30c417eefd9296f507d548c0ab97c48629ae86e"
       gold_sha256: "c3b46f31e76b22d1e1aa2b730e9c94c9a2c5f6304343f9773b8704fc9b171e10"
       locked_on: "2026-12-07, before the A2 confirmatory run"
+  - id: A3
+    date: "2026-12-07"
+    status: "COMPARATOR BUG FIX during the A2 confirmatory run - disclosed"
+    finding: "In the A2 run, seed-0 TEST CQR coverage was 0.657 at alpha = 0.10. A check restricted to the
+              calibration period (experiments/dev_selection/cqr_check.py; held-out objects, labels < 2024-10-01)
+              gave 0.726, which is impossible for correctly implemented split CQR on exchangeable units."
+    cause: "CQR split its calibration set into training and conformal halves by row, so the same objects and
+            TLEs appeared in both halves."
+    fix: "Split by object (seeded). Same check after the fix: 0.896. CQR is re-run alone for all seeds and
+          alpha levels (results/primary_A2_cqrfix) and its rows replace the buggy ones; the buggy rows are kept
+          in results/primary_A2 for the record. No other method is affected (DI-CP and the other conformal
+          comparators already calibrate on whole objects)."
