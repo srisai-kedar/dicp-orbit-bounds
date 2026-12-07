@@ -106,11 +106,11 @@ def figures(run, out, tag):
         ax[1].plot(xc[w.index], w.values, color=c, marker=mk, ls=ls, lw=1.2, ms=3)
     ax[0].axhline(90, color="#888888", lw=0.6)
     ax[0].set(xscale="log", xlabel="horizon (days)", ylabel="joint coverage (%)")
-    ax[1].set(xscale="log", yscale="log", xlabel="horizon (days)", ylabel="median along-track width (km)")
+    ax[1].set(xscale="log", yscale="log", xlabel="horizon (days)", ylabel="median along-track\nwidth (km)")
     for a in ax:
         a.grid(True, which="major")
     fig.legend(*ax[0].get_legend_handles_labels(), loc="upper center", ncol=3, fontsize=6,
-               bbox_to_anchor=(0.5, 1.18))
+               bbox_to_anchor=(0.5, 1.22))
     if tag:
         fig.suptitle(f"{tag} DATA - NOT RESULTS", color="#B00020", fontsize=7, y=1.3)
     for ext in ("pdf", "png"):

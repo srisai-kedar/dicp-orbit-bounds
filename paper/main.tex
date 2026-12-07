@@ -1,0 +1,261 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\input{numbers.tex}
+% Fallbacks so the draft compiles before the S1 run finishes (replaced by numbers.tex once S1 is logged).
+\providecommand{\SoneCov}{??}\providecommand{\SoneWorst}{??}\providecommand{\SoneStormCov}{??}
+\providecommand{\SoneGainLookup}{??}\providecommand{\SonePLookup}{??}
+\providecommand{\SoneStormMedDICP}{??}\providecommand{\SoneStormMedLookup}{??}
+
+\begin{document}
+
+\title{Storm-Robust Prediction Regions for TLE Orbit Forecasts via Drag-Normalized Conformal Prediction}
+
+\author{\IEEEauthorblockN{Author Name(s)}
+\IEEEauthorblockA{Affiliation, City, Country\\ email@domain}}
+
+\maketitle
+
+\begin{abstract}
+Two-line elements (TLEs) remain the only orbit information available for most of the low-Earth-orbit (LEO)
+catalogue, yet they carry no covariance, and their errors grow fastest exactly when it matters: during geomagnetic
+storms, when thermospheric density, drag and conjunction workloads all spike. We propose DI-CP, a
+drag-normalized conformal predictor that wraps SGP4 forecasts in radial/along-track/cross-track prediction boxes.
+A first-order drag-perturbation normalizer, driven by each object's own recent semi-major-axis decay and the
+current $K_p$, makes forecast errors approximately scale-invariant across space-weather regimes, and a Mondrian,
+rolling-buffer calibration step handles residual drift without the wind-up that adaptive conformal inference
+suffers under delayed labels. In a pre-registered study of \NobjSilver{} LEO objects through the 2024--25 solar
+maximum (G4--G5 storms), DI-CP met its validity bar on all five seeds (joint coverage \DICPcov\%, worst
+regime/horizon/altitude group $\ge$\DICPworstMin\% at a 90\% target), while learned-variance and quantile-regression
+baselines under-covered by \UnderMin--\UnderMax{} points. Against precise TU Graz orbits, DI-CP's storm-window interval score was
+\GoldGainMin--\GoldGainMax\% lower than every comparator that held coverage ($p_\mathrm{Holm}\le\GoldPMax$).
+Against TLE-derived truth, it was \StormMedRed\% sharper for the median object but not for the mean, which is
+dominated by fast-decaying debris; we report this pre-registered null alongside the positive results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+space situational awareness, two-line elements, SGP4, conformal prediction, geomagnetic storms, uncertainty quantification
+\end{IEEEkeywords}
+
+\section{Introduction}
+Collision screening, sensor tasking and re-entry monitoring for most LEO objects still run on TLEs propagated
+with SGP4~\cite{hoots1980,vallado2006}. TLEs ship without covariance; operators either assume a static error
+table~\cite{flohrer2008} or fit a learned error model~\cite{moody2026,ma2025}. Both break down in the regime
+that matters most. During the 10--11 May 2024 Gannon storm, $A_p$ was poorly forecast even one day ahead and
+forecast position errors grew to several kilometres within a day~\cite{parker2024}, i.e., the error
+distribution shifts precisely when the stakes rise. An uncertainty bound that is calibrated on quiet days and
+silently under-covers in storms is worse than none: it suppresses conjunction alerts when drag is least known.
+
+Conformal prediction~\cite{vovk2005,lei2018} offers finite-sample coverage, but only under exchangeability, which
+storms violate. Adaptive conformal inference (ACI)~\cite{gibbs2021} tracks shift online, but needs labels promptly;
+for a 7-day orbit forecast the truth arrives up to 7 days after the prediction. Conformalized Kalman
+filters~\cite{weisman2026} require ground-truth states that TLE users do not have.
+
+\textbf{Contributions.} (i) A physics normalizer derived from first-order drag perturbation that maps TLE errors
+across quiet and storm regimes onto a common scale; we show it shrinks the quiet--storm Kolmogorov--Smirnov
+distance of the conformity score from \KSraw{} to \KSdicp{} (Prop.~\ref{prop:inv}). (ii) DI-CP: Mondrian
+conformal prediction with a causal rolling-buffer recalibration that is stable under delayed labels, where ACI
+oscillates and loses up to \ACIstormLoss{} coverage points in storms. (iii) A pre-registered evaluation over the 2024--25 solar maximum
+with two kinds of truth (TLE-derived and precise orbits), seven baselines, Holm-corrected tests, and full disclosure
+of three amendments, including a failed locked version.
+
+\section{Related Work}
+\textit{TLE error characterization.} Flohrer et al.~\cite{flohrer2008} tabulate RSW error standard deviations by
+orbit class and are used operationally for TLE-based screening; Levit and Marshall~\cite{levit2011} improve
+predictions by fitting numerical orbits to TLE histories. Recent work learns error models: Moody et al.~\cite{moody2026}
+correct argument-of-latitude errors and covariance with machine learning, and Ma et al.~\cite{ma2025} learn error
+statistics as Bayesian priors. To our knowledge none of these provides a finite-sample coverage guarantee or
+targets coverage under storm-time shift.
+
+\textit{Conformal prediction under shift.} Split and quantile-based conformal methods~\cite{lei2018,romano2019}
+assume exchangeability. Barber et al.~\cite{barber2023} bound the coverage loss of weighted conformal prediction
+by total-variation distances; ACI~\cite{gibbs2021}, its aggregated variant~\cite{zaffran2022} and conformal PID
+control~\cite{angelopoulos2023} adapt online. Weisman et al.~\cite{weisman2026} conformalize Kalman filters in
+simulation. Our approach differs in reducing shift \emph{before} calibration through a physics model, then using
+a recency-weighted calibration set rather than an online step size.
+
+\section{Method}
+\subsection{Setting}
+For an object with TLE issued at $t_k$, SGP4 forecasts the position at $t_k+\tau$, $\tau\in(0,7]$\,d. The error
+$e=(e_R,e_S,e_W)$ is expressed in the radial, along-track and cross-track frame of the reference state. A
+prediction region $C(x)$ with features $x$ (horizon, altitude, decay rate, $K_p$) should satisfy
+$\Pr\{e\in C(x)\}\ge1-\alpha$ in every space-weather regime. Labels become available at $t_k+\tau$.
+
+\subsection{Drag-perturbation normalizer}
+Let $\dot a=-B\rho\sqrt{\mu a}$ be the drag-induced semi-major-axis decay~\cite{kinghele1987}. SGP4's drag term
+fits $\dot a$ at the TLE epoch; if the true decay differs by a fraction $\epsilon$, the forecast accumulates
+$\delta a=\epsilon|\dot a|\tau$, hence a mean-motion error $\delta n=-\tfrac32(n/a)\delta a$ and an along-track
+error $a\!\int\!\delta n\,dt=\tfrac34 n\epsilon|\dot a|\tau^2$. Storms raise $\epsilon$ because density is
+mis-modelled; we set $\epsilon(K_p)=\epsilon_0[1+\beta\max(K_p-3,0)]$ with fixed priors $\epsilon_0=0.15$,
+$\beta=0.30$ (not tuned). The per-axis scales are
+\begin{align}
+z_S&=s_{0S}+s_{1S}\tau+\tfrac34 n\,\epsilon(K_p)\,|\hat{\dot a}|\,\tau^2,\nonumber\\
+z_R&=s_{0R}+s_{1R}\tau+\epsilon(K_p)\,|\hat{\dot a}|\,\tau,\qquad z_W=s_{0W}+s_{1W}\tau,\label{eq:z}
+\end{align}
+where $\hat{\dot a}$ is a robust linear fit to the object's semi-major axes over the previous 3 days of TLEs (no
+look-ahead) and $s_0,s_1$ are fitted on development objects only. The conformity score is
+$r=\max_c |e_c|/z_c$ and the region is the box $\pm q\,z$.
+
+\begin{proposition}\label{prop:inv}
+If, conditional on $x$, $e=\operatorname{diag}(z(x))\,\eta$ with $\eta$ independent of the regime, then $r$ has the
+same distribution in every regime, and split conformal regions $\pm q\,z$ are valid within each regime. Otherwise,
+for calibration weights $w_i$ the coverage loss is at most $\sum_i \tilde w_i\, d_\mathrm{TV}(R,R^{(i)})$, where
+$d_\mathrm{TV}$ compares the test and calibration score distributions~\cite{barber2023}.
+\end{proposition}
+\begin{proof}[Sketch]
+Under the scale-family assumption $r=\max_c|\eta_c|$ does not depend on the regime, so test and calibration scores
+are exchangeable; the second statement is the non-exchangeable bound of~\cite{barber2023} applied to $r$.
+\end{proof}
+Prop.~\ref{prop:inv} turns a modelling question into a measurable one: a good normalizer makes the quiet and storm
+score distributions close, which we test directly (Sec.~\ref{sec:mech}).
+
+\subsection{Mondrian rolling calibration}
+Scores are grouped by horizon ($0$--$1$, $1$--$3$, $3$--$7$\,d) $\times$ altitude ($<$450, 450--600, $>$600\,km),
+falling back to horizon-only groups with fewer than 200 calibration scores. Each group keeps a buffer of its most
+recent $W=2000$ scores, seeded with calibration scores. At prediction time $t$, every score whose label time is
+$\le t$ is appended first; the threshold is the $\lceil(n+1)(1-\alpha)\rceil$-th smallest buffered score. This is
+weighted conformal prediction with weights 1 on the last $W$ scores~\cite{barber2023}; unlike ACI it has no
+integrator state that can wind up when misses arrive in delayed bursts. Fig.~\ref{fig:pipe} summarizes DI-CP.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm and 4mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=2pt, fill=gray!8}, >={Stealth[length=2mm]}]
+\node[box] (tle) {TLE history\\(per object)};
+\node[box, right=of tle] (sgp) {SGP4\\forecast $\hat r(t_k{+}\tau)$};
+\node[box, below=of tle] (adot) {decay fit\\$\hat{\dot a}$ (past 3\,d)};
+\node[box, below=of sgp] (kp) {$K_p(t_k)$\\$\epsilon(K_p)$};
+\node[box, right=of sgp, xshift=2mm] (z) {normalizer\\$z(\tau,\hat{\dot a},K_p)$\\Eq.~\eqref{eq:z}};
+\node[box, below=of z] (buf) {Mondrian rolling\\buffer, quantile $q$};
+\node[box, right=of z] (out) {box\\$\hat r\pm q\,z$\\(RSW)};
+\node[box, below=of out] (lab) {labels at\\$t_k{+}\tau$};
+\draw[->] (tle)--(sgp); \draw[->] (tle)--(adot); \draw[->] (adot) -| (z); \draw[->] (kp)--(z.south west);
+\draw[->] (sgp)--(z); \draw[->] (z)--(out); \draw[->] (buf)--(z); \draw[->] (lab)--(buf);
+\end{tikzpicture}
+\caption{DI-CP pipeline. Only past TLEs and labels observed before the forecast time are used.}
+\label{fig:pipe}
+\end{figure}
+
+\section{Experimental Setup}
+\textit{Data.} Element sets come from the public SpaceTrack-TimeSeries dataset~\cite{guo2025} (daily Space-Track
+snapshots, 28 Apr.\,2024--31 Mar.\,2025), rebuilt as TLEs (round-trip error $\le$3.3\,m at 1\,d). We selected
+\NobjSilver{} near-circular LEO objects (14--16.2 rev/day, $e<0.01$, no large constellations) stratified by
+altitude, prioritizing rocket bodies and debris. \emph{Silver} truth is the SGP4 state of a later TLE of the same
+object at its own epoch; windows that cross a detected manoeuvre step are excluded. \emph{Gold} truth is TU Graz
+reduced-dynamic orbits~\cite{tugraz_orbits,suesser2022} for Swarm~A/B/C, GRACE-FO~1/2 and Sentinel-3A (60-s
+sampling, GCRS$\rightarrow$TEME). $K_p$ and F10.7 come from CelesTrak~\cite{celestrak_sw}; each window is labelled
+quiet (max $K_p<4$), active, or storm (max $K_p\ge5$) using the realized $K_p$ (evaluation only).
+
+\textit{Splits.} Per seed (0--4) objects are split 20/40/40 into development, calibration and test sets.
+Calibration uses labels observed before 1~Oct.\,2024 (including the May\,2024 G5 and Aug.\,2024 G4 storms);
+testing covers 1~Oct.\,2024--31~Mar.\,2025 (G4 storms on 10--11~Oct.\ and 1~Jan.), i.e.\ \NtestSamples{}
+forecasts per seed, \StormShare\% in storm windows. Per-object tests average each object over the seeds in which it is a test object (\NtestObj{} objects).
+Gold uses a time-only split (seeds then only re-sample ML-Var and CQR; we ran seeds 0--2); the unit of
+inference is ISO week $\times$ satellite.
+
+\textit{Baselines.} Lookup-Cov (Flohrer-style RMS table by horizon and altitude, Gaussian Bonferroni
+box)~\cite{flohrer2008}; ML-Var, a Gaussian-process variance model on log-errors in the spirit
+of~\cite{moody2026}; CGKF-style, a conformalized Mahalanobis ellipsoid per horizon band following the calibration idea
+of~\cite{weisman2026} (no filter, since TLE users have no state measurements); CQR with
+gradient-boosted per-axis quantiles conformalized on held-out objects~\cite{romano2019}; split conformal (SCP),
+Group-SCP with DI-CP's groups (static and rolling); and ACI~\cite{gibbs2021} ($\gamma=0.005$, anti-windup).
+
+\textit{Metrics and tests.} Joint box coverage; worst coverage over horizon, altitude and regime groups; and the
+along-track Winkler interval score $W_S$~\cite{winkler1972,gneiting2007}, a proper score that penalizes both width and
+misses. A method is \emph{valid} if coverage $\ge$88\% and worst group $\ge$80\% at $\alpha=0.10$.
+Hypotheses (pre-registered): H1, DI-CP valid on all seeds; H2, lower per-object mean storm-window $W_S$ than each
+comparator (two-sided sign-flip test, $10^5$ draws~\cite{phipson2010}, Holm~\cite{holm1979}); H3, same over all
+windows; mechanism, quiet--storm KS distance of the score.
+
+\textit{Pre-registration and amendments.} The plan and data hashes were committed before any method ran on real
+data. A1 replaced Space-Track (inaccessible) with~\cite{guo2025} before any run. A2: the locked DI-CP used ACI,
+which wound up under delayed labels (34\% of development forecasts fell back to the largest buffered score); seed-0
+test summaries for six methods had been printed before the run was stopped. Its replacement, rolling
+recalibration, was selected on development-period data only by a rule fixed in advance. A3 fixed a comparator
+bug (CQR split its calibration set by row instead of by object). All logs are released.
+
+\section{Results}
+\textit{H1: validity.} DI-CP met the bar on all five seeds (coverage \DICPcovMin--\DICPcovMax\%, worst group
+$\ge$\DICPworstMin\%; \DICPcovFive\% and \DICPcovOne\% at the 95\% and 99\% targets). Lookup-Cov, CGKF and
+Group-SCP were also valid; CQR, ML-Var and ACI were not (Table~\ref{tab:silver}). Fig.~\ref{fig:hor} shows that
+DI-CP keeps coverage near target at every horizon while its median along-track box is
+\WidthRatioMin--\WidthRatioMax$\times$ narrower than that of the best valid comparator in each horizon band (seed 0).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_horizon.pdf}
+\caption{Joint coverage (left) and median along-track box width (right) by forecast horizon, silver test set,
+seed 0, $\alpha=0.10$. CQR and ACI lose coverage at long horizons.}\label{fig:hor}
+\end{figure}
+
+\input{tab_silver.tex}
+
+\textit{H2/H3 on silver truth.} DI-CP's storm-window $W_S$ was lower than ACI's by \HtwoGainACI\%
+($p_\mathrm{Holm}\HtwoPACI$). Against Lookup-Cov, CGKF and Group-SCP the per-object mean difference was small and not
+significant ($p_\mathrm{Holm}\ge\HtwoPMinValid$), so \textbf{H2 is not supported}. CQR and ML-Var achieve lower
+$W_S$ only by under-covering storms by \StormUnderMin--\StormUnderMax{} points. Over all windows (H3), DI-CP's mean $W_S$ was
+\HthreeLossLookup\% and \HthreeLossCGKF\% \emph{worse} than Lookup-Cov and CGKF ($p_\mathrm{Holm}=\HthreePLookup$,
+\HthreePCGKF). The median object tells a different story: DI-CP's median storm $W_S$ is \StormMedDICP\,km versus
+\StormMedLookup\,km for Lookup-Cov (\StormMedRed\% lower; secondary Wilcoxon $p=\HtwoWilLookup$). The mean is
+driven by a few fast-decaying objects whose $\tau^2$ drag term produces very wide boxes.
+
+\textit{Gold replication.} Against precise orbits (Table~\ref{tab:gold}), DI-CP was valid (\GoldCov\%, worst
+\GoldWorst\%) and its storm-window $W_S$ was lower than Lookup-Cov (\GoldGainLookup\%), CGKF (\GoldGainCGKF\%),
+Group-SCP (\GoldGainGSCP\%) and ACI (\GoldGainACI\%), all with $p_\mathrm{Holm}\le\GoldPMax$ over
+\GoldUnitsStorm{} storm units; over all windows the reductions were \GoldAllGainMin--\GoldAllGainMax\%.
+ML-Var and CQR reached similar $W_S$ but covered only \GoldStormCovGP\% and \GoldStormCovCQR\% in storms.
+
+\input{tab_gold.tex}
+
+\textit{Mechanism.}\label{sec:mech} The quiet--storm KS distance of DI-CP's score was \KSdicp$\pm$\KSdicpSd{}
+versus \KSraw$\pm$\KSrawSd{} for globally standardized errors, and the storm/quiet median score ratio fell from
+\RatioRaw{} to \RatioDicp. This is the measurable quantity in Prop.~\ref{prop:inv}.
+
+\textit{Ablations} (Table~\ref{tab:abl}). Removing the drag term or the Mondrian groups lowers worst-group
+coverage on gold truth to \GoldWorstNoDrag\% and \GoldWorstNoGroups\%; ACI-based recalibration loses \ACIrecalLoss{} coverage points
+on silver. Fig.~\ref{fig:storm} shows ACI oscillating with a period set by the 7-day label delay.
+
+\input{tab_abl.tex}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_storm_timeline.pdf}
+\caption{Seven-day rolling joint coverage on the silver test set (seed 0) and the maximum $K_p$ in each window.
+ACI oscillates because miss feedback arrives up to 7 days late.}\label{fig:storm}
+\end{figure}
+
+\textit{Reversed-time sensitivity (S1).} Calibrating on Oct.\,2024--Mar.\,2025 and testing on May--Sep.\,2024,
+which contains the G5 storm, DI-CP covered \SoneCov\% (worst \SoneWorst\%, storm \SoneStormCov\%); its median storm
+$W_S$ was \SoneStormMedDICP\,km versus \SoneStormMedLookup\,km for Lookup-Cov (mean difference \SoneGainLookup\%,
+$p_\mathrm{Holm}=\SonePLookup$).
+
+\textit{Cost.} DI-CP fits in \DICPfit\,s and predicts in \DICPus\,$\mu$s per forecast on one CPU core, versus
+\GPfit\,s and \CQRfit\,s to fit ML-Var and CQR.
+
+\section{Discussion and Limitations}
+DI-CP delivers storm-robust coverage and, where the truth is precise, uniformly sharper storm-time regions. With
+TLE-derived truth, its advantage holds for the typical object but not in the mean, because silver truth inherits
+TLE noise and a minority of decaying objects dominate interval scores. Three limitations stand out. The TLE
+cadence is one per object per day, which thins short horizons. Rolling recalibration has no finite-sample
+guarantee beyond Prop.~\ref{prop:inv}; the coverage dip after the October storm (Fig.~\ref{fig:storm}) shows the
+residual shift. Finally, the object list is drawn from objects alive in 2025, so re-entered objects are missing.
+
+\section{Conclusion and TAES Roadmap}
+A first-order drag model, used only to normalize errors, turns TLE forecasts into prediction regions that hold
+coverage through G4--G5 storms and beat static and adaptive baselines on precise-orbit truth. For the TAES
+extension we plan to (i) add a heavy-tail-aware normalizer term for decaying objects, the failure mode exposed by
+the silver mean; (ii) propagate DI-CP regions into collision-probability and manoeuvre-decision studies;
+(iii) extend gold truth to the full ITSG and ILRS satellite sets and to Space-Track histories from 2023; and
+(iv) derive coverage guarantees for rolling recalibration under delayed labels.
+
+\textit{Reproducibility.} Code, the pre-registered plan with all amendments, data hashes and run logs will be
+released; raw element sets are obtained from~\cite{guo2025} by script because the dataset carries no
+redistribution licence.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
