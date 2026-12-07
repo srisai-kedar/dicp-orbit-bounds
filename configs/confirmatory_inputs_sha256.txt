@@ -1,0 +1,3 @@
+# Hugging Face juliensimon/space-track-tle-history, downloaded 2026-12-07 (before any method was run on them)
+9e9339cdbfc536cb91a1b5a26c898f193fdb683202f1cb1ceb7cee8bda81f64e  tle_2025.parquet  (20,779,646 rows, 1035604690 bytes)
+97756945fd5c99bd7f87c3b967087432402dc3f086338c3aae8666e84ada484e  tle_2026.parquet  (23,160,909 rows, 892081549 bytes)
