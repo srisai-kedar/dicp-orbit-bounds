@@ -107,3 +107,9 @@ amendments:
     comparator_change: "ACI baseline gets the same anti-windup (state_clip, alpha_floor_frac = 0.1). Added
         comparator 'Group-SCP (rolling)'. H2/H3 Holm correction is now over 7 comparators."
     endpoints: "H1, H2, H3 otherwise unchanged. The locked-version outcome (ACI wind-up) is reported in the paper."
+    lock_A2:
+      git_commit: "00697e25aab68800a232a787ffa1273af04aaa7a"
+      config_sha256: "619aa40e90f98fbb256dc33a8b9103bd6b05e56ffdb58c11ae78c3ad38b9bb31"
+      silver_sha256: "c70ec574bea55df0291820f7e30c417eefd9296f507d548c0ab97c48629ae86e"
+      gold_sha256: "c3b46f31e76b22d1e1aa2b730e9c94c9a2c5f6304343f9773b8704fc9b171e10"
+      locked_on: "2026-12-07, before the A2 confirmatory run"
