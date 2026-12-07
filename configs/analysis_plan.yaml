@@ -79,3 +79,31 @@ amendments:
                        [2024-10-01, 2025-03-31], TEST epochs 2024-05-01..2024-09-24 (puts the May 2024 storm in
                        TEST); same object split"
     endpoints: "H1, H2, H3, mechanism, ablations, secondary alpha levels unchanged; they apply to the primary split"
+  - id: A2
+    date: "2026-12-07"
+    status: "DEVIATION AFTER LOCK - disclosed"
+    what_was_seen_before_this_amendment: "The locked confirmatory run was started and stopped during seed 0.
+        Its log printed TEST-set results at alpha = 0.10 for six methods (DI-CP, DI-CP (static), Abl: no drag term,
+        Abl: fixed eps, Abl: no groups, Lookup-Cov), e.g. DI-CP cov 0.898 / worst 0.879 / mean along-track Winkler
+        27,570 km; DI-CP (static) 0.893 / 0.861 / 441 km; Lookup-Cov 0.909 / 0.882 / 411 km. No storm-window or
+        per-object statistics, other seeds, or other methods were computed. The locked run's log is kept
+        (results/primary.log)."
+    reason: "Delayed labels (up to 7 days) make ACI's alpha_t wind up below 0 during error bursts; the region
+             then falls back to the largest buffered score. Confirmed on development-period data only
+             (34 % of forecasts capped, max along-track width 3.9e6 km). Errors are heavy-tailed in solar
+             maximum (median 4.7 km, 99th pct 377 km)."
+    development_procedure: "All selection used labels < 2024-10-01 only: pseudo-calibration labels < 2024-07-15
+        (each seed's CAL objects), pseudo-test = each seed's DEV objects with epochs >= 2024-07-15, seeds 0-4.
+        Scripts and full results: experiments/dev_selection/. Round 1: anti-windup ACI, per-object causal scale,
+        static. Round 2 (declared final beforehand): rolling-buffer recalibration (fixed level, gamma = 0).
+        Pre-set rule: among variants meeting cov >= 0.88 and worst >= 0.80, lowest storm Winkler. No DI-CP
+        variant met it; tie-break (highest coverage, which coincides with highest worst-group coverage)
+        selected 'DI-CP rolling' (dev: 0.874 / 0.843 / storm Winkler 318 km). The per-object scale is NOT part
+        of the method (reported as an ablation)."
+    method_change: "Primary DI-CP = physics normaliser + Mondrian groups + rolling-buffer recalibration
+        (aci_online with gamma = 0, window 2000 per group, buffers seeded with calibration scores, updated with
+        causally observed scores). Ablations: static, ACI with anti-windup, + object scale, no drag, fixed eps,
+        no groups (all others rolling)."
+    comparator_change: "ACI baseline gets the same anti-windup (state_clip, alpha_floor_frac = 0.1). Added
+        comparator 'Group-SCP (rolling)'. H2/H3 Holm correction is now over 7 comparators."
+    endpoints: "H1, H2, H3 otherwise unchanged. The locked-version outcome (ACI wind-up) is reported in the paper."

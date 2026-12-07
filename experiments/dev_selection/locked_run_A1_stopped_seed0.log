@@ -1,0 +1,7 @@
+seed 0: dev 72677  cal 142743  test 174908
+  a=0.10 DI-CP                  cov=0.898 worst=0.879 W_S=27569.51km  (6.2s)
+  a=0.10 DI-CP (static)         cov=0.893 worst=0.861 W_S=440.85km  (0.2s)
+  a=0.10 Abl: no drag term      cov=0.898 worst=0.887 W_S=2994.92km  (7.1s)
+  a=0.10 Abl: fixed eps         cov=0.899 worst=0.883 W_S=24762.71km  (6.9s)
+  a=0.10 Abl: no groups         cov=0.900 worst=0.836 W_S=13746.97km  (6.0s)
+  a=0.10 Lookup-Cov             cov=0.909 worst=0.882 W_S=410.63km  (0.1s)

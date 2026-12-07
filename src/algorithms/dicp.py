@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
+from .objscale import causal_log_kappa
 from .conformal import aci_online, conformal_quantile, group_keys, lookup, mondrian_quantiles
 
 DAY = 86400.0
@@ -73,22 +74,49 @@ class DICP:
 
     name = "DI-CP"
 
-    def __init__(self, cfg, use_drag=True, use_kp=True, use_groups=True, use_aci=True, name=None):
+    def __init__(self, cfg, use_drag=True, use_kp=True, use_groups=True, use_aci=True, name=None,
+                 use_objscale=False, recal=None):
         n = cfg["normalizer"]
         self.cfg = cfg
+        self.use_objscale = use_objscale
+        self.history = None  # full dataset (all splits); only labels observed before each forecast are used
         self.norm = DragNormalizer(n["eps0"], n["beta"] if use_kp else 0.0, use_drag, use_kp, n["c_floor_m"])
-        self.use_groups, self.use_aci = use_groups, use_aci
+        self.use_groups = use_groups
+        # recalibration: "static" (split conformal), "aci" (Gibbs-Candes), "rolling" (amendment A2: fixed level,
+        # quantile over the most recent causally observed scores of the group = ACI with gamma = 0)
+        self.recal = recal or ("aci" if use_aci else "static")
+        self.use_aci = self.recal != "static"
         if name:
             self.name = name
 
     def scores(self, df):
         z = self.norm.z(df)
+        if self.use_objscale:
+            z = z * np.exp(self._log_kappa(df))[:, None]
         e = np.abs(df[list(AXES)].to_numpy())
         return (e / z).max(1), z
+
+    def _raw_logr(self, df):
+        z = self.norm.z(df)
+        return np.log((np.abs(df[list(AXES)].to_numpy()) / z).max(1) + 1e-9)
+
+    def _log_kappa(self, df):
+        o = self.cfg.get("objscale", {})
+        h = self.history
+        if not hasattr(self, "_hist_logr"):
+            self._hist_logr = self._raw_logr(h)
+        return causal_log_kappa(h.norad.to_numpy(), (h.t_k + h.tau).to_numpy(), self._hist_logr,
+                                df.norad.to_numpy(), df.t_k.to_numpy(), self.m_dev,
+                                o.get("K", 30), o.get("n0", 10))
 
     def fit(self, dev, cal, alpha):
         self.norm.fit_floors(dev)
         self.alpha = alpha
+        if self.use_objscale:
+            if self.history is None:
+                raise ValueError("object scale needs .history (the full dataset)")
+            self.__dict__.pop("_hist_logr", None)
+            self.m_dev = float(np.median(self._raw_logr(dev)))
         s, _ = self.scores(cal)
         self.cal_s = s
         self.cal_k = group_keys(cal, self.cfg) if self.use_groups else np.zeros(len(cal), int)
@@ -101,7 +129,10 @@ class DICP:
         keys = group_keys(test, self.cfg) if self.use_groups else np.zeros(len(test), int)
         if self.use_aci:
             q = aci_online(s, keys, test.t_k.to_numpy(), (test.t_k + test.tau).to_numpy(),
-                           self.cal_s, self.cal_k, self.alpha, self.cfg["aci"]["gamma"], self.cfg["aci"]["window"])
+                           self.cal_s, self.cal_k, self.alpha,
+                           0.0 if self.recal == "rolling" else self.cfg["aci"]["gamma"], self.cfg["aci"]["window"],
+                           state_clip=self.cfg["aci"].get("state_clip", False),
+                           floor_frac=self.cfg["aci"].get("alpha_floor_frac"))
         else:
             q = lookup(self.q, keys, self.qglob)
         half = q[:, None] * z

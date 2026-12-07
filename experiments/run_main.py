@@ -24,18 +24,22 @@ from src.baselines.baselines import CGKF, CQR, SCP, FlohrerLookup, GPVariance  #
 
 
 def methods(cfg, seed, include_gp=True):
+    R = "rolling"   # amendment A2: primary recalibration
     m = [
-        DICP(cfg),
-        DICP(cfg, use_aci=False, name="DI-CP (static)"),
-        DICP(cfg, use_drag=False, name="Abl: no drag term"),
-        DICP(cfg, use_kp=False, name="Abl: fixed eps"),
-        DICP(cfg, use_groups=False, name="Abl: no groups"),
+        DICP(cfg, recal=R),
+        DICP(cfg, recal="static", name="DI-CP (static)"),
+        DICP(cfg, recal="aci", name="Abl: ACI (anti-windup)"),
+        DICP(cfg, recal=R, use_objscale=True, name="Abl: + object scale"),
+        DICP(cfg, recal=R, use_drag=False, name="Abl: no drag term"),
+        DICP(cfg, recal=R, use_kp=False, name="Abl: fixed eps"),
+        DICP(cfg, recal=R, use_groups=False, name="Abl: no groups"),
         FlohrerLookup(cfg),
         CGKF(cfg),
         CQR(cfg, seed=seed),
         SCP(cfg),
         SCP(cfg, groups=True, name="Group-SCP"),
         SCP(cfg, aci=True, name="ACI"),
+        SCP(cfg, groups=True, rolling=True, name="Group-SCP (rolling)"),
     ]
     if include_gp:
         m.insert(6, GPVariance(cfg, seed=seed))
@@ -107,6 +111,8 @@ def main():
         print(f"seed {seed}: dev {len(dev)}  cal {len(cal)}  test {len(test)}", flush=True)
         for alpha in [cfg["alpha"]] + cfg["alpha_secondary"]:
             for m in methods(cfg, seed, include_gp=not args.no_gp):
+                if hasattr(m, "history"):
+                    m.history = df   # causal per-object scale only reads labels observed before each forecast
                 t0 = time.time()
                 m.fit(dev, cal, alpha)
                 t1 = time.time()

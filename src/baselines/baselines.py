@@ -199,8 +199,8 @@ class CQR:
 class SCP:
     name = "SCP"
 
-    def __init__(self, cfg, groups=False, aci=False, name=None):
-        self.cfg, self.groups, self.aci = cfg, groups, aci
+    def __init__(self, cfg, groups=False, aci=False, name=None, rolling=False):
+        self.cfg, self.groups, self.aci, self.rolling = cfg, groups, aci or rolling, rolling
         if name:
             self.name = name
 
@@ -226,7 +226,10 @@ class SCP:
         keys = self._keys(test)
         if self.aci:
             q = aci_online(s, keys, test.t_k.to_numpy(), (test.t_k + test.tau).to_numpy(), self.cal_s,
-                           self.cal_k, self.alpha, self.cfg["aci"]["gamma"], self.cfg["aci"]["window"])
+                           self.cal_k, self.alpha, 0.0 if self.rolling else self.cfg["aci"]["gamma"],
+                           self.cfg["aci"]["window"],
+                           state_clip=self.cfg["aci"].get("state_clip", False),
+                           floor_frac=self.cfg["aci"].get("alpha_floor_frac"))
         else:
             q = lookup(self.q, keys, self.qg)
         return box_result(test, q[:, None] * self.scale[None, :])

@@ -15,14 +15,15 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from evaluation.metrics import holm, sign_flip_test, wilcoxon_p  # noqa: E402
 
-MAIN = ["DI-CP", "DI-CP (static)", "Lookup-Cov", "ML-Var (GP)", "CGKF", "CQR", "SCP", "Group-SCP", "ACI"]
-ABL = ["DI-CP", "Abl: no drag term", "Abl: fixed eps", "Abl: no groups", "DI-CP (static)"]
-COMPARATORS = ["Lookup-Cov", "ML-Var (GP)", "CGKF", "CQR", "Group-SCP", "ACI"]
+MAIN = ["DI-CP", "Lookup-Cov", "ML-Var (GP)", "CGKF", "CQR", "SCP", "Group-SCP", "Group-SCP (rolling)", "ACI"]
+ABL = ["DI-CP", "DI-CP (static)", "Abl: ACI (anti-windup)", "Abl: + object scale", "Abl: no drag term",
+       "Abl: fixed eps", "Abl: no groups"]
+COMPARATORS = ["Lookup-Cov", "ML-Var (GP)", "CGKF", "CQR", "Group-SCP", "Group-SCP (rolling)", "ACI"]
 # Okabe-Ito subset, validated (dataviz validator); always paired with marker + linestyle
 STYLE = {
     "DI-CP": ("#0072B2", "o", "-"), "CQR": ("#D55E00", "s", "--"), "CGKF": ("#009E73", "^", "-."),
     "Group-SCP": ("#CC79A7", "D", ":"), "Lookup-Cov": ("#E69F00", "v", "--"), "ACI": ("#56B4E9", "P", "-."),
-    "SCP": ("#555555", "x", ":"), "ML-Var (GP)": ("#999999", "*", "--"), "DI-CP (static)": ("#0072B2", "o", ":"),
+    "SCP": ("#555555", "x", ":"), "ML-Var (GP)": ("#999999", "*", "--"), "DI-CP (static)": ("#0072B2", "o", ":"), "Group-SCP (rolling)": ("#CC79A7", "d", "-"),
 }
 
 

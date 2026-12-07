@@ -40,6 +40,12 @@ normalizer:
 aci:
   gamma: 0.005               # ACI step size (Gibbs & Candes 2021), fixed a priori
   window: 2000               # rolling window of most recent normalized scores per group
+  state_clip: true           # amendment A2: anti-windup (alpha_t kept in [alpha_floor_frac*alpha, 1])
+  alpha_floor_frac: 0.1      # amendment A2: fixed a priori
+
+objscale:                    # amendment A2 (ablation only): causal per-object scale
+  K: 30
+  n0: 10
 
 cqr:
   max_iter: 300

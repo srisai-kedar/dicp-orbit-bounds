@@ -48,7 +48,7 @@ def lookup(qdict, keys, default):
 
 
 def aci_online(test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, alpha, gamma, window,
-               min_n=50):
+               min_n=50, state_clip=False, floor_frac=None):
     """Causal adaptive conformal inference (Gibbs & Candes 2021) per Mondrian group.
 
     At each prediction time only labels with t_label <= t_pred are used. Returns the threshold q used
@@ -56,6 +56,9 @@ def aci_online(test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, al
     """
     n = len(test_scores)
     q_out = np.empty(n)
+    # amendment A2: with delayed labels, bursts of misses drive alpha_t below 0 (integrator wind-up) and the
+    # set becomes unbounded. a_lo = floor_frac * alpha bounds the threshold by the (1 - a_lo) buffer quantile.
+    a_lo = floor_frac * alpha if floor_frac else 1e-4
     glob_buf = np.sort(cal_scores)[-window:] if len(cal_scores) else np.array([np.inf])
     bufs, alph = {}, {}
     for g in np.unique(np.r_[cal_keys, test_keys]):
@@ -78,10 +81,12 @@ def aci_online(test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, al
             g = test_keys[j]
             err = float(test_scores[j] > q_out[j])
             alph[g] = alph[g] + gamma * (alpha - err)
+            if state_clip:  # amendment A2: anti-windup, the state never leaves [a_lo, 1]
+                alph[g] = min(max(alph[g], a_lo), 1.0)
             bufs[g].append(test_scores[j])
             i_l += 1
         g = test_keys[i]
-        a = min(max(alph[g], 1e-4), 0.999)
+        a = min(max(alph[g], a_lo), 0.999)
         b = np.fromiter(bufs[g], float)
         q = conformal_quantile(b, a)
         # ACI's set is unbounded when alpha_t < 1/(n+1); we report a finite region capped at the largest
