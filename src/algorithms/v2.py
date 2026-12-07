@@ -24,22 +24,28 @@ ALT = [0.0, 450.0, 600.0, 2000.0]
 KP_EDGES = [-1.0, 4.0, 5.0, 10.0]
 
 
-def _strata(df, kp=False):
+def _strata(df, kp=False, dec_edges=None):
     h = np.clip(np.searchsorted(H_STRATA, df.tau.to_numpy(), side="right") - 1, 0, len(H_STRATA) - 2)
     a = np.clip(np.searchsorted(ALT, df.alt_km.to_numpy(), side="right") - 1, 0, len(ALT) - 2)
     k = h * 10 + a
     if kp:
         r = np.clip(np.searchsorted(KP_EDGES, df.kp_now.fillna(3.0).to_numpy(), side="right") - 1, 0, 2)
         k = k * 10 + r
+    if dec_edges is not None:   # post-hoc control: also stratify by tertile of the fitted decay rate |adot_hat|
+        d = np.digitize(np.log10(np.abs(df.adot_hat.to_numpy()) + 1e-12), dec_edges)
+        k = k * 10 + d
     return k
 
 
 class LookupScale:
-    def __init__(self, kp=False, min_n=30):
-        self.kp, self.min_n = kp, min_n
+    def __init__(self, kp=False, min_n=30, decay=False):
+        self.kp, self.min_n, self.decay = kp, min_n, decay
+        self.dec_edges = None
 
     def fit(self, dev):
-        k = _strata(dev, self.kp)
+        if self.decay:
+            self.dec_edges = np.quantile(np.log10(np.abs(dev.adot_hat.to_numpy()) + 1e-12), [1 / 3, 2 / 3])
+        k = _strata(dev, self.kp, self.dec_edges)
         e2 = dev[list(AXES)].to_numpy() ** 2
         self.glob = np.sqrt(e2.mean(0))
         df = pd.DataFrame(e2, columns=AXES); df["k"] = k
@@ -48,11 +54,11 @@ class LookupScale:
         n = g.size()
         self.tab = {kk: rms.loc[kk].to_numpy() for kk in rms.index if n.loc[kk] >= self.min_n}
         if self.kp:   # fallback to the Kp-free table
-            self.base = LookupScale(False, self.min_n).fit(dev)
+            self.base = LookupScale(False, self.min_n, self.decay).fit(dev)
         return self
 
     def z(self, df):
-        k = _strata(df, self.kp)
+        k = _strata(df, self.kp, self.dec_edges)
         out = np.empty((len(df), 3))
         fb = self.base.z(df) if self.kp else np.tile(self.glob, (len(df), 1))
         for i, kk in enumerate(k):

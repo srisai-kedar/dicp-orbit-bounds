@@ -39,7 +39,7 @@ def table(summ, samp, path, cap, label, seeds_sd=None):
         v = "1" if m == OURS else None
         if m != OURS:
             r = boot_ratio(st, OURS, m, n_boot=500); v = f"{1 / r['ratio']:.2f}"
-        rows.append(f"{NAMES[m]} & {pct(s.loc[m,'coverage'])} & {pct(s.loc[m,'worst'])} & {pct(s.loc[m,'storm_cov'])} & "
+        rows.append(f"{NAMES[m]} & {pct(s.loc[m,'coverage'])} & {pct(s.loc[m,'worst'])} & {pct(s.loc[m,'storm_cov'], 2)} & "
                     f"{s.loc[m,'W_S_storm']/1e3:.1f} & {v} \\\\")
         if m == "DICP-nokp+bal|static":
             rows.append("\\midrule")
@@ -66,7 +66,9 @@ for m, t in zip(PRIM, ["Kp", "Lk"]):
     r = res[m]; M(f"GGain{t}", f"{r['gain_pct']:.1f}"); M(f"GGain{t}Lo", f"{r['ci_lo']:.1f}"); M(f"GGain{t}Hi", f"{r['ci_hi']:.1f}"); M(f"GWin{t}P", f"{ad[m]:.4f}")
 oth = [m for m in valid if "DICP" not in m and m not in PRIM]
 M("GGainPanelMin", f"{min(res[m]['gain_pct'] for m in oth):.0f}"); M("GGainPanelMax", f"{max(res[m]['gain_pct'] for m in oth):.0f}")
-M("GWinPanelP", f"{max(ad[m] for m in oth):.3f}")
+M("GWinPanelP", f"{max(ad[m] for m in oth):.4f}")
+bo = [m for m in valid if "DICP" not in m]; ad8 = dict(zip(bo, holm([res[m]["p_signflip"] for m in bo])))
+M("GWinKpPb", f"{ad8[PRIM[0]]:.4f}"); M("GWinLkPb", f"{ad8[PRIM[1]]:.4f}"); M("GWinPanelPb", f"{max(ad8[m] for m in oth):.4f}"); M("GNfamily", len(valid)); M("GNfamilyB", len(bo))
 for m, t in [("DICP+bal|rolling", "Roll"), ("DICP|static", "NoBal"), ("DICP-nodrag+bal|static", "NoDrag"), ("DICP-nokp+bal|static", "NoKp")]:
     r = boot_ratio(st, OURS, m, n_boot=500); M(f"GVolVs{t}", f"{r['ratio']:.2f}"); M(f"GVolVs{t}Lo", f"{r['lo']:.2f}"); M(f"GVolVs{t}Hi", f"{r['hi']:.2f}")
     M(f"GGain{t}", f"{res[m]['gain_pct']:.1f}"); M(f"GWorst{t}", pct(gm.loc[m, 'worst']))

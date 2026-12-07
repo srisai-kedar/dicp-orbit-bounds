@@ -1,18 +1,18 @@
 \begin{table}[t]\centering\caption{Confirmatory test on precise orbits (gold truth, 12 satellites, prediction epochs 15 Apr 2025 onward), $\alpha=0.10$. Vol.\ rel.: storm-window 3-D screening volume at a matched 10\% miss rate relative to DI-CP v2 (values above 1 mean the method needs a larger keep-out volume).}\label{tab:cgold}\small
 \begin{tabular}{lrrrrr}\toprule Method & Cov. & Worst & Storm cov. & $W_S$ storm (km) & Vol. rel. \\\midrule
-\textbf{DI-CP v2 (primary)} & 89.8 & 86.0 & 88.0 & 44.5 & 1 \\
-DI-CP v2, rolling & 89.8 & 87.9 & 87.9 & 44.9 & 0.83 \\
-DI-CP, no axis balancing & 90.6 & 84.8 & 89.1 & 42.2 & 1.96 \\
-DI-CP, no balancing, rolling & 89.8 & 87.7 & 87.7 & 41.8 & 1.16 \\
-DI-CP without drag term & 92.6 & 90.6 & 92.8 & 52.7 & 1.31 \\
-DI-CP without $K_p$ term & 90.0 & 85.8 & 87.7 & 43.1 & 0.99 \\
+\textbf{DI-CP v2 (primary)} & 89.8 & 86.0 & 87.96 & 44.5 & 1 \\
+DI-CP v2, rolling & 89.8 & 87.9 & 87.86 & 44.9 & 0.83 \\
+DI-CP, no axis balancing & 90.6 & 84.8 & 89.08 & 42.2 & 1.96 \\
+DI-CP, no balancing, rolling & 89.8 & 87.7 & 87.66 & 41.8 & 1.16 \\
+DI-CP without drag term & 92.6 & 90.6 & 92.79 & 52.7 & 1.31 \\
+DI-CP without $K_p$ term & 90.0 & 85.8 & 87.71 & 43.1 & 0.99 \\
 \midrule
-Kp-lookup, balanced, rolling & 90.0 & 88.8 & 88.8 & 51.5 & 1.16 \\
-Lookup, balanced, static & 91.7 & 90.3 & 91.0 & 52.0 & 1.15 \\
-Kp-lookup, rolling & 90.0 & 89.0 & 89.0 & 53.3 & 1.24 \\
-Lookup (Flohrer-style), static & 91.9 & 90.8 & 91.7 & 57.1 & 1.28 \\
-Kp-lookup + NexCP & 90.1 & 88.9 & 88.9 & 51.5 & 1.16 \\
-Kp-lookup + AgACI & 90.0 & 88.8 & 88.8 & 52.5 & 1.20 \\
-Kp-lookup + conformal PID & 90.1 & 89.1 & 89.1 & 51.4 & 1.14 \\
-Kp-lookup + ACI & 90.0 & 88.9 & 88.9 & 52.0 & 1.18 \\
+Kp-lookup, balanced, rolling & 90.0 & 88.8 & 88.84 & 51.5 & 1.16 \\
+Lookup, balanced, static & 91.7 & 90.3 & 91.03 & 52.0 & 1.15 \\
+Kp-lookup, rolling & 90.0 & 89.0 & 89.04 & 53.3 & 1.24 \\
+Lookup (Flohrer-style), static & 91.9 & 90.8 & 91.69 & 57.1 & 1.28 \\
+Kp-lookup + NexCP & 90.1 & 88.9 & 88.87 & 51.5 & 1.16 \\
+Kp-lookup + AgACI & 90.0 & 88.8 & 88.81 & 52.5 & 1.20 \\
+Kp-lookup + conformal PID & 90.1 & 89.1 & 89.06 & 51.4 & 1.14 \\
+Kp-lookup + ACI & 90.0 & 88.9 & 88.89 & 52.0 & 1.18 \\
 \bottomrule\end{tabular}\end{table}

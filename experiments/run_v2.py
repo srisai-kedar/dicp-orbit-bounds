@@ -41,6 +41,9 @@ def method_set(kind, cfg):
                 out.append(V2Method(f"Lookup{sfx}|{tr}", LookupScale(False), "h", tr, balance=bal))
                 out.append(V2Method(f"KpLookup{sfx}|{tr}", LookupScale(True), "h", tr, balance=bal))
         return out
+    if kind == "post":   # post-hoc control (after the confirmatory result): lookup stratified by fitted decay rate
+        return [V2Method(f"DecLookup{sfx}|{tr}", LookupScale(False, decay=True), "h", tr, balance=bal)
+                for tr in ["static", "rolling"] for bal, sfx in ((False, ""), (True, "+bal"))]
     if kind == "tune":   # tuning budget for the online baselines (development only)
         return [V2Method(f"KpLookup+bal|{tr}", LookupScale(True), "h", tr, balance=True)
                 for tr in ["pid", "pid_lr001", "pid_lr003", "pid_lr03", "aci_g0005", "aci_g002"]]
@@ -127,8 +130,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune") else \
-            [m for k in ("baselines", "dev", "tune") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post") else \
+            [m for k in ("baselines", "dev", "tune", "post") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

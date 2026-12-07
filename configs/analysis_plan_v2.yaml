@@ -102,7 +102,7 @@ amendments:
       the v2 framework); this is a deviation from plan v2. (iii) H3's Holm family is all valid panel members of the
       gold run, which include DI-CP's own ablations (13 tests); a baseline-only family is also reported.
       (iv) After an independent review, a post-hoc robustness analysis (per-satellite and per-horizon volume ratios,
-      satellite-resampled bootstrap, arithmetic-mean volume; evaluation/conf_robust.py) was added; it is exploratory.
+      satellite-resampled bootstrap, arithmetic-mean volume; a lookup stratified by tertile of the fitted decay rate as a control, results/conf_gold_post; evaluation/conf_robust.py) was added; it is exploratory.
       (v) The 'zenodo_doi' field above was filled after the deposit, so the repository plan differs from the deposited one
       by that field and by this amendment block; the deposited archive is dicp_preregistration_v2.zip
       (sha256 67f7633f37cd6d7c561605fb2dc356507e5b743dd801aba21c458cf2e35c544b).

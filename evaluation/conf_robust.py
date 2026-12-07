@@ -41,3 +41,14 @@ body = "\n".join(f"{r.sat} & {r.n:,} & {r.Kp:.2f} & {r.Lk:.2f} \\\\".replace(","
 open("paper/tab_conf_sat.tex", "w").write("\\begin{table}[t]\\centering\\caption{Post-hoc: storm-window screening volume of DI-CP v2 at a matched 10\\% miss rate, per satellite, relative to Kp-lookup-balanced-rolling and Lookup-balanced-static.}\\label{tab:sat}\\small\n"
   "\\begin{tabular}{lrrr}\\toprule Satellite & Storm n & vs Kp-lookup & vs Lookup \\\\\\midrule\n" + body + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 print(tab.round(2).to_string()); print("\n".join(mac))
+
+# post-hoc control: lookup stratified by fitted decay-rate tertile (results/conf_gold_post)
+from evaluation.conf_stats import boot_ratio  # noqa: E402
+from evaluation.cluster_stats import cluster_compare  # noqa: E402
+gp = pd.read_csv("results/conf_gold_post/samples_seed0.csv.gz"); sp = gp[gp.kp_win >= 5.0]
+mac2 = []
+for ctrl, t in [("DecLookup+bal|rolling", "DecRoll"), ("DecLookup+bal|static", "DecStat")]:
+    r = boot_ratio(sp, O, ctrl, n_boot=1000); c = cluster_compare(gp, O, ctrl)
+    mac2 += [f"\\newcommand{{\\GVol{t}}}{{{r['ratio']:.2f}}}", f"\\newcommand{{\\GVol{t}Lo}}{{{r['lo']:.2f}}}", f"\\newcommand{{\\GVol{t}Hi}}{{{r['hi']:.2f}}}",
+             f"\\newcommand{{\\GGain{t}}}{{{c['gain_pct']:.1f}}}", f"\\newcommand{{\\GGain{t}Lo}}{{{c['ci_lo']:.1f}}}", f"\\newcommand{{\\GGain{t}Hi}}{{{c['ci_hi']:.1f}}}"]
+open("paper/numbers_robust.tex", "a").write("\n".join(mac2) + "\n"); print("\n".join(mac2))
