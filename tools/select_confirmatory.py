@@ -19,6 +19,13 @@ from pathlib import Path
 
 import numpy as np
 import pyarrow.compute as pc
+import pyarrow as _pa
+import datetime as _dt
+
+
+def _ts(y, m, d):  # tz-aware UTC scalar (bug fix: strptime returned tz-naive)
+    return _pa.scalar(_dt.datetime(y, m, d, tzinfo=_dt.timezone.utc), type=_pa.timestamp('us', tz='UTC'))
+
 import pyarrow.parquet as pq
 
 CONSTELLATIONS = re.compile(r"STARLINK|ONEWEB|KUIPER|IRIDIUM|ORBCOMM|GLOBALSTAR|QIANFAN|G60|GUOWANG|FLOCK|LEMUR|"
@@ -63,8 +70,8 @@ def main():
     win_n, win_e = {}, {}
     for p in a.parquet:
         t = pq.read_table(p, columns=cols)
-        m = pc.and_(pc.greater_equal(t["epoch"], pc.strptime("2025-04-01", "%Y-%m-%d", "us", "UTC")),
-                    pc.less(t["epoch"], pc.strptime("2025-04-15", "%Y-%m-%d", "us", "UTC")))
+        m = pc.and_(pc.greater_equal(t["epoch"], _ts(2025, 4, 1)),
+                    pc.less(t["epoch"], _ts(2025, 4, 15)))
         t = t.filter(m)
         ids = t["norad_id"].to_numpy(); mm = t["mean_motion"].to_numpy(); ee = t["eccentricity"].to_numpy()
         for i, n, e in zip(ids, mm, ee):
@@ -114,7 +121,7 @@ def main():
         for p in a.parquet:
             t = pq.read_table(p, columns=allc)
             t = t.filter(pc.and_(pc.is_in(t["norad_id"], value_set=__import__("pyarrow").array(keep, "int32")),
-                                 pc.greater_equal(t["epoch"], pc.strptime("2025-03-25", "%Y-%m-%d", "us", "UTC"))))
+                                 pc.greater_equal(t["epoch"], _ts(2025, 3, 25))))
             d = t.to_pydict()
             for row in zip(*[d[c] for c in allc]):
                 row = list(row); row[1] = row[1].strftime("%Y-%m-%dT%H:%M:%S.%f")
