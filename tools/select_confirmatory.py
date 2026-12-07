@@ -119,14 +119,16 @@ def main():
     with gzip.open(out / "elements.csv.gz", "wt") as f:
         w = csv.writer(f); w.writerow(allc)
         for p in a.parquet:
-            t = pq.read_table(p, columns=allc)
-            t = t.filter(pc.and_(pc.is_in(t["norad_id"], value_set=__import__("pyarrow").array(keep, "int32")),
-                                 pc.greater_equal(t["epoch"], _ts(2025, 3, 25))))
-            d = t.to_pydict()
-            for row in zip(*[d[c] for c in allc]):
-                row = list(row); row[1] = row[1].strftime("%Y-%m-%dT%H:%M:%S.%f")
-                w.writerow(row); n_rows += 1
-                last_epoch = max(last_epoch or row[1], row[1])
+            pf = pq.ParquetFile(p)
+            for g in range(pf.num_row_groups):  # stream row groups (memory-safe; same filter)
+                t = pf.read_row_group(g, columns=allc)
+                t = t.filter(pc.and_(pc.is_in(t["norad_id"], value_set=__import__("pyarrow").array(keep, "int32")),
+                                     pc.greater_equal(t["epoch"], _ts(2025, 3, 25))))
+                d = t.to_pydict()
+                for row in zip(*[d[c] for c in allc]):
+                    row = list(row); row[1] = row[1].strftime("%Y-%m-%dT%H:%M:%S.%f")
+                    w.writerow(row); n_rows += 1
+                    last_epoch = max(last_epoch or row[1], row[1])
     man.update({"candidates": len(cand), "chosen": len(chosen),
                 "chosen_reentered_in_window": sum(1 for c in chosen if c["decay"]),
                 "by_band_type": {f"{b}|{t}": sum(1 for c in chosen if c["band"] == b and c["type"] == t)
