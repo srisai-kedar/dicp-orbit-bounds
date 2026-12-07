@@ -1,0 +1,66 @@
+# DI-CP confirmatory analysis plan v2. Written 2026-12-07, BEFORE any confirmatory TLE data was downloaded.
+# Supersedes plan v1 (configs/analysis_plan.yaml, kept unchanged) whose test period was seen (amendments A2, A3).
+# Development record: experiments/dev_selection/ (SELECTION_RULE_v2.txt, v2_selection_table.csv, DEV_DECISION_v2.md).
+# The lock block below is filled and committed (and archived on Zenodo) before the confirmatory run.
+
+development_data: "everything with prediction epoch <= 2025-03-31: SpaceTrack-TimeSeries element sets (447 silver
+  objects, survivor-biased by construction of that dataset) and TU Graz orbits of the 12 gold satellites"
+
+confirmatory_data:
+  tle: "Space-Track gp_history, EPOCH 2025-03-25..2026-11-01, fetched by tools/fetch_spacetrack_v2.py with its
+        frozen selection rule (600 silver objects from SATCAT INCLUDING objects that re-entered after 2025-04-15,
+        seed 2027; plus the 12 gold satellites)"
+  gold: "TU Graz ITSG reduced-dynamic orbits: Swarm A/B/C, GRACE-FO 1/2 (to 2026-10-31); Sentinel-1A/1C/2A/2B/2C/3B
+         (to 2026-04-30); Sentinel-3A (to 2026-03-03); thinned to 60 s by tools/thin_orbit.py"
+  space_weather: "CelesTrak SW-All.csv (observed Kp, F10.7); NOAA/NGDC archived 3-day geomagnetic forecasts for the
+                  forecast-Kp arm if the archive is reachable"
+  test_window: "prediction epochs 2025-04-15 .. end of each satellite's orbit product minus 7 days"
+  exclusions: "as v1 (manoeuvre steps, SGP4 errors, < 50 TLEs in the window); objects with no TLE in the 3 days
+               before a forecast are skipped for that forecast"
+
+method_frozen:
+  name: "DI-CP v2"
+  normaliser: "Eq. (1) with fixed priors eps0 = 0.15 (thermospheric density model error, Vallado & Finkleman 2014),
+               beta = 0.30; floors s0, s1 fitted on DEV"
+  axis_balancing: "per (horizon 0-1/1-3/3-7 d x altitude <450/450-600/>600 km x decay tertile) cell with >= 300 DEV
+                   samples: each axis scaled so its normalised error has the same 90th percentile; else global"
+  groups: "Mondrian horizon x altitude, fallback to horizon-only below 200 calibration scores"
+  calibration: "static split conformal (primary); rolling buffer W = 2000 (secondary arm)"
+  code: "src/algorithms/v2.py V2Method('DICP+bal|static', DragScale(cfg), 'h', 'static', balance=True)"
+
+fitting_data:
+  silver: "DEV = development-era rows of a seeded 1/3 of the 447 development objects; CAL = development-era rows
+           with label time in 2024-10-01..2025-03-31 of the other 2/3; seeds 0-4 re-draw this split"
+  gold: "DEV = gold rows with label time < 2024-10-01; CAL = gold rows with epoch 2024-10-01..2025-03-31 and label
+         time < 2025-04-15; deterministic (one run)"
+
+comparators:
+  primary: ["KpLookup+bal|rolling", "Lookup+bal|static"]
+  panel: ["KpLookup|rolling", "Lookup|static", "KpLookup+bal|nexcp", "KpLookup+bal|agaci", "KpLookup+bal|pid_lr001",
+          "KpLookup+bal|aci_g0005", "CQR", "GP-variance", "conformal Mahalanobis ellipsoid"]
+
+endpoints:
+  validity: "coverage >= 0.88 and worst group (horizon, altitude, regime) >= 0.80 at alpha = 0.10; storm-window
+             coverage reported; the word 'storm-robust' is used only if gold storm coverage >= 0.88"
+  H1: "DI-CP v2 is valid on gold truth and on silver truth (all 5 seeds)"
+  H2_primary: "gold truth, storm windows (max Kp >= 5): 3-D screening volume at a matched 10 % miss rate, DI-CP v2
+               relative to each primary comparator. Claim if the 95 % ISO-week cluster-bootstrap interval of the
+               ratio lies below 1 for both, with Holm over the 2 one-sided bootstrap p-values (2000 resamples)"
+  H3: "gold truth, storm windows: along-track Winkler, per-ISO-week paired differences, two-sided sign-flip test
+       (1e5 draws), Holm over the valid panel members"
+  secondary: ["H1-H3 on silver truth (per-object and ISO-week cluster versions)", "rolling arm",
+              "forecast-Kp arm (eps uses max forecast Kp over the horizon, causal)", "alpha 0.05 and 0.01",
+              "radial and cross-track Winkler, mean log volume", "mechanism: quiet-storm KS distance and histogram
+              total-variation estimate of the score, DI-CP vs Lookup", "number of independent storm weeks"]
+
+reporting: "every pre-registered outcome is reported whatever its direction; all deviations are logged below"
+
+lock:
+  git_commit: null
+  config_sha256: null
+  dev_silver_sha256: null
+  dev_gold_sha256: null
+  zenodo_doi: null
+  locked_on: null
+
+amendments: []
