@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Silver test set (447 objects, Oct.\,2024--Mar.\,2025, $\alpha=0.10$, 5 seeds). Storm windows: max $K_p\ge5$. $W_S$: along-track Winkler score, averaged over seeds per object, then median or mean over the \NtestObj{} objects that are test objects in at least one seed. $p_\mathrm{Holm}$: pre-registered two-sided sign-flip test of the per-object mean storm $W_S$ difference vs DI-CP, Holm over 7 comparators.}\label{tab:silver}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Coverage (\%)} & \multicolumn{2}{c}{Storm $W_S$ (km)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & joint & worst & storm & med.\ obj. & mean & $p_\mathrm{Holm}$ \\
+\midrule
+\textbf{DI-CP (ours)} & 89.5 & 86.2 & 86.2 & 311 & 770 & -- \\
+Lookup-Cov~\cite{flohrer2008} & 91.7 & 86.9 & 90.0 & 390 & 739 & 0.85 \\
+CGKF-style~\cite{weisman2026} & 89.9 & 84.1 & 87.9 & 382 & 734 & 0.85 \\
+Group-SCP & 89.9 & 86.6 & 87.4 & 438 & 765 & 1.00 \\
+Group-SCP (roll.) & 89.8 & 87.1 & 87.1 & 457 & 764 & 1.00 \\
+ACI~\cite{gibbs2021} & 76.0 & 68.5 & 70.8 & 688 & 1041 & $<$0.001 \\
+CQR~\cite{romano2019} & 80.2 & 71.0 & 73.5 & 215 & 557 & $<$0.001 \\
+ML-Var (GP)~\cite{moody2026} & 80.5 & 73.8 & 76.8 & 253 & 515 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,4 +1,6 @@
 # DI-CP confirmatory analysis plan v2. Written 2026-12-07, BEFORE any confirmatory TLE data was downloaded.
+# Data-source note (2026-12-07): Space-Track registration was not possible for the authors; the confirmatory
+# element sets come from a public mirror of Space-Track's own exports (see confirmatory_data.tle).
 # Supersedes plan v1 (configs/analysis_plan.yaml, kept unchanged) whose test period was seen (amendments A2, A3).
 # Development record: experiments/dev_selection/ (SELECTION_RULE_v2.txt, v2_selection_table.csv, DEV_DECISION_v2.md).
 # The lock block below is filled and committed (and archived on Zenodo) before the confirmatory run.
@@ -7,16 +9,26 @@ development_data: "everything with prediction epoch <= 2025-03-31: SpaceTrack-Ti
   objects, survivor-biased by construction of that dataset) and TU Graz orbits of the 12 gold satellites"
 
 confirmatory_data:
-  tle: "Space-Track gp_history, EPOCH 2025-03-25..2026-11-01, fetched by tools/fetch_spacetrack_v2.py with its
-        frozen selection rule (600 silver objects from SATCAT INCLUDING objects that re-entered after 2025-04-15,
-        seed 2027; plus the 12 gold satellites)"
+  tle: "Space-Track gp_history element sets as mirrored in the CC-BY-4.0 Hugging Face dataset
+        juliensimon/space-track-tle-history (files data/tle_2025.parquet and data/tle_2026.parquet, built from
+        Space-Track bulk exports; objects that later re-entered are included). Their sha256 are recorded below
+        on arrival, before any method is run. Elements are rebuilt as TLEs with sgp4init (as in development)."
+  object_selection: "frozen rule (tools/select_confirmatory.py): CelesTrak SATCAT (celestrak.org/pub/satcat.csv,
+        sha256 recorded) for names, object type, launch and decay dates; OBJECT_TYPE in {PAY, R/B, DEB};
+        LAUNCH_DATE <= 2025-03-01; DECAY_DATE empty or >= 2025-04-15 (objects that re-entered during the test window
+        are KEPT); at least one element set in 2025-04-01..2025-04-14 with mean motion 14.0-16.4 rev/day and
+        eccentricity < 0.01; mean altitude of those element sets < 900 km; names matching the constellation list
+        excluded; per altitude band (<450 / 450-600 / 600-900 km) a seeded (2027) random sample of up to 80 rocket
+        bodies, 70 debris and 50 payloads, topped up in that order to 200 objects (600 total); plus the 12 gold
+        satellites. Objects that are also development objects are allowed (time-disjoint)."
   gold: "TU Graz ITSG reduced-dynamic orbits: Swarm A/B/C, GRACE-FO 1/2 (to 2026-10-31); Sentinel-1A/1C/2A/2B/2C/3B
          (to 2026-04-30); Sentinel-3A (to 2026-03-03); thinned to 60 s by tools/thin_orbit.py"
-  space_weather: "CelesTrak SW-All.csv (observed Kp, F10.7); NOAA/NGDC archived 3-day geomagnetic forecasts for the
-                  forecast-Kp arm if the archive is reachable"
-  test_window: "prediction epochs 2025-04-15 .. end of each satellite's orbit product minus 7 days"
-  exclusions: "as v1 (manoeuvre steps, SGP4 errors, < 50 TLEs in the window); objects with no TLE in the 3 days
-               before a forecast are skipped for that forecast"
+  space_weather: "CelesTrak SW-All.csv (observed Kp, F10.7); NOAA/NGDC archived 3-day geomagnetic forecasts
+                  (www.ngdc.noaa.gov ... geomag_forecast) for the forecast-Kp arm if reachable"
+  test_window: "prediction epochs 2025-04-15 .. min(last element-set epoch in tle_2026.parquet, end of the
+                satellite's orbit product) minus 7 days"
+  exclusions: "as v1 (manoeuvre steps, SGP4 errors, < 50 element sets in the window); objects with no element set
+               in the 3 days before a forecast are skipped for that forecast"
 
 method_frozen:
   name: "DI-CP v2"

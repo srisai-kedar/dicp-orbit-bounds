@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Gold replication against TU Graz reduced-dynamic orbits (6 satellites, test Oct.\,2024--Mar.\,2025, $\alpha=0.10$, seeds 0--2). Unit of inference: ISO week $\times$ satellite.}\label{tab:gold}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Coverage (\%)} & \multicolumn{2}{c}{Storm $W_S$ (km)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & joint & worst & storm & med.\ unit & mean & $p_\mathrm{Holm}$ \\
+\midrule
+\textbf{DI-CP (ours)} & 90.8 & 88.5 & 88.5 & 70 & 98 & -- \\
+Lookup-Cov~\cite{flohrer2008} & 91.3 & 85.9 & 85.9 & 88 & 121 & 0.002 \\
+CGKF-style~\cite{weisman2026} & 87.2 & 82.8 & 82.8 & 91 & 123 & 0.001 \\
+Group-SCP & 87.5 & 84.3 & 84.3 & 82 & 118 & 0.021 \\
+Group-SCP (roll.) & 89.1 & 85.7 & 85.7 & 83 & 119 & 0.018 \\
+ACI~\cite{gibbs2021} & 89.9 & 86.4 & 86.6 & 83 & 123 & 0.007 \\
+CQR~\cite{romano2019} & 80.7 & 62.1 & 67.1 & 63 & 88 & 0.15 \\
+ML-Var (GP)~\cite{moody2026} & 84.6 & 55.3 & 71.3 & 64 & 94 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table}

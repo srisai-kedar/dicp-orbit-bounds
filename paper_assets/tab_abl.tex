@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Ablations ($\alpha=0.10$). Each row changes one component of DI-CP; all other rows use rolling
+recalibration. Silver: median over objects of the storm-window along-track Winkler score; gold: mean over
+week$\times$satellite units.}\label{tab:abl}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Silver (TLE truth)} & \multicolumn{3}{c}{Gold (precise orbits)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Variant & cov. & worst & $\tilde W_S^{\mathrm{storm}}$ & cov. & worst & $\bar W_S^{\mathrm{storm}}$ \\
+\midrule
+\textbf{DI-CP (ours)} & 89.5 & 86.2 & 311 & 90.8 & 88.5 & 97.7 \\
+static recal. & 91.1 & 88.2 & 338 & 89.2 & 87.7 & 96.2 \\
+ACI recal. (anti-windup) & 84.5 & 80.1 & 478 & 90.0 & 87.3 & 102.9 \\
++ object scale & 88.3 & 83.9 & 306 & 90.3 & 87.4 & 98.3 \\
+no drag term & 89.3 & 85.7 & 339 & 90.4 & 83.4 & 107.7 \\
+fixed $\varepsilon$ ($\beta{=}0$) & 89.5 & 85.6 & 308 & 91.4 & 89.2 & 104.5 \\
+no Mondrian groups & 89.7 & 83.9 & 300 & 89.7 & 78.5 & 105.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
