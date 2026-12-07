@@ -68,11 +68,11 @@ endpoints:
 reporting: "every pre-registered outcome is reported whatever its direction; all deviations are logged below"
 
 lock:
-  git_commit: null
-  config_sha256: null
-  dev_silver_sha256: null
-  dev_gold_sha256: null
-  zenodo_doi: null
-  locked_on: null
+  git_commit: "76f9507191c04ee745fc3514ebc76e0d2304b337"
+  config_sha256: "619aa40e90f98fbb256dc33a8b9103bd6b05e56ffdb58c11ae78c3ad38b9bb31"
+  dev_silver_sha256: "c70ec574bea55df0291820f7e30c417eefd9296f507d548c0ab97c48629ae86e"
+  dev_gold_sha256: "b0f8a12e76fd22d35e987a3c5f16e316cc853cadd5fca69024301d552cff5b8a"
+  zenodo_doi: null   # filled after the Zenodo deposit; the deposit contains this file with this commit hash
+  locked_on: "2026-12-07, before any confirmatory TLE data was downloaded"
 
 amendments: []
