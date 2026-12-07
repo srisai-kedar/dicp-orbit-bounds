@@ -43,9 +43,9 @@ def table(summ, samp, path, cap, label, seeds_sd=None):
                     f"{s.loc[m,'W_S_storm']/1e3:.1f} & {v} \\\\")
         if m == "DICP-nokp+bal|static":
             rows.append("\\midrule")
-    open(path, "w").write("\\begin{table}[t]\\centering\\caption{" + cap + "}\\label{" + label + "}\\small\n"
-                          "\\begin{tabular}{lrrrrr}\\toprule Method & Cov. & Worst & Storm cov. & $W_S$ storm (km) & Vol. rel. \\\\\\midrule\n"
-                          + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
+    open(path, "w").write("\\begin{table}[t]\\centering\\caption{" + cap + "}\\label{" + label + "}\\footnotesize\n"
+                          "\\resizebox{\\columnwidth}{!}{\\begin{tabular}{lrrrrr}\\toprule Method & Cov. & Worst & Storm cov. & $W_S$ storm (km) & Vol. rel. \\\\\\midrule\n"
+                          + "\n".join(rows) + "\n\\bottomrule\\end{tabular}}\\end{table}\n")
 
 
 g_s = pd.read_csv("results/conf_gold/summary.csv"); g = pd.read_csv("results/conf_gold/samples_seed0.csv.gz")
@@ -83,5 +83,5 @@ sf = sorted(glob.glob("results/conf_silver_s*/summary.csv"))
 if sf:
     ss = pd.concat([pd.read_csv(f) for f in sf]); sa = sorted(glob.glob("results/conf_silver_s*/samples_seed*.csv.gz"))[0]
     sam = pd.read_csv(sa); table(ss, sam, "paper/tab_conf_silver.tex", f"Confirmatory test with TLE-derived (silver) truth, mean over {ss.seed.nunique()} seeds, "
-                                 "$\\alpha=0.10$; volume ratios from seed " + sa.split("seed")[1][0] + ".", "tab:csilver")
+                                 "$\\alpha=0.10$; volume ratios from seed " + sa.split("seed")[1][0] + "; seed means 0.35 and 0.53.", "tab:csilver")
 open("paper/numbers_conf.tex", "w").write("\n".join(mac) + "\n"); print(len(mac), "macros")

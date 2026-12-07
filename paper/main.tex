@@ -33,14 +33,12 @@ We study prediction regions for SGP4 forecasts normalised by a first-order drag-
 per-axis scales grow with the object's own recent semi-major-axis decay and are turned into radial/along-track/cross-track
 boxes by Mondrian split-conformal calibration. A first, locked version of the study failed its own tests and its test period
 had been seen. We therefore froze a revised method and a new analysis plan, deposited them with a DOI, and only then
-obtained element sets and precise orbits for 15 April 2025 onward; the primary endpoint had been changed after
-development results favoured the drag model. On this untouched data, against 12 satellites with precise TU Graz
+obtained element sets and precise orbits for 15 April 2025 onward; the primary endpoint was changed after a development selection rule disfavoured the drag model. On this untouched data, against 12 satellites with precise TU Graz
 orbits, DI-CP covered \GCov\% of forecasts at a 90\% target (worst horizon/altitude/regime group \GWorst\%; storm windows
 \GStormCov\%, just below our 88\% bar, so we do not claim storm robustness). At a matched 10\% miss rate in storm
 windows its 3-D screening volume was \GVolKp$\times$ (week-cluster 95\% CI \GVolKpLo--\GVolKpHi) and \GVolLk$\times$ (\GVolLkLo--\GVolLkHi)
 that of two lookup baselines, and its along-track interval score was \GGainKp\% and \GGainLk\% lower (Holm $p\le$\,\GWinKpP; \GWeeks{} storm weeks).
-The gain is concentrated in the lower-altitude Swarm and GRACE-FO satellites; across satellites the interval for the volume ratio
-is \GSatKpLo--\GSatKpHi, which includes 1, and the higher-altitude Sentinels show no gain. A lookup stratified by decay rate recovers most of the gain (volume ratio \GVolDecRoll).
+The gain is concentrated in the lower-altitude Swarm and GRACE-FO satellites; with satellites resampled, the 95\% interval of the volume ratio against Kp-lookup is \GSatKpLo--\GSatKpHi, which includes 1, and the higher-altitude Sentinels show no pooled gain. A lookup stratified by fitted decay rate recovers about 40\% of the gain (DI-CP still needs \GVolDecRoll$\times$ its volume).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -64,7 +62,7 @@ need timely labels; for a 7-day forecast the truth arrives up to 7 days late.
 model produce smaller conjunction-screening volumes, at the same miss rate, than the strongest empirical
 baselines? Contributions: (i) DI-CP, a drag-normalised Mondrian conformal region (Sec.~\ref{sec:method}); (ii) a confirmatory
 protocol in which the method, comparators, endpoints and tests were frozen and time-stamped before the test data
-were obtained (\cite{prereg2026}; Sec.~\ref{sec:protocol}); (iii) an evaluation on 12 satellites with precise orbits over 18 months and on 581 catalogue objects (of 600 sampled), including objects that later re-entered, reporting every outcome, positive or not
+were obtained (\cite{prereg2026}; Sec.~\ref{sec:protocol}); (iii) an evaluation on 12 satellites with precise orbits over up to 18 months (about 12 for the Sentinels) and on 581 catalogue objects (of 600 sampled; 580 fall in the test window), including objects that later re-entered, reporting every outcome, positive or not
 (Sec.~\ref{sec:results}). We also report what failed during development, because it changed what we claim.
 
 \section{Related Work}
@@ -146,7 +144,7 @@ survivorship bias of our development set.
 
 \subsection{Pre-registration and development record}
 Plan v2 was committed to a version-controlled repository and archived with a DOI~\cite{prereg2026} on 7 December 2026, \emph{before}
-any confirmatory element set was downloaded; the SHA-256 of every input was recorded on arrival, before any method ran. Amendments since then are logged in the plan: technical fixes and one pipeline smoke test of a baseline on the gold test set (B1); and a reduced silver method list, the omission of the CQR, Gaussian-process and conformal-Mahalanobis comparators that the plan listed, and the post-hoc analyses below (B2). The deposited archive pre-dates both; the repository plan differs from it by the DOI field and the amendments. No element set or orbit after 1 April 2025 was loaded in any earlier analysis. The path to the frozen method matters for how much to trust it:
+any confirmatory element set was downloaded; the SHA-256 of every input was recorded on arrival, before any method ran. Amendments since then are logged in the plan: technical fixes and one pipeline smoke test of a baseline on the gold test set (B1); and a reduced silver method list, the omission of the CQR, Gaussian-process and conformal-Mahalanobis comparators that the plan listed, and the post-hoc analyses below (B2: the first two and a 13-member Holm family for H3 were fixed after the gold results were known and before any silver result). Deposit, data download, gold run and both amendments all fall on 7 December 2026, in that order. The deposited archive pre-dates both; the repository plan differs from it by the DOI field and the amendments. No element set or orbit after 1 April 2025 was loaded in any earlier analysis. The path to the frozen method matters for how much to trust it:
 (i) a first plan (v1) locked an ACI-based DI-CP that wound up under delayed labels; we replaced it with rolling recalibration
 (A2) after test-period numbers for six methods had been printed, so every v1 result is exploratory; (ii) on silver truth v1's
 pre-registered tests were negative: DI-CP's mean storm interval score was not lower than the lookup baselines (H2 unsupported) and
@@ -180,7 +178,7 @@ sits 0.04 points below our bar, so \textbf{we do not call the method storm-robus
 Kp-lookup-balanced-rolling (95\% CI \GVolKpLo--\GVolKpHi, Holm $p=\GVolKpP$) and \GVolLk$\times$ that of Lookup-balanced-static (\GVolLkLo--\GVolLkHi,
 $p=\GVolLkP$), i.e.\ about \GVolKpRed\% less volume for the same miss rate (arithmetic-mean ratios \GArithKp{} and \GArithLk).
 \textbf{H3 holds.} Its storm along-track Winkler score is \GGainKp\% (CI \GGainKpLo--\GGainKpHi, Holm $p=\GWinKpP$) lower than the first and \GGainLk\%
-(\GGainLkLo--\GGainLkHi, $p=\GWinLkP$) lower than the second ($\overline{W_S}$ \GWS\,km versus \GWSkp\,/\,\GWSlk\,km), and \GGainPanelMin--\GGainPanelMax\% lower than every online-conformal baseline
+(\GGainLkLo--\GGainLkHi, $p=\GWinLkP$) lower than the second ($\overline{W_S}$ \GWS\,km versus \GWSkp\,/\,\GWSlk\,km), and \GGainPanelMin--\GGainPanelMax\% lower than the online-conformal baselines
 (NexCP, AgACI, PID, ACI; Holm $p\le\GWinPanelP$ over the \GNfamily-member family, $p\le\GWinPanelPb$ over the \GNfamilyB{} baselines alone). Online calibration of the baselines did not close the gap.
 
 \input{tab_conf_gold.tex}
@@ -197,9 +195,9 @@ week-cluster interval captures weather variability, not variability across objec
 
 \textbf{What the ablations say.} Removing the drag term removes the gain on this data: the screening volume rises by \GNoDragUp\% (ratio DI-CP/variant \GVolVsNoDrag, CI \GVolVsNoDragLo--\GVolVsNoDragHi) and the storm score by \GGainNoDrag\%,
 although the variant's coverage is higher (worst group \GWorstNoDrag\%), i.e.\ it buys safety with width. This ablation removes the whole $\epsilon|\hat{\dot a}|\tau^k$ structure, so it supports the drag \emph{model}, not
-a specific physical mechanism, and our baselines have no decay-rate information other than the balancing cells; we therefore added, post hoc, a lookup stratified by tertile of $\hat{\dot a}$ (balanced, rolling or static): DI-CP still needs \GVolDecRoll$\times$ (\GVolDecRollLo--\GVolDecRollHi) and \GVolDecStat$\times$ (\GVolDecStatLo--\GVolDecStatHi) of its volume and has a \GGainDecRoll\% and \GGainDecStat\% lower storm score, so most of the gain over the plain lookups comes from using each object's decay rate at all, and the parametric $\tau^2$ form adds the remaining $\approx$9\%. The $K_p$ term does not
+a specific physical mechanism, and our baselines have no decay-rate information other than the balancing cells; we therefore added, post hoc, a lookup stratified by tertile of $\hat{\dot a}$ (balanced, rolling or static): DI-CP still needs \GVolDecRoll$\times$ (\GVolDecRollLo--\GVolDecRollHi) and \GVolDecStat$\times$ (\GVolDecStatLo--\GVolDecStatHi) of its volume and has a \GGainDecRoll\% and \GGainDecStat\% lower storm score, so using each object's decay rate at all accounts for roughly 40\% of the gain over the plain lookups (on a log scale) and the parametric form for the rest. The $K_p$ term does not
 help: without it the volume ratio is \GVolVsNoKp{} (\GVolVsNoKpLo--\GVolVsNoKpHi) and the storm score is slightly \emph{better} (DI-CP is $\GGainNoKp$\% relative to the variant); we therefore treat the $K_p$ prior as unsupported.
-The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%, CI $-0.3$ to $+2.4$, but sign-flip Holm $p=0.02$);
+The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%, bootstrap CI $-0.3$ to $+2.4$, sign-flip Holm $p=0.0204$);
 and omitting axis balancing, our development-time tweak, needs \GNoBalFrac\% of the volume (Table~\ref{tab:cgold} shows the reciprocal) yet has a $5.4$\% \emph{better} along-track score than DI-CP and a lower worst group (\GWorstNoBal\%).
 These variants were not the pre-registered primary, and choosing among them now would reuse the test set.
 
@@ -207,8 +205,7 @@ These variants were not the pre-registered primary, and choosing among them now 
 With TLE-derived truth (\SNtest{} forecasts per seed over \SSeeds{} seeds, reduced method list, amendment B2) DI-CP v2 was valid on \SNvalid{} of \SSeeds{} seeds:
 coverage \SCov\% on average (\SCovMin--\SCovMax\%), worst group at least \SWorstMin\%, storm windows \SStormMean\% (minimum \SStormMin\%). At a matched 10\% miss rate in storm windows it needed
 \SVolKp$\times$ the volume of Kp-lookup-balanced-rolling (week-cluster 95\% CI \SVolKpLo--\SVolKpHi, seed range \SVolKpMin--\SVolKpMax) and \SVolLk$\times$ that of Lookup-balanced-static (\SVolLkLo--\SVolLkHi), and its storm along-track score was
-\SGainKp\% and \SGainLk\% lower (seed means; Table~\ref{tab:csilver}). The advantage is similar for objects that re-entered during the test window (\SSubre, seed 0) and the rest (\SSubnore), and for rocket bodies (\SSubRB), debris (\SSubDEB)
-and payloads (\SSubPAY). Three cautions apply. Silver truth is a later TLE propagated with SGP4, so its errors are correlated with the forecast's and with the drag-rate estimate that DI-CP uses; the larger gains than on gold may partly reflect this. Objects, not forecasts,
+\SGainKp\% and \SGainLk\% lower (seed means; Table~\ref{tab:csilver}). Volume ratios against Kp-lookup in seed 0 are \SSubre{} for objects that re-entered during the test window and \SSubnore{} for the rest, and \SSubRB, \SSubDEB{} and \SSubPAY{} for rocket bodies, debris and payloads; the gain is positive in every subgroup but varies across seeds (the along-track gain over Lookup is smaller in some seeds). Three cautions apply. Silver truth is a later TLE propagated with SGP4, so its errors are correlated with the forecast's and with the drag-rate estimate that DI-CP uses; the larger gains than on gold may partly reflect this. Objects, not forecasts,
 are the independent units and we cluster only by week. And in development the same silver comparison was negative for DI-CP (Sec.~\ref{sec:protocol}); the confirmatory positive result uses the new axis-balanced version and a different period, so it should be read as consistent with, not independent proof of, the gold result.
 
 \input{tab_conf_silver.tex}

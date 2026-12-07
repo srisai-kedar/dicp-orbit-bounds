@@ -38,7 +38,7 @@ for r, t in zip(R, T):
     M(f"GLowAlt{t}", f"{ratio(st[st.gold_sat.isin(low)], r):.2f}"); M(f"GHighAlt{t}", f"{ratio(st[~st.gold_sat.isin(low)], r):.2f}")
 open("paper/numbers_robust.tex", "w").write("\n".join(mac) + "\n")
 body = "\n".join(f"{r.sat} & {r.n:,} & {r.Kp:.2f} & {r.Lk:.2f} \\\\".replace(",", "\\,") for r in tab.itertuples())
-open("paper/tab_conf_sat.tex", "w").write("\\begin{table}[t]\\centering\\caption{Post-hoc: storm-window screening volume of DI-CP v2 at a matched 10\\% miss rate, per satellite, relative to Kp-lookup-balanced-rolling and Lookup-balanced-static.}\\label{tab:sat}\\small\n"
+open("paper/tab_conf_sat.tex", "w").write("\\begin{table}[t]\\centering\\caption{Post-hoc: storm-window screening volume of DI-CP v2 at a matched 10\\% miss rate, per satellite, (DI-CP/comparator) relative to Kp-lookup-balanced-rolling and Lookup-balanced-static.}\\label{tab:sat}\\small\n"
   "\\begin{tabular}{lrrr}\\toprule Satellite & Storm n & vs Kp-lookup & vs Lookup \\\\\\midrule\n" + body + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 print(tab.round(2).to_string()); print("\n".join(mac))
 
