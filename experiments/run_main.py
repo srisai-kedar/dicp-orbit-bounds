@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--time-only-split", action="store_true",
                     help="gold mode: all objects in every split; DEV = first half of the calibration window by "
                          "label time, CAL = second half")
+    ap.add_argument("--seeds", default=None, help="comma-separated subset of cfg seed_list (resume)")
     ap.add_argument("--only", default=None, help="comma-separated method names to run (others skipped)")
     ap.add_argument("--unit-col", default="norad", help="unit of inference for per-unit tests")
     args = ap.parse_args()
@@ -92,7 +93,8 @@ def main():
     t_label = df.t_k + df.tau
     t_end = jd(args.test_end) if args.test_end else np.inf
     summaries, units, samples = [], [], {}
-    for seed in cfg["seed_list"]:
+    seeds = [int(x) for x in args.seeds.split(",")] if args.seeds else cfg["seed_list"]
+    for seed in seeds:
         rng = np.random.default_rng(seed)
         perm = rng.permutation(objs)
         nd, nc = int(0.2 * len(objs)), int(0.4 * len(objs))
@@ -125,7 +127,7 @@ def main():
                 s.update(method=m.name, seed=seed, alpha=alpha, fit_s=t1 - t0,
                          predict_us_per_sample=1e6 * (t2 - t1) / max(len(test), 1))
                 summaries.append(s)
-                if seed == cfg["seed_list"][0] and alpha == cfg["alpha"]:
+                if seed == 0 and alpha == cfg["alpha"]:
                     samples[m.name] = res
                 u = per_unit(test, res, alpha, unit_col=args.unit_col).reset_index()
                 u["method"], u["seed"], u["alpha"] = m.name, seed, alpha
