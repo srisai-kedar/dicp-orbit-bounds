@@ -72,22 +72,45 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--time-only", action="store_true", help="gold: all objects in every split; DEV = first half of "
                     "the calibration window by label time, CAL = second half")
+    ap.add_argument("--conf", action="store_true", help="confirmatory protocol of plan v2: --data = development rows (DEV and "
+                    "CAL), --test-data = confirmatory rows; test = t_k in [2025-04-15, last label - 7 d) (per gold satellite for gold)")
+    ap.add_argument("--test-data"); ap.add_argument("--gold", action="store_true")
     ap.add_argument("--dump-samples", action="store_true", help="write per-sample scores for cluster statistics")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     df = pd.read_csv(a.data).dropna(subset=["e_R", "e_S", "e_W", "adot_hat", "alt_km"]).reset_index(drop=True)
+    if a.conf:
+        PROTOCOLS["conf"] = ("2024-10-01", "2025-04-01", "2025-04-15", "2100-01-01")
     c0, c1, t0, t1 = PROTOCOLS.get(a.protocol, (a.cal_start, a.cal_end, a.test_start, a.test_end))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     json.dump(vars(a) | {"windows": [c0, c1, t0, t1]}, open(out / "meta.json", "w"), indent=1)
     lab = df.t_k + df.tau
+    if a.conf:   # confirmatory: dev rows (labels < 2025-04-01 by construction) + a separate untouched test file
+        tdf = pd.read_csv(a.test_data).dropna(subset=["e_R", "e_S", "e_W", "adot_hat", "alt_km"]).reset_index(drop=True)
+        tl = tdf.t_k + tdf.tau
+        if a.gold:   # complete horizons: per satellite, t_k < last label of that satellite - 7 d
+            end = tl.groupby(tdf.gold_sat).transform("max")
+            tdf = tdf[(tdf.t_k < end - 7.0)]
+            # gold CAL also uses confirmatory-era gold rows with t_k < 2025-04-01 and label < 2025-04-15 (plan v2)
+            extra = tdf[(tdf.t_k < jd("2025-04-01")) & (tdf.t_k + tdf.tau < jd("2025-04-15"))]
+            df = pd.concat([df, extra], ignore_index=True)
+        else:
+            tdf = tdf[tdf.t_k < tl.max() - 7.0]
+        lab = df.t_k + df.tau
     objs = np.sort(df.norad.unique())
     S, U = [], []
     for seed in [int(x) for x in a.seeds.split(",")]:
         perm = np.random.default_rng(seed).permutation(objs)
-        nd, nc = int(0.2 * len(objs)), int(0.4 * len(objs))
+        nd, nc = (int(len(objs) / 3), len(objs) - int(len(objs) / 3)) if a.conf else (int(0.2 * len(objs)), int(0.4 * len(objs)))
         dev_o, cal_o, test_o = perm[:nd], perm[nd:nd + nc], perm[nd + nc:]
         early = ((df.t_k >= jd(c0)) if c0 else True) & (lab < jd(c1))
-        if a.time_only:
+        if a.conf:
+            early_dev = lab < jd(c1)
+            if a.gold:
+                dev, cal = df[early_dev & (lab < jd(c0))], df[(df.t_k >= jd(c0)) & (df.t_k < jd(c1)) & (lab < jd("2025-04-15"))]
+            else:
+                dev, cal = df[df.norad.isin(dev_o) & early_dev], df[df.norad.isin(cal_o) & (lab >= jd(c0)) & (lab < jd(c1))]
+        elif a.time_only:
             dev_o = cal_o = test_o = objs
             lo = jd(c0) if c0 else float(df.t_k.min())
             mid = 0.5 * (lo + jd(c1))
@@ -96,13 +119,16 @@ def main():
             dev, cal = df[df.norad.isin(dev_o) & early], df[df.norad.isin(cal_o) & early]
         if len(cal) > 200_000:
             cal = cal.sample(200_000, random_state=seed)
-        test = df[df.norad.isin(test_o) & (df.t_k >= jd(t0)) & (df.t_k < jd(t1))].reset_index(drop=True)
+        if a.conf:
+            test = tdf[(tdf.t_k >= jd(t0))].reset_index(drop=True)
+        else:
+            test = df[df.norad.isin(test_o) & (df.t_k >= jd(t0)) & (df.t_k < jd(t1))].reset_index(drop=True)
         storm = test.kp_win.to_numpy() >= 5.0
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
         ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune") else \
-            [m for k in ("baselines", "dev") for m in method_set(k, cfg) if m.name in names]
+            [m for k in ("baselines", "dev", "tune") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

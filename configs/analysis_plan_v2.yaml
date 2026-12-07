@@ -75,4 +75,20 @@ lock:
   zenodo_doi: "10.5281/zenodo.24942139"   # filled after the Zenodo deposit; the deposit contains this file with this commit hash
   locked_on: "2026-12-07, before any confirmatory TLE data was downloaded"
 
-amendments: []
+amendments:
+  - id: B1
+    date: "2026-12-07 (after the Zenodo deposit, before any method was evaluated on confirmatory labels)"
+    text: >
+      Technical fixes/choices made while building the confirmatory data, none touching the selection rule or the
+      method: (i) tools/select_confirmatory.py: tz-aware timestamp scalars and row-group streaming (the first
+      version crashed before writing elements; the selection itself is unchanged and its inputs are checksummed in
+      confirmatory/manifest.json); (ii) tools/build_confirmatory.py rebuilds TLEs from the mirror columns with
+      sgp4init (nddot = 0, element number 999, revolution number 0 because the mirror has no such columns) and uses
+      per-object seed 12345 + NORAD id for silver pair sampling so that objects can be processed in parallel;
+      (iii) experiments/run_v2.py --conf implements plan fitting_data: silver DEV = dev-era rows (labels < 2025-04-01)
+      of a seeded third of the 447 dev objects, CAL = rows of the other two thirds with label time in
+      2024-10-01..2025-03-31; gold DEV = labels < 2024-10-01, CAL = epochs 2024-10-01..2025-03-31 with labels <
+      2025-04-15; test = prediction epochs >= 2025-04-15 and < (last label - 7 d) (per satellite for gold).
+      (iv) DISCLOSURE: one smoke test of the pipeline (baseline Lookup|static, gold, alpha 0.10) was run on the
+      confirmatory gold test set to verify that the runner executes (coverage 0.919); no decision depended on it.
+      Input digests: confirmatory/processed_sha256.txt.

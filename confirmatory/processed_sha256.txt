@@ -1,0 +1,5 @@
+f283f8853c844a99ea0cda6b2190dbea928b1d07e14aa92a99fb8912b86164e5  data/processed_conf/silver_conf.csv.gz
+3e43dcdf24fb1579f542cce99214cfb6c8d82a5fa97632c34afd50fa20d3fc0f  data/processed_conf/gold_conf.csv.gz
+b15e78637ecff429d53af3e85cf1c1635d0ed03028acab570fcefc2ea9ee7bc0  data/processed_conf/tle_conf.json
+490e648c067af26ead402bec8f6398c9feb63f127f272074b42febe2c168a2ac  /home/claude/conf_elements.csv.gz
+70003e920550c83cc5d4ae50b84056950b8cfb35e7771358d0cba38e7c8ba3b3  gold_conf orbit files (sorted sha256 list digest)

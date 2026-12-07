@@ -1,0 +1,24 @@
+{
+ "inputs": {
+  "satcat.csv": "6272aaca0c8a6b70dbfb8286794671417266626acecd2122526020a26919c94c",
+  "tle_2025.parquet": "9e9339cdbfc536cb91a1b5a26c898f193fdb683202f1cb1ceb7cee8bda81f64e",
+  "tle_2026.parquet": "97756945fd5c99bd7f87c3b967087432402dc3f086338c3aae8666e84ada484e"
+ },
+ "candidates": 6794,
+ "chosen": 600,
+ "chosen_reentered_in_window": 234,
+ "by_band_type": {
+  "<450|ROCKET BODY": 39,
+  "<450|DEBRIS": 55,
+  "<450|PAYLOAD": 106,
+  "450-600|ROCKET BODY": 80,
+  "450-600|DEBRIS": 70,
+  "450-600|PAYLOAD": 50,
+  "600-900|ROCKET BODY": 80,
+  "600-900|DEBRIS": 70,
+  "600-900|PAYLOAD": 50
+ },
+ "element_rows": 744947,
+ "last_epoch": "2026-12-05T23:58:12.884736",
+ "elements_sha256": "490e648c067af26ead402bec8f6398c9feb63f127f272074b42febe2c168a2ac"
+}
