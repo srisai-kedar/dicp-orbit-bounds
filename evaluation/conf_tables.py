@@ -84,7 +84,4 @@ if sf:
     ss = pd.concat([pd.read_csv(f) for f in sf]); sa = sorted(glob.glob("results/conf_silver_s*/samples_seed*.csv.gz"))[0]
     sam = pd.read_csv(sa); table(ss, sam, "paper/tab_conf_silver.tex", f"Confirmatory test with TLE-derived (silver) truth, mean over {ss.seed.nunique()} seeds, "
                                  "$\\alpha=0.10$; volume ratios from seed " + sa.split("seed")[1][0] + ".", "tab:csilver")
-    s = ss[ss.alpha == 0.10]; v = s[s.method == OURS]
-    M("SCov", pct(v.coverage.mean())); M("SCovMin", pct(v.coverage.min())); M("SCovMax", pct(v.coverage.max())); M("SWorstMin", pct(v.worst.min()))
-    M("SStorm", pct(v.storm_cov.mean())); M("SSeeds", ss.seed.nunique()); M("SNtest", f"{int(v.n.mean()):,}".replace(",", "\\,"))
 open("paper/numbers_conf.tex", "w").write("\n".join(mac) + "\n"); print(len(mac), "macros")

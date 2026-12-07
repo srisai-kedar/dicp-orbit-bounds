@@ -10,13 +10,14 @@
 \input{numbers.tex}
 \input{numbers_conf.tex}
 \input{numbers_robust.tex}
+\input{numbers_silver.tex}
 % Fallbacks so the draft compiles before the S1 run finishes (replaced by numbers.tex once S1 is logged).
 % S1 macros now come from numbers.tex
 \providecommand{\SoneCov}{??}\providecommand{\SoneWorst}{??}\providecommand{\SoneStormCov}{??}
 \providecommand{\SoneGainLookup}{??}\providecommand{\SonePLookup}{??}
 \providecommand{\SoneStormMedDICP}{??}\providecommand{\SoneStormMedLookup}{??}
 
-\providecommand{\SILVERPARA}{[silver results pending]}
+
 \begin{document}
 
 \title{Drag-Normalized Conformal Prediction Regions for TLE/SGP4 Orbit Forecasts: A Pre-Registered Confirmatory Study}
@@ -203,7 +204,14 @@ and omitting axis balancing, our development-time tweak, needs \GNoBalFrac\% of 
 These variants were not the pre-registered primary, and choosing among them now would reuse the test set.
 
 \subsection{Silver truth (TLE-derived)}
-\SILVERPARA
+With TLE-derived truth (\SNtest{} forecasts per seed over \SSeeds{} seeds, reduced method list, amendment B2) DI-CP v2 was valid on \SNvalid{} of \SSeeds{} seeds:
+coverage \SCov\% on average (\SCovMin--\SCovMax\%), worst group at least \SWorstMin\%, storm windows \SStormMean\% (minimum \SStormMin\%). At a matched 10\% miss rate in storm windows it needed
+\SVolKp$\times$ the volume of Kp-lookup-balanced-rolling (week-cluster 95\% CI \SVolKpLo--\SVolKpHi, seed range \SVolKpMin--\SVolKpMax) and \SVolLk$\times$ that of Lookup-balanced-static (\SVolLkLo--\SVolLkHi), and its storm along-track score was
+\SGainKp\% and \SGainLk\% lower (seed means; Table~\ref{tab:csilver}). The advantage is similar for objects that re-entered during the test window (\SSubre, seed 0) and the rest (\SSubnore), and for rocket bodies (\SSubRB), debris (\SSubDEB)
+and payloads (\SSubPAY). Three cautions apply. Silver truth is a later TLE propagated with SGP4, so its errors are correlated with the forecast's and with the drag-rate estimate that DI-CP uses; the larger gains than on gold may partly reflect this. Objects, not forecasts,
+are the independent units and we cluster only by week. And in development the same silver comparison was negative for DI-CP (Sec.~\ref{sec:protocol}); the confirmatory positive result uses the new axis-balanced version and a different period, so it should be read as consistent with, not independent proof of, the gold result.
+
+\input{tab_conf_silver.tex}
 
 \section{Limitations}
 (1) \emph{Truth.} Gold uses 12 smooth, well-tracked payloads, seven of them higher-altitude Sentinels with weak drag, and the effect is confined to the five lower-altitude satellites (Sec.~V-B); most of the catalogue is debris whose TLEs are noisier and which may manoeuvre or tumble.
