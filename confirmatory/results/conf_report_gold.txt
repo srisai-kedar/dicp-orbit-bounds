@@ -1,0 +1,59 @@
+=== H1 validity, alpha=0.10 ===
+gold (deterministic, one run)
+                         coverage  worst  storm_cov  quiet_cov       W_R        W_S       W_W  W_S_storm  logvol
+method                                                                                                         
+DICP+bal|rolling           0.898  0.879      0.879      0.902   808.125  19401.529   815.444  44918.711  21.653
+DICP+bal|static            0.898  0.860      0.880      0.903   848.502  19367.101   858.181  44473.788  21.800
+DICP-nodrag+bal|static     0.926  0.906      0.928      0.920  1086.485  23514.427   982.725  52672.348  22.166
+DICP-nokp+bal|static       0.900  0.858      0.877      0.905   852.692  18973.932   862.521  43141.397  21.808
+DICP|rolling               0.898  0.877      0.877      0.902   985.188  18304.821   882.654  41830.993  21.779
+DICP|static                0.906  0.848      0.891      0.909  1251.101  18574.552  1030.709  42201.294  22.139
+KpLookup+bal|aci_g0005     0.900  0.889      0.889      0.903   891.943  26437.429   854.626  52014.330  22.187
+KpLookup+bal|agaci         0.900  0.888      0.888      0.903   893.985  26568.124   857.023  52549.458  22.191
+KpLookup+bal|nexcp         0.901  0.889      0.889      0.903   885.610  26271.218   848.719  51543.792  22.178
+KpLookup+bal|pid_lr001     0.901  0.891      0.891      0.903   884.632  26261.034   847.611  51412.634  22.177
+KpLookup+bal|rolling       0.900  0.888      0.888      0.903   885.448  26254.856   848.048  51454.668  22.174
+KpLookup|rolling           0.900  0.890      0.890      0.903   877.419  27637.610   853.651  53285.236  22.255
+Lookup+bal|static          0.917  0.903      0.910      0.916   913.356  26883.958   875.214  51974.592  22.298
+Lookup|static              0.919  0.908      0.917      0.918   913.817  30059.237   885.871  57066.801  22.445
+
+valid on gold (cov>=.88 & worst>=.80): ['DICP+bal|rolling', 'DICP+bal|static', 'DICP-nodrag+bal|static', 'DICP-nokp+bal|static', 'DICP|rolling', 'DICP|static', 'KpLookup+bal|aci_g0005', 'KpLookup+bal|agaci', 'KpLookup+bal|nexcp', 'KpLookup+bal|pid_lr001', 'KpLookup+bal|rolling', 'KpLookup|rolling', 'Lookup+bal|static', 'Lookup|static']
+storm-robust wording allowed (gold storm cov >= .88): False
+
+=== H2 primary: gold storm 3-D screening volume at matched 10% miss, DI-CP v2 / comparator ===
+storm samples 57150 satellites 12
+KpLookup+bal|rolling     ratio=0.861 95%CI [0.819,0.902] p1=0.0005 holm=0.0010 weeks=66
+Lookup+bal|static        ratio=0.873 95%CI [0.829,0.920] p1=0.0005 holm=0.0010 weeks=66
+H2 claimed: True
+
+=== H3: gold storm along-track Winkler, comparator - DI-CP, per-ISO-week sign flip, Holm over valid panel ===
+DICP+bal|rolling           gain=+1.0% CI [-0.3,+2.4] p=0.0053 holm=0.0204 clusters=66
+DICP-nodrag+bal|static     gain=+15.6% CI [+11.0,+20.6] p=0.0000 holm=0.0001 clusters=66
+DICP-nokp+bal|static       gain=-3.1% CI [-6.6,-0.1] p=0.0316 holm=0.0633 clusters=66
+DICP|rolling               gain=-6.3% CI [-10.3,-2.6] p=0.0705 holm=0.0705 clusters=66
+DICP|static                gain=-5.4% CI [-6.5,-4.2] p=0.0000 holm=0.0001 clusters=66
+KpLookup+bal|aci_g0005     gain=+14.5% CI [+10.1,+18.7] p=0.0035 holm=0.0204 clusters=66
+KpLookup+bal|agaci         gain=+15.4% CI [+11.1,+19.4] p=0.0019 holm=0.0156 clusters=66
+KpLookup+bal|nexcp         gain=+13.7% CI [+9.6,+17.8] p=0.0033 holm=0.0204 clusters=66
+KpLookup+bal|pid_lr001     gain=+13.5% CI [+9.5,+17.6] p=0.0029 holm=0.0204 clusters=66
+KpLookup+bal|rolling       gain=+13.6% CI [+9.4,+17.8] p=0.0031 holm=0.0204 clusters=66
+KpLookup|rolling           gain=+16.5% CI [+11.8,+21.2] p=0.0000 holm=0.0001 clusters=66
+Lookup+bal|static          gain=+14.4% CI [+10.6,+18.5] p=0.0000 holm=0.0002 clusters=66
+Lookup|static              gain=+22.1% CI [+17.3,+27.0] p=0.0000 holm=0.0001 clusters=66
+
+=== secondary: screening volume ratio on gold storm vs every method (all, not only valid) ===
+DICP+bal|rolling           ratio=1.207 [1.168,1.247]
+DICP-nodrag+bal|static     ratio=0.761 [0.721,0.793]
+DICP-nokp+bal|static       ratio=1.007 [0.987,1.023]
+DICP|rolling               ratio=0.861 [0.779,0.941]
+DICP|static                ratio=0.510 [0.467,0.551]
+KpLookup+bal|aci_g0005     ratio=0.845 [0.800,0.888]
+KpLookup+bal|agaci         ratio=0.834 [0.790,0.876]
+KpLookup+bal|nexcp         ratio=0.863 [0.824,0.903]
+KpLookup+bal|pid_lr001     ratio=0.875 [0.837,0.915]
+KpLookup+bal|rolling       ratio=0.861 [0.822,0.900]
+KpLookup|rolling           ratio=0.806 [0.765,0.847]
+Lookup+bal|static          ratio=0.873 [0.829,0.919]
+Lookup|static              ratio=0.778 [0.735,0.813]
+
+=== secondary: silver screening volume (storm, truth = later TLE), per seed ===
