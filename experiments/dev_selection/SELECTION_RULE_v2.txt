@@ -1,0 +1,9 @@
+DI-CP v2 selection rule (written 2026-12-07 after seeing the dev_R grid, BEFORE the dev_P DI-CP rows finished).
+Development data only (all data up to 2025-03-31). Candidates: every DICP* method in run_v2 'dev' set.
+1. Eligible if, averaged over seeds 0-4, it meets coverage >= 0.88, worst-group >= 0.80 and storm coverage >= 0.85
+   on BOTH protocols dev_P and dev_R (alpha = 0.10).
+2. Among eligible candidates: lowest mean of storm-window along-track Winkler (W_S_storm) over the two protocols.
+3. Ties within 2%: the simpler method (fewer components) wins.
+4. If no candidate is eligible: report that, and choose by rule 2 among candidates meeting coverage >= 0.88 and
+   worst >= 0.80 on both protocols, flagging storm coverage as a limitation.
+Baselines get the same budget: the best balanced-lookup and online variants by the same rule are the comparators.
