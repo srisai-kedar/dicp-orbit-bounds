@@ -9,6 +9,7 @@
 \newtheorem{proposition}{Proposition}
 \input{numbers.tex}
 % Fallbacks so the draft compiles before the S1 run finishes (replaced by numbers.tex once S1 is logged).
+% S1 macros now come from numbers.tex
 \providecommand{\SoneCov}{??}\providecommand{\SoneWorst}{??}\providecommand{\SoneStormCov}{??}
 \providecommand{\SoneGainLookup}{??}\providecommand{\SonePLookup}{??}
 \providecommand{\SoneStormMedDICP}{??}\providecommand{\SoneStormMedLookup}{??}
@@ -36,7 +37,9 @@ regime/horizon/altitude group $\ge$\DICPworstMin\% at a 90\% target), while lear
 baselines under-covered by \UnderMin--\UnderMax{} points. Against precise TU Graz orbits, DI-CP's storm-window interval score was
 \GoldGainMin--\GoldGainMax\% lower than every comparator that held coverage ($p_\mathrm{Holm}\le\GoldPMax$).
 Against TLE-derived truth, it was \StormMedRed\% sharper for the median object but not for the mean, which is
-dominated by fast-decaying debris; we report this pre-registered null alongside the positive results.
+dominated by fast-decaying debris; we report this pre-registered null alongside the positive results. With the
+May 2024 G5 storm held out, DI-CP's storm interval score was \SoneGainMin--\SoneGainMax\% lower than all
+coverage-holding baselines, at the cost of storm coverage falling to \SoneStormCov\%.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -229,24 +232,34 @@ ACI oscillates because miss feedback arrives up to 7 days late.}\label{fig:storm
 \end{figure}
 
 \textit{Reversed-time sensitivity (S1).} Calibrating on Oct.\,2024--Mar.\,2025 and testing on May--Sep.\,2024,
-which contains the G5 storm, DI-CP covered \SoneCov\% (worst \SoneWorst\%, storm \SoneStormCov\%); its median storm
-$W_S$ was \SoneStormMedDICP\,km versus \SoneStormMedLookup\,km for Lookup-Cov (mean difference \SoneGainLookup\%,
-$p_\mathrm{Holm}=\SonePLookup$).
+which contains the 10--11 May G5 storm (non-causal; Table~\ref{tab:s1}), DI-CP's storm-window $W_S$ was
+\SoneGainMin--\SoneGainMax\% lower than every coverage-holding comparator ($p_\mathrm{Holm}\SonePMax$; median
+object \SoneStormMedDICP\,km vs \SoneStormMedLookup\,km for Lookup-Cov). Its coverage, however, was
+\SoneCovMin--\SoneCovMax\% (bar met on \SoneNvalid{} of 5 seeds) and \SoneStormCov\% in storm windows versus
+\SoneStormCovLookup\% for Lookup-Cov: under the strongest shift, DI-CP trades a few points of storm coverage for
+much tighter regions, a trade the proper score rewards but that operators must weigh.
+
+\input{tab_s1.tex}
 
 \textit{Cost.} DI-CP fits in \DICPfit\,s and predicts in \DICPus\,$\mu$s per forecast on one CPU core, versus
 \GPfit\,s and \CQRfit\,s to fit ML-Var and CQR.
 
 \section{Discussion and Limitations}
 DI-CP delivers storm-robust coverage and, where the truth is precise, uniformly sharper storm-time regions. With
-TLE-derived truth, its advantage holds for the typical object but not in the mean, because silver truth inherits
-TLE noise and a minority of decaying objects dominate interval scores. Three limitations stand out. The TLE
+TLE-derived truth, the picture depends on the shift: in the causal split its advantage holds for the typical
+object but not in the mean, because silver truth inherits TLE noise and a minority of decaying objects dominate
+interval scores; with the G5 storm in the test window it is large in both, but storm coverage drops to
+\SoneStormCov\%. Four limitations stand out. The TLE
 cadence is one per object per day, which thins short horizons. Rolling recalibration has no finite-sample
 guarantee beyond Prop.~\ref{prop:inv}; the coverage dip after the October storm (Fig.~\ref{fig:storm}) shows the
-residual shift. Finally, the object list is drawn from objects alive in 2025, so re-entered objects are missing.
+residual shift. The object list is drawn from objects alive in 2025, so re-entered objects are missing. Finally, the method
+changed after the plan was locked (amendment A2); although the replacement was chosen on development data only,
+the gold replication and S1 are the cleanest evidence.
 
 \section{Conclusion and TAES Roadmap}
 A first-order drag model, used only to normalize errors, turns TLE forecasts into prediction regions that hold
-coverage through G4--G5 storms and beat static and adaptive baselines on precise-orbit truth. For the TAES
+coverage through G4 storms, beat static and adaptive baselines on precise-orbit truth, and sharpen storm
+regions by \SoneGainMin--\SoneGainMax\% when the G5 storm is held out. For the TAES
 extension we plan to (i) add a heavy-tail-aware normalizer term for decaying objects, the failure mode exposed by
 the silver mean; (ii) propagate DI-CP regions into collision-probability and manoeuvre-decision studies;
 (iii) extend gold truth to the full ITSG and ILRS satellite sets and to Space-Track histories from 2023; and

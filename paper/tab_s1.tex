@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Reversed-time sensitivity S1 (calibrate Oct.\,2024--Mar.\,2025, test May--Sep.\,2024, which contains the 10--11 May 2024 G5 storm; non-causal, $\alpha=0.10$).}\label{tab:s1}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Coverage (\%)} & \multicolumn{2}{c}{Storm $W_S$ (km)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & joint & worst & storm & med.\ obj. & mean & $p_\mathrm{Holm}$ \\
+\midrule
+\textbf{DI-CP (ours)} & 88.1 & 83.8 & 83.8 & 263 & 371 & -- \\
+Lookup-Cov~\cite{flohrer2008} & 92.6 & 89.2 & 91.0 & 450 & 514 & $<$0.001 \\
+CGKF-style~\cite{weisman2026} & 90.7 & 87.2 & 88.9 & 444 & 508 & $<$0.001 \\
+Group-SCP & 91.6 & 87.7 & 90.1 & 568 & 636 & $<$0.001 \\
+Group-SCP (roll.) & 89.7 & 87.8 & 87.8 & 478 & 591 & $<$0.001 \\
+ACI~\cite{gibbs2021} & 76.4 & 69.0 & 72.2 & 615 & 761 & $<$0.001 \\
+CQR~\cite{romano2019} & 83.6 & 76.8 & 77.7 & 182 & 264 & $<$0.001 \\
+ML-Var (GP)~\cite{moody2026} & 77.8 & 71.9 & 72.2 & 198 & 288 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
