@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  8 DEC 2026 21:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  8 DEC 2026 21:40
 entering extended mode
 **main.tex
 (./main.tex
@@ -753,7 +753,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2990) in paragraph at lines 56--58
+Underfull \hbox (badness 2990) in paragraph at lines 54--56
 []\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---space sit-u-a-tional aware-ness,
  two-line el-e-
  []
@@ -764,7 +764,7 @@ dist/fonts/enc/dvips/base/8r.enc}
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-44.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
@@ -820,7 +820,7 @@ ive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8
 a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 254587 bytes).
+Output written on main.pdf (6 pages, 255143 bytes).
 PDF statistics:
  330 PDF objects out of 1000 (max. 8388607)
  281 compressed objects within 3 object streams

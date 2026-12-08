@@ -46,10 +46,8 @@ criteria were committed before the data were opened. (1) On 12 satellites with p
 matched 10\% miss rate, but storm coverage was \GStormCov\% (below our 88\% bar) and across satellites the effect was not established.
 (2) A replication on six other satellites over 2003--17 gave the same ratios (0.86, 0.85) but missed its pre-registered criterion
 (upper bound 1.02) and its worst-group validity bar. (3) A version with rolling recalibration, selected on all data used so far, was
-tested on eight untouched years (2006--16). The pre-specified run was contaminated by defective reference orbits; after a disclosed,
-method-agnostic orbit check it was valid (coverage 89.4\%, storm 88.2\%, worst group $\ge$80\% in every year) and needed 0.39--0.62$\times$
-the storm volume of three lookup baselines (all cluster CIs below 1), or 0.73--0.82$\times$ when two years in which the lookups failed
-badly are removed. Along-track interval scores were 17--34\% lower. A decay-rate-stratified lookup is the closest competitor and the
+tested on eight untouched years (2006--16). The pre-specified run was contaminated by defective reference orbits: it was valid on average but failed H2 against one lookup (1.11, 0.75--2.17) and gave far worse along-track scores. After a disclosed, method-agnostic orbit check adopted once those results were seen, it was valid (coverage 89.4\%, storm 88.2\%, worst group $\ge$80\% in every year) and needed 0.39--0.62$\times$
+the storm volume of three lookup baselines (all cluster CIs below 1), or 0.73--0.82$\times$ without the two 2011 clusters in which the Kp-lookups failed badly (CI against Lookup 0.67--1.02); along-track interval scores were then 17--34\% lower. A decay-rate-stratified lookup is the closest competitor and the
 $K_p$ term contributes nothing.
 \end{abstract}
 
@@ -233,18 +231,17 @@ And a lookup stratified by decay rate nearly ties DI-CP here (ratio 0.98), so th
 \input{tab_hist.tex}
 
 \subsection{Third locked test: DI-CP v4 on untouched years (plan v4)}\label{sec:v4}
-Both gold tests favoured DI-CP's rolling arm (0.83$\times$ and 0.81$\times$ the static primary's volume). Before opening any further data we committed a mechanical rule that chose,
+Both gold tests favoured DI-CP's rolling arm (0.83$\times$ and 0.81$\times$ the static primary's volume). Before reading any further data (the eight TLE files had been downloaded and hashed, not read) we committed a mechanical rule that chose,
 on the data already analysed (Secs.~V-A and V-D), among three recalibration schemes for the unchanged DI-CP scales; it picked a rolling buffer of 500 scores per horizon$\times$altitude group
-(``DI-CP v4''; worst group $\ge$80\% in all eight development sets), and rejected per-object recalibration (one set below 80\%). Plan v4 then fixed the comparators (the two lookups and a Kp-lookup with
+(``DI-CP v4''; worst group $\ge$80\% in all eight development sets), and per-object recalibration, which was also valid, needed more volume (0.69 vs 0.59 of Kp-lookup's). Plan v4 then fixed the comparators (the two lookups and a Kp-lookup with
 the same calibration as DI-CP v4), endpoints and inference, and the test data: the same six satellites in the eight unused years 2006--08, 2010--11, 2013--14 and 2016 (Table~\ref{tab:v4}).
 
-\textbf{Pre-specified run.} It met H1 (coverage 89.3\%, storm 88.0\%, six of eight valid years) and H2 against both Kp-lookups (0.43 and 0.38, upper bounds 0.88 and 0.82) but \emph{not} against
-Lookup (1.11, 0.75--2.17), and some values were non-physical (along-track widths above $10^4$\,km). A method-agnostic check, comparing each reference orbit with SGP4 of every TLE at the TLE's own epoch,
+\textbf{Pre-specified run.} It met H1 (coverage 89.3\%, storm 88.0\%, six of eight valid years) and H2 against both Kp-lookups (0.43 and 0.38, upper bounds 0.88 and 0.82) but \emph{not} against Lookup (1.11, 0.75--2.17), and H3 failed: along-track scores were several times worse than every comparator's, with non-physical widths above $10^4$\,km. A method-agnostic check, comparing each reference orbit with SGP4 of every TLE at the TLE's own epoch,
 showed that TU Graz's MetOp-B orbits for 2013 are about 14\,000\,km off on 138 of 246 epochs, and 16 TerraSAR-X epochs in 2010--11 are over 100\,km off (the plan v3 data have one such epoch in about 14\,000).
 \textbf{Amendment D1}, adopted after we had seen the pre-specified result, keeps a forecast only if its label day has a TLE epoch and all of that day's epochs agree with the reference orbit within 100\,km
-(96.6\% of forecasts kept), for every method and split. \textbf{With D1}, DI-CP v4 was valid in all eight years (coverage 89.4\%, storm 88.2\%) and needed 0.43$\times$, 0.62$\times$ and 0.39$\times$ the storm screening
+(96.6\% of all pairs and 96.0\% of test forecasts kept), for every method and split. \textbf{With D1}, DI-CP v4 was valid in all eight years (coverage 89.4\%, storm 88.2\%, though below 88\% in 2006 and 2010) and needed 0.43$\times$, 0.62$\times$ and 0.39$\times$ the storm screening
 volume of the three comparators (95\% cluster CIs 0.16--0.86, 0.40--0.92, 0.14--0.81; Holm $p\le0.007$); along-track scores were 26.7\%, 17.3\% and 34.0\% lower ($p\le3\times10^{-4}$, 102 storm weeks), and it gained in 8 of 9
-clusters with at least 500 storm forecasts. Much of the gap to the Kp-lookups comes from 2011, when their $K_p$-split cells, trained on a few bad TLEs, produced boxes about 1000$\times$ too large; without the two 2011 clusters the ratios are
+clusters with at least 500 storm forecasts. Much of the gap to the Kp-lookups comes from 2011, when their $K_p$-split cells produced boxes about 1000$\times$ too large, for reasons we have not isolated (GRACE had no flagged epochs that year); without the two 2011 clusters the ratios are
 0.76 (0.60--0.99), 0.82 (0.67--1.02) and 0.73 (0.58--0.95). The decay-rate lookup is again the closest baseline (0.70), the drag ablation of the static model is inconclusive here (0.95, 0.84--1.11), and applying D1 to the plan v3
 data moves that replication's upper bound from 1.02 to 0.98, which shows how fragile a single verdict is to data handling. Because D1 was adopted after the results were seen, we regard test (3) as strong but not fully confirmatory evidence.
 
@@ -263,9 +260,9 @@ Silver truth covers it but inherits SGP4 error. (2) \emph{Storm weeks.} There ar
 it assumes uniformly distributed secondaries and ignores probability of collision and manoeuvre decisions. (6) \emph{Comparators.} The learned and Mahalanobis comparators were run only post hoc (Sec.~V-D), and published learned covariance models~\cite{moody2026,escribano2025} were re-implemented in spirit, not reproduced. (7) We use realised, not forecast, $K_p$, although the $K_p$ term contributes nothing in any test.
 
 \section{Conclusion}
-Normalising TLE errors by a first-order drag model and calibrating the result conformally gives smaller conjunction-screening volumes than strong lookup baselines at the same miss rate in three tests locked
-before their data were opened, with a strongly consistent along-track gain. The evidence is graded, not uniform: the static version's first test was valid only on average and its replication missed the pre-registered bound;
-the rolling version passed every criterion on eight untouched years only after a disclosed reference-orbit check, and part of its margin comes from the baselines' failures in one year. Most of the gain comes from using each
+In three tests locked before their data were read, point estimates favoured drag-normalised conformal regions over strong lookup baselines in storm-window screening volume at the same miss rate, but the
+pre-registered criteria were met only in the third test, and only after a reference-orbit check adopted once the pre-specified result was seen; the first test was valid only on average and not established across
+satellites, and the replication missed its bound. The along-track gain held in three of four locked analyses. Part of the third test's margin comes from the baselines' failures in one year, most of the gain comes from using each
 object's decay rate, and the $K_p$ prior is unsupported. Next: a collision-probability study, TLE-quality screening inside the method, and further precise-orbit truth.
 
 \textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.24942139}; element sets are from the public mirror~\cite{spacetrackmirror}

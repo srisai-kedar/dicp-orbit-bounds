@@ -41,7 +41,7 @@ for c in PRIM + [m for m in ms if m not in PRIM + [O]]:
     P(f"{c:26s} ratio={pt:.3f} 95%[{res[c][1]:.2f},{res[c][2]:.2f}] p1={p1:.4f} arith={ar:.3f}")
 pd.DataFrame([(c, *v) for c, v in res.items()], columns=["method", "ratio", "lo", "hi", "p1"]).to_csv("results/v4_qc/h2_ratios.csv", index=False)
 adj = holm([res[c][3] for c in PRIM])
-P("Holm(2) p:", [round(a, 4) for a in adj], "REPLICATED:", all(res[c][2] < 1 for c in PRIM))
+P("Holm p:", [round(a, 4) for a in adj], "REPLICATED:", all(res[c][2] < 1 for c in PRIM))
 # cross-fitted (deployable) k: alternate storm weeks
 wk = (st.t_k // 7).astype(int).to_numpy(); od = (wk % 2 == 1)
 def cf(m):
@@ -56,7 +56,7 @@ for u in units:
     x = by[u]
     if len(x) >= 500:
         a, b2 = r(x, O, PRIM[0]), r(x, O, PRIM[2]); nc += 1; nwin += a < 1
-        P(f"  {u:14s} n={len(x):6d} vsKp={a:.2f} vsLk={b2:.2f} covDICP={(x[f'm|{O}']<=1).mean():.3f} covKp={(x[f'm|{PRIM[0]}']<=1).mean():.3f}")
+        P(f"  {u:14s} n={len(x):6d} vsKp={a:.2f} vsKpf={b2:.2f} covDICP={(x[f'm|{O}']<=1).mean():.3f} covKp={(x[f'm|{PRIM[0]}']<=1).mean():.3f}")
 P(f"clusters with ratio<1 vs Kp-lookup: {nwin}/{nc}")
 P("\n== per satellite and per horizon, Kp>=7 ==")
 for s_ in sorted(st.gold_sat.unique()):
