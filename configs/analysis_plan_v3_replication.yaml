@@ -45,3 +45,13 @@ endpoints:
   H3: "storm along-track Winkler, DI-CP vs each primary comparator, ISO-week sign-flip (1e5 draws); raw and Holm(2) p"
   G_generality: "number of trajectory-group x year clusters (with >= 500 storm forecasts) in which the ratio vs Kp-lookup is < 1"
 reporting: All endpoints, all methods, all clusters reported whatever the direction. Any deviation is logged as an amendment.
+amendments:
+  - id: C1
+    date: "2026-12-08, before any method was run on historical data"
+    text: >
+      Data-integrity check (median |along-track error| at tau < 6 h) failed for pre-2017 years (15-38 km, scaling with
+      the year). Cause: src/data/groops.py used a fixed GPS-UTC = 18 s, exact only from 2017-01-01. Replaced by the IERS
+      leap-second table. All v1/v2 development and confirmatory gold data start after 2017-01-01, so their results are
+      unchanged. After the fix the check gives 0.49-0.82 km for all six satellites. Orbit-file and element digests are in
+      confirmatory/hist_inputs_sha256.txt. Known coverage gaps (source has no file): CHAMP and some GRACE days;
+      TerraSAR-X/TanDEM-X products end in May 2017, so they have no 2017 test window.
