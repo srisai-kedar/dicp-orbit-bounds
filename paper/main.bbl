@@ -28,7 +28,7 @@ F.~R. Hoots and R.~L. Roehrich, ``Models for propagation of {NORAD} element
 \bibitem{vallado2006}
 D.~A. Vallado, P.~Crawford, R.~Hujsak, and T.~S. Kelso, ``Revisiting
   {Spacetrack Report \#3},'' in \emph{Proc. AIAA/AAS Astrodynamics Specialist
-  Conf.}, 2006, aIAA 2006-6753.
+  Conf.}, 2006, {AIAA} Paper 2006-6753.
 
 \bibitem{flohrer2008}
 T.~Flohrer, H.~Krag, and H.~Klinkrad, ``Assessment and categorization of {TLE}
@@ -130,7 +130,7 @@ J.~Simon, ``Space-track tle history (hugging face dataset
 {Institute of Geodesy, Graz University of Technology}, ``Satellite orbit
   products ({ITSG} operational reduced-dynamic orbits),''
   \url{https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/},
-  accessed Dec. 2026, 2026.
+  accessed Dec. 2026.
 
 \bibitem{suesser2022}
 B.~Suesser-Rechberger, S.~Krauss, S.~Strasser, and T.~Mayer-G{\"u}rr,
@@ -139,7 +139,7 @@ B.~Suesser-Rechberger, S.~Krauss, S.~Strasser, and T.~Mayer-G{\"u}rr,
 
 \bibitem{celestrak_sw}
 T.~S. Kelso, ``{CelesTrak} space weather data ({SW-All.csv}),''
-  \url{https://celestrak.org/SpaceData/}, accessed Dec. 2026, 2026.
+  \url{https://celestrak.org/SpaceData/}, accessed Dec. 2026.
 
 \bibitem{winkler1972}
 R.~L. Winkler, ``A decision-theoretic approach to interval estimation,''

@@ -88,6 +88,7 @@ def main():
     ap.add_argument("--conf", action="store_true", help="confirmatory protocol of plan v2: --data = development rows (DEV and "
                     "CAL), --test-data = confirmatory rows; test = t_k in [2025-04-15, last label - 7 d) (per gold satellite for gold)")
     ap.add_argument("--test-data"); ap.add_argument("--gold", action="store_true")
+    ap.add_argument("--hist-year", type=int, help="plan v3: per-year DEV Jan-Mar, CAL Apr-May, TEST Jun 1-Dec 24")
     ap.add_argument("--holdout-sat", help="gold --conf: fit DEV/CAL on the other satellites, test only on this one")
     ap.add_argument("--dump-samples", action="store_true", help="write per-sample scores for cluster statistics")
     a = ap.parse_args()
@@ -142,6 +143,11 @@ def main():
                 test = test[test.gold_sat == a.holdout_sat].reset_index(drop=True)
         else:
             test = df[df.norad.isin(test_o) & (df.t_k >= jd(t0)) & (df.t_k < jd(t1))].reset_index(drop=True)
+        if a.hist_year:
+            Y = a.hist_year
+            dev = df[(df.t_k >= jd(f"{Y}-01-01")) & (lab < jd(f"{Y}-04-01"))]
+            cal = df[(df.t_k >= jd(f"{Y}-04-01")) & (lab < jd(f"{Y}-06-01"))]
+            test = df[(df.t_k >= jd(f"{Y}-06-01")) & (df.t_k < jd(f"{Y}-12-24"))].reset_index(drop=True)
         storm = test.kp_win.to_numpy() >= 5.0
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])

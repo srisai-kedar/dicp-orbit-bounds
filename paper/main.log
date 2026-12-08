@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  8 DEC 2026 12:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  8 DEC 2026 14:17
 entering extended mode
 **main.tex
 (./main.tex
@@ -740,19 +740,20 @@ Package hyperref Info: Link coloring OFF on input line 22.
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2990) in paragraph at lines 45--47
+Underfull \hbox (badness 2990) in paragraph at lines 54--56
 []\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---space sit-u-a-tional aware-ness,
  two-line el-e-
  []
@@ -763,24 +764,24 @@ dist/fonts/enc/dvips/base/8r.enc}
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-34.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ) [2]
-(./tab_conf_gold.tex) (./tab_conf_sat.tex) [3] (./tab_conf_silver.tex)
-(./tab_post.tex) [4] (./main.bbl
+Underfull \vbox (badness 1406) has occurred while \output is active []
+
+
+(./tab_conf_gold.tex) [3] (./tab_conf_sat.tex)
+Underfull \vbox (badness 2197) has occurred while \output is active []
+
+
+(./tab_conf_silver.tex) [4] (./tab_post.tex) (./main.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 124--128
 []\OT1/ptm/m/n/8 J. Si-mon, ``Space-track tle his-tory (hug-ging face dataset
  []
 
-
-Underfull \hbox (badness 2119) in paragraph at lines 130--134
-\OT1/ptm/m/n/8 at / pub / ITSG / satelliteOrbitProducts / operational/$[], ac-c
-essed Dec. 2026,
- []
-
-)
+[5])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -792,7 +793,9 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[5] (./main.aux)
+[6
+
+] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -801,13 +804,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 9FB0DC301BCC3E27F8373E87A65EE660;2723.
  ) 
 Here is how much of TeX's memory you used:
- 21942 strings out of 476106
- 406350 string characters out of 5793932
- 1953975 words of memory out of 5000000
- 43506 multiletter control sequences out of 15000+600000
- 601525 words of font info for 119 fonts, out of 8000000 for 9000
+ 21967 strings out of 476106
+ 406723 string characters out of 5793932
+ 1954975 words of memory out of 5000000
+ 43529 multiletter control sequences out of 15000+600000
+ 605945 words of font info for 133 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 84i,12n,93p,910b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,93p,1074b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texli
@@ -825,10 +828,10 @@ ive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8
 a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (5 pages, 246572 bytes).
+Output written on main.pdf (6 pages, 249668 bytes).
 PDF statistics:
- 314 PDF objects out of 1000 (max. 8388607)
- 266 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
+ 318 PDF objects out of 1000 (max. 8388607)
+ 269 compressed objects within 3 object streams
+ 60 named destinations out of 1000 (max. 500000)
  149 words of extra memory for PDF output out of 10000 (max. 10000000)
 
