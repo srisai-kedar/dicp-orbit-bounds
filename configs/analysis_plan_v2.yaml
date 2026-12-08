@@ -106,3 +106,12 @@ amendments:
       (v) The 'zenodo_doi' field above was filled after the deposit, so the repository plan differs from the deposited one
       by that field and by this amendment block; the deposited archive is dicp_preregistration_v2.zip
       (sha256 67f7633f37cd6d7c561605fb2dc356507e5b743dd801aba21c458cf2e35c544b).
+  - id: B3
+    date: "2026-12-08 (post-confirmatory, exploratory)"
+    text: >
+      Added learned (GBT variance, GBT CQR, GBT + physics features) and ellipsoidal (conformal Mahalanobis, DI-CP-normalised
+      ellipsoid) comparators (src/algorithms/learned.py); candidate DICP-ellip|static chosen on gold development protocols and
+      recorded in experiments/post_conf/DECISION_2026-12-08.md before it was run on confirmatory data. Added leave-one-satellite-out
+      (--holdout-sat), cross-fitted matched-miss volumes (evaluation/post_conf_robust.py) and a per-object warm-start test
+      (results/x_loso_obj, negative). Fixed a direction error in the paper (no-axis-balancing variant needs 1.96x, not 0.51x,
+      the volume). All of this reuses the confirmatory test set and is exploratory.

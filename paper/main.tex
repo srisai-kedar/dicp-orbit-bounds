@@ -11,6 +11,7 @@
 \input{numbers_conf.tex}
 \input{numbers_robust.tex}
 \input{numbers_silver.tex}
+\input{numbers_post.tex}
 % Fallbacks so the draft compiles before the S1 run finishes (replaced by numbers.tex once S1 is logged).
 % S1 macros now come from numbers.tex
 \providecommand{\SoneCov}{??}\providecommand{\SoneWorst}{??}\providecommand{\SoneStormCov}{??}
@@ -198,7 +199,7 @@ although the variant's coverage is higher (worst group \GWorstNoDrag\%), i.e.\ i
 a specific physical mechanism, and our baselines have no decay-rate information other than the balancing cells; we therefore added, post hoc, a lookup stratified by tertile of $\hat{\dot a}$ (balanced, rolling or static): DI-CP still needs \GVolDecRoll$\times$ (\GVolDecRollLo--\GVolDecRollHi) and \GVolDecStat$\times$ (\GVolDecStatLo--\GVolDecStatHi) of its volume and has a \GGainDecRoll\% and \GGainDecStat\% lower storm score, so using each object's decay rate at all accounts for roughly 40\% of the gain over the plain lookups (on a log scale) and the parametric form for the rest. The $K_p$ term does not
 help: without it the volume ratio is \GVolVsNoKp{} (\GVolVsNoKpLo--\GVolVsNoKpHi) and the storm score is slightly \emph{better} (DI-CP is $\GGainNoKp$\% relative to the variant); we therefore treat the $K_p$ prior as unsupported.
 The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%, bootstrap CI $-0.3$ to $+2.4$, sign-flip Holm $p=0.0204$);
-and omitting axis balancing, our development-time tweak, needs \GNoBalFrac\% of the volume (Table~\ref{tab:cgold} shows the reciprocal) yet has a $5.4$\% \emph{better} along-track score than DI-CP and a lower worst group (\GWorstNoBal\%).
+omitting axis balancing, our development-time tweak, needs 1.96$\times$ the volume (Table~\ref{tab:cgold}), so balancing is what makes the 3-D box efficient, although the unbalanced variant has a $5.4$\% better along-track score and a lower worst group (\GWorstNoBal\%).
 These variants were not the pre-registered primary, and choosing among them now would reuse the test set.
 
 \subsection{Silver truth (TLE-derived)}
@@ -210,13 +211,26 @@ are the independent units and we cluster only by week. And in development the sa
 
 \input{tab_conf_silver.tex}
 
+\subsection{Post-hoc extensions (not pre-registered)}
+After the confirmatory analysis we added the learned and ellipsoidal comparators that plan v2 listed but we had not run, a fit-on-11, test-on-1 satellite
+(LOSO) study, and one candidate improvement chosen on development data before it was run on the test set (Table~\ref{tab:post}; amendment B3). These results reuse the test set and are exploratory.
+(i) \emph{Learned variance models} (gradient-boosted trees on the same causal features, including $\hat{\dot a}$) give 11--13\% narrower along-track intervals than DI-CP on gold,
+but need \PMLVol$\times$ its 3-D screening volume (satellite interval \PMLLo--\PMLHi) and lose validity on unseen objects and on the silver test period (coverage \SilMLcov\%); CQR ties
+DI-CP on gold volume (\PCQRVol, \PCQRLo--\PCQRHi) and has a better silver shape (\PCQRSil) but under-covers (silver \SilCQRcov\%, gold storm 82.9\%). (ii) A \emph{conformal Mahalanobis ellipsoid on DI-CP-normalised errors}
+needs \PEllVol$\times$ the DI-CP box volume on gold (\PEllLo--\PEllHi) and \PEllKp$\times$ that of Kp-lookup, and is smaller than Kp-lookup on every one of the 12 satellites
+(\PEllKpSatMin--\PEllKpSatMax), but its coverage is lower (storm 87.5\%) and on silver truth its covariance is inflated by heavy-tailed errors (\PEllSil$\times$ the box volume): it is not a general improvement.
+(iii) Under \emph{LOSO}, DI-CP's coverage averages \LOSOcov\% but drops to \LOSOmin\% (storm \LOSOstormMin\%) on the held-out Swarm and GRACE-FO satellites, where Kp-lookup stays above \LOSOkpMin\%;
+the normaliser's floors do not transfer perfectly to unseen objects. Warm-starting a per-object scale from each satellite's pre-2025 residuals made this worse, not better.
+(iv) Cross-fitting the matched-miss scale on alternate storm weeks reproduces every volume ratio within 0.02, so the oracle rescaling does not drive the H2 result.
+
+\input{tab_post.tex}
+
 \section{Limitations}
 (1) \emph{Truth.} Gold uses 12 smooth, well-tracked payloads, seven of them higher-altitude Sentinels with weak drag, and the effect is confined to the five lower-altitude satellites (Sec.~V-B); most of the catalogue is debris whose TLEs are noisier and which may manoeuvre or tumble.
 Silver truth covers it but inherits SGP4 error. (2) \emph{Storm weeks.} There are \GWeeks{} storm weeks, of very unequal size, and consecutive weeks are not strictly independent. (3)
 \emph{Endpoint choice.} The primary endpoint was changed after a development rule disfavoured the drag term (Sec.~\ref{sec:protocol}); we argued why, but the change was ours. (4)
 \emph{No new guarantee.} Static calibration is conformal only under exchangeability, which storms break; coverage by regime is empirical. (5) \emph{Screening volume is a proxy:}
-it assumes uniformly distributed secondaries and ignores probability of collision and manoeuvre decisions. (6) \emph{Comparators.} CQR, Gaussian-process variance and
-conformal-Mahalanobis baselines listed in the plan were not run in the confirmatory study (amendment B2); in development they under-covered or tied. (7) We use realised, not forecast, $K_p$.
+it assumes uniformly distributed secondaries and ignores probability of collision and manoeuvre decisions. (6) \emph{Comparators.} The learned and Mahalanobis comparators were run only post hoc (Sec.~V-D), and published learned covariance models~\cite{moody2026,escribano2025} were re-implemented in spirit, not reproduced. (7) We use realised, not forecast, $K_p$.
 
 \section{Conclusion}
 A first-order drag model used only to normalise TLE errors yields prediction regions that, on precise-orbit truth from untouched data, hold coverage near nominal and need about \GVolKpRed\% less screening volume than two strong empirical baselines at the same miss rate, with the gain concentrated in lower-altitude satellites and not established across objects. The result survives a protocol that was time-stamped before the data were seen,

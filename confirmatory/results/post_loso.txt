@@ -1,0 +1,42 @@
+        sat  cov|DICP+bal|static  cov|DICP-ellip|static  cov|Mahal|static  cov|MLVar|static  cov|Lookup+bal|static  cov|KpLookup+bal|rolling
+  GRACEFO-1                0.854                  0.902             0.931             0.926                  0.899                     0.901
+  GRACEFO-2                0.847                  0.894             0.928             0.921                  0.896                     0.902
+Sentinel-1A                0.869                  0.799             0.796             0.959                  0.851                     0.885
+Sentinel-1C                0.960                  0.897             0.903             0.914                  0.932                     0.909
+Sentinel-2A                0.914                  0.902             0.906             0.836                  0.918                     0.895
+Sentinel-2B                0.923                  0.900             0.911             0.818                  0.917                     0.899
+Sentinel-2C                0.932                  0.898             0.904             0.821                  0.917                     0.902
+Sentinel-3A                0.955                  0.937             0.942             0.874                  0.945                     0.908
+Sentinel-3B                0.937                  0.889             0.896             0.777                  0.905                     0.902
+    Swarm-1                0.857                  0.835             0.921             0.819                  0.924                     0.902
+    Swarm-2                0.900                  0.920             0.935             0.960                  0.885                     0.900
+    Swarm-3                0.857                  0.835             0.921             0.857                  0.928                     0.902
+        sat  storm|DICP+bal|static  storm|DICP-ellip|static  storm|Mahal|static  storm|MLVar|static  storm|Lookup+bal|static  storm|KpLookup+bal|rolling
+  GRACEFO-1                  0.852                    0.897               0.933               0.938                    0.898                       0.891
+  GRACEFO-2                  0.832                    0.877               0.926               0.919                    0.884                       0.886
+Sentinel-1A                  0.814                    0.748               0.739               0.969                    0.845                       0.885
+Sentinel-1C                  0.956                    0.915               0.928               0.947                    0.945                       0.916
+Sentinel-2A                  0.886                    0.911               0.918               0.828                    0.905                       0.877
+Sentinel-2B                  0.900                    0.920               0.939               0.825                    0.920                       0.901
+Sentinel-2C                  0.898                    0.899               0.910               0.835                    0.902                       0.878
+Sentinel-3A                  0.921                    0.920               0.926               0.832                    0.922                       0.894
+Sentinel-3B                  0.908                    0.879               0.893               0.783                    0.889                       0.883
+    Swarm-1                  0.803                    0.754               0.905               0.709                    0.915                       0.890
+    Swarm-2                  0.893                    0.948               0.955               0.936                    0.827                       0.871
+    Swarm-3                  0.802                    0.760               0.905               0.742                    0.919                       0.888
+        sat  vol|DICP+bal|static  vol|DICP-ellip|static  vol|Mahal|static  vol|MLVar|static  vol|Lookup+bal|static
+  GRACEFO-1                 0.72                   0.64              0.99              1.19                   0.84
+  GRACEFO-2                 0.76                   0.66              0.99              1.26                   0.86
+Sentinel-1A                 0.98                   1.15              1.47              2.12                   0.98
+Sentinel-1C                 0.95                   0.90              0.95              1.12                   1.03
+Sentinel-2A                 1.07                   0.71              0.75              1.24                   0.96
+Sentinel-2B                 1.25                   0.82              0.82              1.42                   1.08
+Sentinel-2C                 1.13                   0.72              0.77              1.06                   0.98
+Sentinel-3A                 0.90                   0.81              0.85              0.84                   1.02
+Sentinel-3B                 0.75                   0.82              0.84              2.48                   0.98
+    Swarm-1                 0.37                   0.42              0.72              1.01                   0.99
+    Swarm-2                 0.68                   1.03              1.61              2.18                   0.82
+    Swarm-3                 0.38                   0.43              0.74              0.89                   0.99
+
+pooled over held-out satellites (each method's regions built without that satellite):
+DICP+bal|static          cov=0.892 storm_cov=0.868 min_sat_cov=0.847 storm vol vs KpLookup=0.827

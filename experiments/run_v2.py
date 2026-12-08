@@ -88,6 +88,7 @@ def main():
     ap.add_argument("--conf", action="store_true", help="confirmatory protocol of plan v2: --data = development rows (DEV and "
                     "CAL), --test-data = confirmatory rows; test = t_k in [2025-04-15, last label - 7 d) (per gold satellite for gold)")
     ap.add_argument("--test-data"); ap.add_argument("--gold", action="store_true")
+    ap.add_argument("--holdout-sat", help="gold --conf: fit DEV/CAL on the other satellites, test only on this one")
     ap.add_argument("--dump-samples", action="store_true", help="write per-sample scores for cluster statistics")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
@@ -132,8 +133,13 @@ def main():
             dev, cal = df[df.norad.isin(dev_o) & early], df[df.norad.isin(cal_o) & early]
         if len(cal) > 200_000:
             cal = cal.sample(200_000, random_state=seed)
+        if a.conf and a.holdout_sat:
+            hs = df.gold_sat == a.holdout_sat if "gold_sat" in df else df.norad == -1
+            dev, cal = dev[~dev.gold_sat.eq(a.holdout_sat)], cal[~cal.gold_sat.eq(a.holdout_sat)]
         if a.conf:
             test = tdf[(tdf.t_k >= jd(t0))].reset_index(drop=True)
+            if a.holdout_sat:
+                test = test[test.gold_sat == a.holdout_sat].reset_index(drop=True)
         else:
             test = df[df.norad.isin(test_o) & (df.t_k >= jd(t0)) & (df.t_k < jd(t1))].reset_index(drop=True)
         storm = test.kp_win.to_numpy() >= 5.0
