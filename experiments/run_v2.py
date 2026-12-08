@@ -46,7 +46,8 @@ def method_set(kind, cfg):
                 for tr in ["static", "rolling"] for bal, sfx in ((False, ""), (True, "+bal"))]
     if kind == "v4":   # plan v4 candidates and fairness-matched baselines (2026-12-08)
         out = []
-        for nm, gr, tr in [("ro", "h", "rolling"), ("r500", "h", "rolling500"), ("obj", "ho", "rolling500")]:
+        for nm, gr, tr in [("ro", "h", "rolling"), ("r500", "h", "rolling500"), ("obj", "ho", "rolling500"),
+                           ("r500hk", "hk", "rolling500"), ("r500hd", "hd", "rolling500"), ("r500hdk", "hdk", "rolling500")]:
             out.append(V2Method(f"DICP+bal|{nm}", fx(), gr, tr, balance=True))
             out.append(V2Method(f"KpLookup+bal|{nm}", LookupScale(True), gr, tr, balance=True))
         return out
