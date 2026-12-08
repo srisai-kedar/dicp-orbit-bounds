@@ -1,0 +1,47 @@
+# Plan v3: historical out-of-time replication of the frozen DI-CP v2 primary.
+# Written and committed 2026-12-08 BEFORE any historical precise orbit was downloaded and before any method was run on
+# historical TLEs. The historical TLE parquet files (2003, 2004, 2005, 2009, 2012, 2015, 2017) were downloaded by the
+# author earlier on 2026-12-08; their SHA-256 are recorded in confirmatory/hist_inputs_sha256.txt before any analysis.
+version: 3
+purpose: >
+  Test whether the confirmatory gold result of plan v2 (DI-CP v2 needs less storm-window 3-D screening volume at a
+  matched 10% miss rate than the two primary lookup baselines) replicates on other satellites, altitudes and solar
+  cycles, including the October 2003 storms. No method parameter, prior or rule is changed.
+method_frozen:
+  primary: "DICP+bal|static"   # exactly the v2 code path (src/algorithms/v2.py, dicp.py) at the commit of this file
+  eps0: 0.15
+  beta: 0.30
+  note: Floors s0, s1 and axis-balancing scales are re-fitted per year on that year's DEV window (as v2 re-fits on DEV).
+data:
+  tle_source: Hugging Face juliensimon/space-track-tle-history, files tle_{2003,2004,2005,2009,2012,2015,2017}.parquet
+  orbits: TU Graz ITSG reducedDynamicOrbit (operational), thinned to 60 s with tools/thin_orbit.py
+  satellite_years:   # every satellite-year with both TU Graz orbits and a downloaded TLE year; none excluded after seeing data
+    CHAMP:      {norad: 26405, years: [2003, 2004, 2005, 2009]}
+    GRACE-1:    {norad: 27391, years: [2003, 2004, 2005, 2009, 2012, 2015, 2017]}
+    GRACE-2:    {norad: 27392, years: [2003, 2004, 2005, 2009, 2012, 2015, 2017]}
+    TerraSAR-X: {norad: 31698, years: [2009, 2012, 2015, 2017]}
+    TanDEM-X:   {norad: 36605, years: [2012, 2015, 2017]}
+    MetOp-B:    {norad: 38771, years: [2015, 2017]}
+  trajectory_groups: {CHAMP: CHAMP, GRACE-1: GRACE, GRACE-2: GRACE, TerraSAR-X: TSX, TanDEM-X: TSX, MetOp-B: METOPB}
+  space_weather: CelesTrak SW-All.csv (same file as v2)
+  pairs: src/data/build_dataset.gold_pairs unchanged (same manoeuvre handling, horizons, sampling)
+splits_per_year:   # identical for every method; forecast epochs t_k
+  DEV: "Jan 1 - Mar 31 (labels < Apr 1)"
+  CAL: "Apr 1 - May 31 (labels < Jun 1)"
+  TEST: "Jun 1 - Dec 24 (prediction epochs; complete horizons by Dec 31)"
+comparators:
+  primary: ["KpLookup+bal|rolling", "Lookup+bal|static"]
+  secondary: ["DecLookup+bal|rolling", "KpLookup+bal|nexcp", "KpLookup+bal|agaci", "KpLookup+bal|pid_lr001",
+              "KpLookup+bal|aci_g0005", "MLVar|static", "CQR|static", "Mahal|static"]
+  own_variants: ["DICP+bal|rolling", "DICP-nodrag+bal|static", "DICP-nokp+bal|static", "DICP|static", "DICP-ellip|static"]
+endpoints:
+  H1_validity: "pooled test coverage >= 0.88 and worst (horizon x altitude x regime) group >= 0.80 at alpha 0.10; storm coverage reported"
+  H2_primary: >
+    storm windows (max realised Kp in window >= 5), 3-D screening volume at a matched 10% miss rate (pooled over all
+    satellite-years), DI-CP / comparator, for both primary comparators. Inference: cluster bootstrap (2000 draws) over
+    trajectory-group x year clusters (GRACE-1/2 one group, TerraSAR-X/TanDEM-X one group). REPLICATED if the upper
+    95% bound is < 1 for both comparators. Also reported: geometric and arithmetic means, cross-fitted scale (k from
+    alternate storm weeks), per cluster ratios, Kp >= 7 subset, per horizon.
+  H3: "storm along-track Winkler, DI-CP vs each primary comparator, ISO-week sign-flip (1e5 draws); raw and Holm(2) p"
+  G_generality: "number of trajectory-group x year clusters (with >= 500 storm forecasts) in which the ratio vs Kp-lookup is < 1"
+reporting: All endpoints, all methods, all clusters reported whatever the direction. Any deviation is logged as an amendment.

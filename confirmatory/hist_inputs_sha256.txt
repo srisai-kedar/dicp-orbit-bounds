@@ -1,0 +1,8 @@
+# Historical TLE inputs (HF juliensimon/space-track-tle-history), downloaded by the author 2026-12-08, hashed before any analysis
+923c8e53e554cb1ec7c0d23553c9775b0ef3baeed553aa338c80fd179b2c8561  tle_2003.parquet
+80279fcda0186c2eab4f2428ca6dcaaa86804e2a9febf29b77f5357a52130b84  tle_2004.parquet
+fecf465eeca4641d1877a309a7f97fcbfeb3e1d266868c6c17491c0dc1470288  tle_2005.parquet
+83fa77778af1b65f4b1ee0c7e9be15c0b49fbd328db8378b8f7ec9f26217d141  tle_2009.parquet
+a5e28ad9fad752a912c2f9493857a88bf17e28170f4d51c55f5304ce270882c3  tle_2012.parquet
+2749a7383e72879d783b50776692f944f069d3db82edda208a11ea295813475e  tle_2015.parquet
+03a23898952ec58d264091165aaadb11c721e78b6e45463c9eacf4d6ba6ab3db  tle_2017.parquet
