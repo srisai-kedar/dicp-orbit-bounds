@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  9 DEC 2026 00:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  9 DEC 2026 00:22
 entering extended mode
 **main.tex
 (./main.tex
@@ -753,7 +753,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2990) in paragraph at lines 52--54
+Underfull \hbox (badness 2990) in paragraph at lines 54--56
 []\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---space sit-u-a-tional aware-ness,
  two-line el-e-
  []
@@ -764,13 +764,23 @@ dist/fonts/enc/dvips/base/8r.enc}
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-39.
+40.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-) [2]
-(./tab_conf_gold.tex) [3] [4] (./tab_all.tex) [5] (./main.bbl
-Underfull \hbox (badness 10000) in paragraph at lines 124--128
+) [2] [3]
+Underfull \hbox (badness 1838) in paragraph at lines 230--236
+\OT1/ptm/m/n/10 GRACE, GRACE-FO, CHAMP, TerraSAR-X/TanDEM-X)
+ []
+
+[4]
+<fig_altitude.pdf, id=214, 249.3315pt x 169.8345pt>
+File: fig_altitude.pdf Graphic file (type pdf)
+<use fig_altitude.pdf>
+Package pdftex.def Info: fig_altitude.pdf  used on input line 237.
+(pdftex.def)             Requested size: 252.0pt x 171.65327pt.
+ (./tab_all.tex) (./main.bbl [5 <./fig_altitude.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 125--129
 []\OT1/ptm/m/n/8 J. Si-mon, ``Space-track tle his-tory (hug-ging face dataset
  []
 
@@ -792,16 +802,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E445394AFE5EA18AE4E082C0D5290E6E;3912.
+(rerunfilecheck)             Checksum: BBC9A87C33BD3472C1BC09FBF238853D;3991.
  ) 
 Here is how much of TeX's memory you used:
- 21990 strings out of 476106
- 406790 string characters out of 5793932
+ 21991 strings out of 476106
+ 406850 string characters out of 5793932
  1955975 words of memory out of 5000000
- 43554 multiletter control sequences out of 15000+600000
- 604867 words of font info for 132 fonts, out of 8000000 for 9000
+ 43558 multiletter control sequences out of 15000+600000
+ 604838 words of font info for 132 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 84i,12n,93p,1145b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,93p,818b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texli
@@ -819,10 +829,10 @@ ive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8
 a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 255598 bytes).
+Output written on main.pdf (6 pages, 266572 bytes).
 PDF statistics:
- 336 PDF objects out of 1000 (max. 8388607)
- 287 compressed objects within 3 object streams
+ 393 PDF objects out of 1000 (max. 8388607)
+ 295 compressed objects within 3 object streams
  62 named destinations out of 1000 (max. 500000)
- 181 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 186 words of extra memory for PDF output out of 10000 (max. 10000000)
 

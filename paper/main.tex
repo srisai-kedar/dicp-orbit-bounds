@@ -22,7 +22,7 @@
 
 \begin{document}
 
-\title{Drag-Normalized Conformal Prediction Regions for TLE/SGP4 Orbit Forecasts: Four Time-Stamped Tests and a Low-Altitude Effect}
+\title{Drag-Normalized Conformal Prediction Regions for TLE/SGP4 Orbit Forecasts: Four Time-Stamped Tests and an Exploratory Low-Altitude Split}
 
 \author{\IEEEauthorblockN{Srisai Kedar Kondavalasa}
 \IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\ Symbiosis Institute of Technology, Hyderabad Campus\\ Symbiosis International (Deemed University), Pune, India\\ srisaikedar@gmail.com}
@@ -39,14 +39,16 @@
 \maketitle
 
 \begin{abstract}
-Two-line elements (TLEs) carry no covariance. We study SGP4 prediction regions normalised by a first-order drag-perturbation model (DI-CP),
+Two-line elements (TLEs) carry no covariance. We study SGP4 prediction regions normalized by a first-order drag-perturbation model (DI-CP),
 with radial/along-track/cross-track boxes calibrated by Mondrian conformal prediction, and report four tests on precise-orbit truth whose
 method, data and criteria were committed before the data were read: 12 satellites in 2025--26, and 6, 6 and 10 satellites in untouched years
 of 2003--17, 2006--16 and 2018--23. The primary endpoint, storm-window 3-D screening volume at a matched 10\% miss rate against lookup
-baselines, was met in two of the four tests, test 1 and, only after a reference-orbit check adopted once results were seen, test 3; in the last and cleanest
-test DI-CP needed 0.99$\times$ and 0.98$\times$ the volume of the two main baselines (95\% CIs 0.87--1.13, 0.84--1.18), with valid coverage
-(89.7\%). The overall effect is therefore not established. A split by altitude, noticed after the first test and not pre-registered, was consistent across all four: for satellites at or below 520\,km DI-CP needed 0.56--0.84$\times$ the volume of Kp-lookup (0.80 in the clean test; 0.42 in test 3, inflated by a baseline failure), whereas at 690--820\,km it needed 1.11$\times$ and 1.28$\times$ in the two tests with several such satellites. The low-altitude evidence rests on two families of three independent orbits each, and altitude is confounded with mission type. Its storm coverage of low-altitude objects was
-84--88\%, below nominal. A decay-rate-stratified lookup is the closest competitor and the $K_p$ term contributes nothing.
+baselines, was met in test 1 and, only after a reference-orbit check adopted once results were seen, in test 3; it was not met in test 2
+or in test 4, the cleanest, where DI-CP needed 0.99$\times$ and 0.98$\times$ the volume of the two main baselines (95\% CIs 0.87--1.13,
+0.84--1.18). The overall effect is therefore not established. In an exploratory split by altitude, DI-CP needed less storm volume than a
+$K_p$-stratified lookup for 18 of 20 low-orbit (320--510\,km) satellite-tests, pooled ratios 0.56--0.84 in each test, but only 5 of 14 above 690\,km;
+these rest on two satellite families and are confounded with mission type. In storms DI-CP under-covered the low orbits (84--88\%), so no
+deployable version has yet been shown to save volume at nominal coverage. The $K_p$ term contributes nothing.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -66,14 +68,13 @@ Conformal prediction~\cite{vovk2005,lei2018} gives finite-sample coverage under 
 violate. Online variants (ACI~\cite{gibbs2021}, AgACI~\cite{zaffran2022}, conformal PID~\cite{angelopoulos2023}) track shift but
 need timely labels; for a 7-day forecast the truth arrives up to 7 days late.
 
-\textbf{What this paper is.} We ask a narrow, operational question: does normalising TLE errors by a physical drag
-model produce smaller conjunction-screening volumes, at the same miss rate, than the strongest empirical
-baselines? Contributions: (i) DI-CP, a drag-normalised Mondrian conformal region (Sec.~\ref{sec:method}); (ii) a confirmatory
+\textbf{What this paper is.} We ask a narrow, operational question: does normalizing TLE errors by a physical drag
+model produce smaller conjunction-screening volumes, at the same miss rate, than strong empirical lookup baselines? Contributions: (i) DI-CP, a drag-normalized Mondrian conformal region (Sec.~\ref{sec:method}); (ii) a confirmatory
 protocol in which the method, comparators, endpoints and tests were frozen and time-stamped before the test data
-were obtained (\cite{prereg2026}; Sec.~\ref{sec:protocol}); (iii) three further tests, each locked before its data were read, on six to ten satellites in untouched years from 2003 to 2023 (Secs.~\ref{sec:hist}--\ref{sec:v5}), plus a silver-truth test on 581 catalogue objects including objects that later re-entered; (iv) the finding that the gain is confined to low-altitude orbits, consistent across all four tests (Sec.~\ref{sec:alt}). Every outcome is reported, positive or not. We also report what failed during development, because it changed what we claim.
+were obtained (\cite{prereg2026}; Sec.~\ref{sec:protocol}); (iii) three further tests, each locked before its data were read, on six to ten satellites in untouched years from 2003 to 2023 (Secs.~\ref{sec:hist}--\ref{sec:v5}), plus a silver-truth test on 581 catalogue objects including objects that later re-entered; (iv) a post hoc, exploratory finding that the gain appears only in low orbits, seen in all four tests (Sec.~\ref{sec:alt}). Every outcome is reported, positive or not. We also report what failed during development, because it changed what we claim.
 
 \section{Related Work}
-\textit{TLE error characterisation.} Flohrer et al.~\cite{flohrer2008} tabulate RSW error standard deviations by orbit class; Levit and
+\textit{TLE error characterization.} Flohrer et al.~\cite{flohrer2008} tabulate RSW error standard deviations by orbit class; Levit and
 Marshall~\cite{levit2011} fit numerical orbits to TLE histories. Learned error models include
 Moody et al.~\cite{moody2026}, Ma et al.~\cite{ma2025}, supervised corrections~\cite{peng2018} and a statistically
 consistent synthetic covariance built from TLE time series~\cite{escribano2025}. To our knowledge none gives a finite-sample
@@ -81,14 +82,14 @@ coverage statement or evaluates coverage under storm-time shift against untouche
 
 \textit{Conformal prediction under shift.} Split and quantile conformal methods~\cite{lei2018,romano2019} assume exchangeability;
 Barber et al.~\cite{barber2023} bound the loss of weighted conformal prediction by total-variation distances
-(their Thm.~2). Weisman et al.~\cite{weisman2026} conformalise Kalman filters in simulation. We differ by reducing
-shift \emph{before} calibration through a physics normaliser; we do not claim a new guarantee.
+(their Thm.~2). Weisman et al.~\cite{weisman2026} conformalize Kalman filters in simulation. We differ by reducing
+shift \emph{before} calibration through a physics normalizer; we do not claim a new guarantee.
 
 \textit{Thermospheric density uncertainty.} Empirical density models have errors of order ten percent in quiet times and larger
 during storms~\cite{vallado2014,emmert2015}; this motivates the fractional drag-error prior in Eq.~\eqref{eq:z}.
 
 \section{Method}\label{sec:method}
-\subsection{Setting and drag-perturbation normaliser}
+\subsection{Setting and drag-perturbation normalizer}
 For a TLE issued at $t_k$, SGP4 forecasts the position at $t_k+\tau$, $\tau\in(0,7]$\,d. The error
 $e=(e_R,e_S,e_W)$ lies in the radial, along-track and cross-track frame of the reference state. Labels arrive at
 $t_k+\tau$. Let $\dot a=-B\rho\sqrt{\mu a}$ be the drag-induced semi-major-axis decay~\cite{kinghele1987}. If the TLE's
@@ -99,19 +100,19 @@ z_S&=s_{0S}+s_{1S}\tau+\tfrac34 n\,\epsilon(K_p)\,|\hat{\dot a}|\,\tau^2,\nonumb
 z_R&=s_{0R}+s_{1R}\tau+\epsilon(K_p)\,|\hat{\dot a}|\,\tau,\qquad z_W=s_{0W}+s_{1W}\tau,\label{eq:z}
 \end{align}
 where $\hat{\dot a}$ is a least-squares linear fit to the semi-major axes of the previous 3 days of TLEs (no look-ahead) and $s_0,s_1$ are floors fitted on development objects only. The $K_p$ factor is a fixed prior that the ablations below do not support; it is kept only because the method was frozen with it. The conformity score is $r=\max_c|e_c|/z_c$ and the region is the box $\pm q\,z$.
-Eq.~\eqref{eq:z} is a modelling device, not a theorem: if $e=\mathrm{diag}(z)\eta$ with $\eta$ independent of the regime then $r$ has
+Eq.~\eqref{eq:z} is a modeling device, not a theorem: if $e=\mathrm{diag}(z)\eta$ with $\eta$ independent of the regime then $r$ has
 the same law in every regime and split-conformal boxes are valid in each; real errors only approximate this, which is why
 we test coverage by regime rather than assume it.
 
 \subsection{Axis balancing and calibration}
-A max-score box is only efficient if the three normalised errors are comparably large. In development we found that they
+A max-score box is only efficient if the three normalized errors are comparably large. In development we found that they
 were not: the along-track axis dominated the score and made the cross-track and radial extents needlessly large.
 \emph{Axis balancing} rescales each axis, per cell of (horizon $\times$ altitude $\times$ tertile of $|\hat{\dot a}|$) with at least 300
-development samples, so that every axis has the same 90th percentile of its normalised error; scales are fitted on
+development samples, so that every axis has the same 90th percentile of its normalized error; scales are fitted on
 development data only. \emph{Calibration} is Mondrian split-conformal over horizon ($0$--$1$, $1$--$3$, $3$--$7$\,d) $\times$ altitude
 ($<$450, 450--600, $>$600\,km), with fallback to horizon-only groups below 200 calibration scores. The primary, frozen method is
 static calibration; a rolling buffer ($W=2000$ most recent scores whose labels have arrived) is a pre-registered
-secondary arm. Fig.~\ref{fig:pipe} summarises the pipeline.
+secondary arm. Fig.~\ref{fig:pipe} summarizes the pipeline.
 
 \begin{figure}[t]
 \centering
@@ -139,8 +140,8 @@ orbits of the gold satellites. \textit{Confirmatory} (15 April 2025 onward): Spa
 CC-BY-4.0 dataset~\cite{spacetrackmirror} (which keeps objects that later re-entered), rebuilt as TLEs with \texttt{sgp4init}, and
 untouched TU Graz reduced-dynamic orbits~\cite{tugraz_orbits,suesser2022} of Swarm\,A/B/C, GRACE-FO\,1/2, Sentinel-1A/1C, -2A/2B/2C and -3A/3B
 (Sentinel orbit products end between March and April 2026, the others in October 2026). \emph{Gold} truth is the precise orbit; \emph{silver} truth is the SGP4 state of
-a later TLE of the same object, which shares SGP4's modelling errors. $K_p$ and F10.7 come from CelesTrak~\cite{celestrak_sw}; a window is a
-storm window if its maximum realised $K_p\ge5$ (used only to stratify evaluation). Prediction epochs end seven days before the last label, so that every horizon is observable. As in development, forecast windows that cross a manoeuvre (a mean-motion jump detected from later TLEs) are removed for all methods; this look-ahead filter makes coverage optimistic for manoeuvring objects.
+a later TLE of the same object, which shares SGP4's modeling errors. $K_p$ and F10.7 come from CelesTrak~\cite{celestrak_sw}; a window is a
+storm window if its maximum realised $K_p\ge5$ (used only to stratify evaluation). Prediction epochs end seven days before the last label, so that every horizon is observable. As in development, forecast windows that cross a maneuver (a mean-motion jump detected from later TLEs) are removed for all methods; this look-ahead filter makes coverage optimiztic for maneuvering objects.
 
 \textit{Object selection} was a script frozen before the data were opened: from the CelesTrak SATCAT, payloads, rocket bodies and debris launched before
 1 March 2025, in near-circular LEO ($14.0$--$16.4$ rev/day, $e<0.01$, altitude $<$900\,km), excluding constellation names, and
@@ -148,15 +149,10 @@ storm window if its maximum realised $K_p\ge5$ (used only to stratify evaluation
 survivorship bias of our development set.
 
 \subsection{Pre-registration and development record}
-Plan v2 was committed to a version-controlled repository and archived with a DOI~\cite{prereg2026} on 7 December 2026, \emph{before}
-any confirmatory element set was downloaded; the SHA-256 of every input was recorded on arrival, before any method ran. Amendments since then are logged in the plan: technical fixes and one pipeline smoke test of a single baseline (Lookup, static) on the gold test set, which showed only its coverage, 0.919 (B1); and a reduced silver method list, the omission of the CQR, Gaussian-process and conformal-Mahalanobis comparators that the plan listed, and the post-hoc analyses below (B2: the first two were fixed after the gold results were known and before any silver result; plan v2 specified the H3 Holm family as ``all valid panel members'', which we read as including DI-CP's own ablations, giving 13 tests). Deposit, data download, gold run and both amendments all fall on 7 December 2026, in that order. The deposited archive pre-dates both; the repository plan differs from it by the DOI field and the amendments. No element set or orbit after 1 April 2025 was loaded in any earlier analysis. The path to the frozen method matters for how much to trust it:
-(i) a first plan (v1) locked an ACI-based DI-CP that wound up under delayed labels; we replaced it with rolling recalibration
-(A2) after test-period numbers for six methods had been printed, so every v1 result is exploratory; (ii) on silver truth v1's
-pre-registered tests were negative: DI-CP's mean storm interval score was not lower than the lookup baselines (H2 unsupported) and
-\HthreeLossLookup\% worse over all windows (H3); (iii) in a v2 development study, a selection rule committed in advance
-(storm along-track score on silver truth) selected a variant \emph{without} the drag term and the best baseline tied or beat every
-DI-CP variant. We then observed that silver truth is correlated with forecast error and that along-track scores ignore two axes; we had also computed the development gold screening volumes, which favoured DI-CP (ratios 0.52 and 0.89 against Kp-lookup on the two development protocols). We then moved the primary endpoint to a gold-truth, 3-D screening-volume metric \emph{before} any confirmatory data existed. That change was ours, it favours
-the physics model, and the reader should weigh it accordingly.
+Each test's plan (v2--v5) was committed to a public repository before its data were read, with input checksums recorded on arrival; plan v2 is also archived with a DOI~\cite{prereg2026}. Every amendment
+(B1--B3, C1, D1) is logged there with its date and whether it came before or after results. Two facts from development bear on how much to trust the method: a first plan (v1) failed its own tests, and we moved the primary
+endpoint from a silver-truth along-track score, on which a committed selection rule had picked a variant \emph{without} the drag term, to the gold-truth screening volume, after seeing development gold volumes that favored
+DI-CP (0.52 and 0.89 against Kp-lookup). That change was ours and favors the physics model.
 
 \subsection{Comparators, endpoints, tests}
 Comparators: a Flohrer-style lookup of per-horizon, per-altitude RMS errors with and without a $K_p$ split, with and without axis balancing,
@@ -174,7 +170,7 @@ word ``storm-robust'' be used.
 \section{Results}\label{sec:results}
 \subsection{Gold truth (primary)}
 The test set has \GNtest{} forecasts of \GNsat{} satellites, \GStormN{} of them in storm windows over \GWeeks{} storm weeks.
-Table~\ref{tab:cgold} gives the full panel. DI-CP v2 was valid: coverage \GCov\%, worst group \GWorst\%, quiet windows \GQuietCov\%,
+The full panel is in the repository. DI-CP v2 was valid: coverage \GCov\%, worst group \GWorst\%, quiet windows \GQuietCov\%,
 storm windows \GStormCov\%, and \GCovFive\%/\GCovOne\% at the 95\%/99\% targets (storm \GStormFive\%/\GStormOne\%). Storm coverage
 sits 0.04 points below our bar, so \textbf{we do not call the method storm-robust}; it is close to nominal in storms, not guaranteed.
 
@@ -182,10 +178,9 @@ sits 0.04 points below our bar, so \textbf{we do not call the method storm-robus
 Kp-lookup-balanced-rolling (95\% CI \GVolKpLo--\GVolKpHi, Holm $p=\GVolKpP$) and \GVolLk$\times$ that of Lookup-balanced-static (\GVolLkLo--\GVolLkHi,
 $p=\GVolLkP$), i.e.\ about \GVolKpRed\% less volume for the same miss rate (arithmetic-mean ratios \GArithKp{} and \GArithLk).
 \textbf{H3 holds.} Its storm along-track Winkler score is \GGainKp\% (CI \GGainKpLo--\GGainKpHi, raw $p=0.0031$, Holm $p=\GWinKpP$) lower than the first and \GGainLk\%
-(\GGainLkLo--\GGainLkHi, raw $p=0.00002$, Holm $\GWinLkP$) lower than the second ($\overline{W_S}$ \GWS\,km versus \GWSkp\,/\,\GWSlk\,km), and \GGainPanelMin--\GGainPanelMax\% lower than the online-conformal baselines
+(\GGainLkLo--\GGainLkHi, raw $p=0.00002$, Holm $\GWinLkP$) lower than the second ($\overline{W_S}$ \GWS\,km versus \GWSkp\,/\,\GWSlk\,km), and 13.5--15.4\% lower than the online-conformal baselines
 (NexCP, AgACI, PID, ACI; Holm $p\le\GWinPanelP$ over the \GNfamily-member family, $p\le\GWinPanelPb$ over the \GNfamilyB{} baselines alone). Online calibration of the baselines did not close the gap. On the other hand, DI-CP's worst-group coverage (86.0\%) is below that of every lookup and online baseline (88.8--90.8\%), so part of its smaller volume is bought with less uniform coverage.
 
-\input{tab_conf_gold.tex}
 
 \subsection{Where the gain is, and what drives it}
 \textbf{The gain is concentrated.} Per-satellite ratios are in the repository. DI-CP needs less volume than Kp-lookup for \GNsatBetterKp{} of 12
@@ -193,15 +188,15 @@ satellites (Lookup: \GNsatBetterLk), with ratios of 0.33--0.34 for Swarm-1 and -
 lower-altitude Swarm and GRACE-FO satellites gives \GLowAltKp{}/\GLowAltLk{} against the two comparators; the seven higher-altitude Sentinels give \GHighAltKp{}/\GHighAltLk{}.
 Resampling satellites rather than weeks widens the interval to \GSatKpLo--\GSatKpHi{} (Kp-lookup) and \GSatLkLo--\GSatLkHi{} (Lookup), which includes 1: the pre-registered
 week-cluster interval captures weather variability, not variability across objects, and 12 satellites cannot establish a general effect. By horizon the ratio vs Kp-lookup is \GHorAKp{} for 0--1\,d,
-\GHorBKp{} for 1--3\,d (worse than the comparator) and \GHorCKp{} for 3--7\,d. The 1--3\,d reversal is a pooling effect: within that band DI-CP needs less volume both for the low-altitude satellites (0.73) and for the Sentinels (0.92), but its static calibration over-covers the Sentinels (95.8\%) and under-covers the low-altitude group (82.6\%), so a single matched rescaling penalises it; the rolling variant does not reverse (0.86). Because Swarm A/C and the two GRACE-FO satellites fly in tandem, satellites are not independent: resampling ten trajectory groups gives 0.62--1.12, and six mission constellations 0.56--1.14. In strong storms the advantage shrinks: for $K_p\ge7$ (16 weeks) the ratios are 0.95 and 0.89 and DI-CP covers 82.5\% (comparators 84.3\% and 85.7\%). These analyses are post hoc.
+\GHorBKp{} for 1--3\,d (worse than the comparator) and \GHorCKp{} for 3--7\,d. The 1--3\,d reversal is a pooling effect: within that band DI-CP needs less volume both for the low-altitude satellites (0.73) and for the Sentinels (0.92), but its static calibration over-covers the Sentinels (95.8\%) and under-covers the low-altitude group (82.6\%), so a single matched rescaling penalizes it; the rolling variant does not reverse (0.86). Because Swarm A/C and the two GRACE-FO satellites fly in tandem, satellites are not independent: resampling ten trajectory groups gives 0.62--1.12, and six mission constellations 0.56--1.14. In strong storms the advantage shrinks: for $K_p\ge7$ (16 weeks) the ratios are 0.95 and 0.89 and DI-CP covers 82.5\% (comparators 84.3\% and 85.7\%). These analyses are post hoc.
 
 
 \textbf{What the ablations say.} Removing the drag term removes the gain on this data: the screening volume rises by \GNoDragUp\% (ratio DI-CP/variant \GVolVsNoDrag, CI \GVolVsNoDragLo--\GVolVsNoDragHi) and DI-CP's storm score is \GGainNoDrag\% lower than the variant's,
 although the variant's coverage is higher (worst group \GWorstNoDrag\%), i.e.\ it buys safety with width. This ablation removes the whole $\epsilon|\hat{\dot a}|\tau^k$ structure, so it supports the drag \emph{model}, not
 a specific physical mechanism, and our baselines have no decay-rate information other than the balancing cells; we therefore added, post hoc, a lookup stratified by tertile of $\hat{\dot a}$ (balanced, rolling or static): DI-CP still needs \GVolDecRoll$\times$ (\GVolDecRollLo--\GVolDecRollHi) and \GVolDecStat$\times$ (\GVolDecStatLo--\GVolDecStatHi) of its volume and has a \GGainDecRoll\% and \GGainDecStat\% lower storm score, so using each object's decay rate at all accounts for roughly 40\% of the gain over the plain lookups (on a log scale) and the parametric form for the rest. The $K_p$ term does not
 help: without it the volume ratio is \GVolVsNoKp{} (\GVolVsNoKpLo--\GVolVsNoKpHi) and the variant's storm score is 3.1\% \emph{lower} than DI-CP's; we therefore treat the $K_p$ prior as unsupported.
-The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%; the bootstrap CI of the pooled ratio, $-0.3$ to $+2.4$, and the sign-flip test of weekly mean differences, raw $p=0.0053$, Holm $0.0204$, measure different things: most weeks favour the primary by a little, a few heavy weeks favour the rolling arm);
-omitting axis balancing, our development-time tweak, needs 1.96$\times$ the volume (Table~\ref{tab:cgold}), so balancing is what makes the 3-D box efficient, although the unbalanced variant has a $5.4$\% better along-track score and a lower worst group (\GWorstNoBal\%).
+The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%; the bootstrap CI of the pooled ratio, $-0.3$ to $+2.4$, and the sign-flip test of weekly mean differences, raw $p=0.0053$, Holm $0.0204$, measure different things: most weeks favor the primary by a little, a few heavy weeks favor the rolling arm);
+omitting axis balancing, our development-time tweak, needs 1.96$\times$ the volume (repository), so balancing is what makes the 3-D box efficient, although the unbalanced variant has a $5.4$\% better along-track score and a lower worst group (\GWorstNoBal\%).
 These variants were not the pre-registered primary, and choosing among them now would reuse the test set.
 
 \subsection{Silver truth (TLE-derived)}
@@ -215,28 +210,32 @@ are the independent units and we cluster only by week. And in development the sa
 \subsection{Test 2: out-of-time replication, 2003--17 (plan v3)}\label{sec:hist}
 The method was frozen and only the data changed: TU Graz orbits of CHAMP, GRACE-1/2, TerraSAR-X, TanDEM-X and MetOp-B for 2003--05, 2009, 2012, 2015 and 2017, with per-year DEV (January--March), CAL (April--May) and
 TEST (June--December) windows, and H2 inferred by a bootstrap over trajectory-group$\times$year clusters (tandem pairs merged). A data check before any method ran exposed a fixed GPS$-$UTC offset in our orbit reader, exact only from 2017;
-it was fixed (amendment C1) and cannot affect earlier results. The volume ratios matched test 1 (0.86 and 0.85) but \textbf{the pre-registered criterion was not met} (upper bound 1.02 against Kp-lookup), and \textbf{H1 failed}:
-the worst group fell to 71.5\% in 2003, when the Halloween storms followed a quiet calibration period, the lowest of the primary and comparator methods. Along-track scores were 21.0\% and 16.5\% lower ($p<10^{-4}$), the rolling arm needed 0.81$\times$ the primary's volume,
+it was fixed (amendment C1) and cannot affect earlier results. The volume ratios matched test 1 (0.86 and 0.85) but \textbf{the pre-registered criterion was not met} (upper bound 1.02 against Kp-lookup), and \textbf{H1 failed} (plan v3: worst group $\ge$80\%, which we applied to every year): the worst group fell to 71.5\% in 2003, when the Halloween storms followed a quiet calibration period, the lowest of the primary and comparator methods. Along-track scores were 21.0\% and 16.5\% lower ($p<10^{-4}$), the rolling arm needed 0.81$\times$ the primary's volume,
 and a decay-rate-stratified lookup nearly tied DI-CP (0.98).
 
 \subsection{Test 3: DI-CP v4 on untouched years, 2006--16 (plan v4)}\label{sec:v4}
-A mechanical rule committed before opening further data chose, on the data already analysed, a rolling buffer of 500 scores per horizon$\times$altitude group (``DI-CP v4''); per-object recalibration was also valid but needed more volume.
+A mechanical rule committed before opening further data chose, on the data already analyzed, a rolling buffer of 500 scores per horizon$\times$altitude group (``DI-CP v4''); per-object recalibration was also valid but needed more volume.
 Plan v4 added a Kp-lookup with the same calibration as a third comparator and used the unused years 2006--08, 2010--11, 2013--14 and 2016. The pre-specified run met H1 and beat both Kp-lookups but \emph{failed} against Lookup (1.11, 0.75--2.17) and H3,
-with non-physical along-track widths: TU Graz's MetOp-B orbits for 2013 are about 14\,000\,km off at 138 of 246 TLE epochs, and 16 TerraSAR-X epochs in 2010--11 over 100\,km. \textbf{Amendment D1}, adopted after seeing this,
-keeps a forecast only if all TLE epochs on its label day agree with the reference orbit within 100\,km (96.0\% of test forecasts kept). With D1 every criterion passed (Table~\ref{tab:all}; along-track scores 17--34\% lower), but part of the margin
-comes from 2011, when the Kp-lookups produced boxes about 1000$\times$ too large for reasons we have not isolated (without the two 2011 clusters: 0.76, 0.82 and 0.73). Applying D1 to test 2 moves its upper bound from 1.02 to 0.98.
+with non-physical along-track widths: the reference files labelled MetOp-B for July--December 2013 follow MetOp-A, which shares its orbit half a revolution away (3\,km from a propagated MetOp-A TLE, 14\,300\,km from MetOp-B's own; the MetOp-B TLEs are continuous), and 16 TerraSAR-X epochs in 2010--11 over 100\,km. \textbf{Amendment D1}, adopted after seeing this,
+keeps a forecast only if all TLE epochs on its label day agree with the reference orbit within 100\,km (96.0\% of test forecasts kept). With D1 every criterion passed (Table~\ref{tab:all}; along-track scores 17--34\% lower), but part of the margin comes from 2011: one corrupt TerraSAR-X TLE (12 March 2011, about 13\,000\,km off at every horizon) sits in that year's DEV window and inflates the lookups' RMS tables by orders of magnitude, while DI-CP's quantile-based fits are unaffected. No other DEV window has an error above 2\,700\,km. Without the two 2011 clusters the ratios are 0.76, 0.82 and 0.73, which we regard as the fair figures. Applying D1 to test 2 moves its upper bound from 1.02 to 0.98.
 
 \subsection{Fourth locked test: clean data, 2018--23 (plan v5)}\label{sec:v5}
 To remove the post hoc element of test 3 we ran DI-CP v4 unchanged once more, with the D1 reference-orbit check written into the plan in advance, on ten satellites with untouched TU Graz orbits for 2018--23
 (Swarm A/B/C, GRACE-FO 1/2, Sentinel-1A/1B, Sentinel-3A/3B, MetOp-B; 426\,123 test forecasts, 30\,691 in storm windows, including the February 2022 storm). The data were clean: D1 removed 0.5\% of forecasts and the
-run without it gives the same numbers. H1 held (coverage 89.7\%, worst group $\ge$80\% in five of six years; storm coverage 87.1\%). \textbf{H2 did not}: DI-CP needed 0.99$\times$ the storm volume of Kp-lookup (0.87--1.13) and
+run without it gives the same numbers. H1 held under plan v5's rule (coverage $\ge$88\% and worst group $\ge$80\% in at least five of six years): coverage 89.7\%, five of six years, storm coverage 87.1\%; under test 2's stricter every-year rule it would have failed (lowest year 74.1\%), and test 2 also fails plan v5's rule (five of seven years). \textbf{H2 did not}: DI-CP needed 0.99$\times$ the storm volume of Kp-lookup (0.87--1.13) and
 0.98$\times$ that of Lookup (0.84--1.18), and 0.88$\times$ (0.79--0.97) that of the Kp-lookup with the same rolling calibration; H3 was not significant (along-track gains 3--10\%, Holm $p\ge0.28$). The satellites split cleanly:
 DI-CP needed 0.78--0.84$\times$ the volume of Kp-lookup for all five Swarm and GRACE-FO satellites and 1.19--1.40$\times$ for all five Sentinel and MetOp-B satellites.
 
-\subsection{Where drag normalisation helps}\label{sec:alt}
-After test 1 a reviewer observed that the gain was concentrated in low-altitude satellites (Sec.~V-B). Tests 2--4 were not designed to test this, and plan v5 was locked after this observation without pre-registering it, a missed confirmatory opportunity; but the split by altitude (Table~\ref{tab:all}, last two columns) held in each:
-at or below 520\,km (Swarm, GRACE, GRACE-FO, CHAMP, TerraSAR-X/TanDEM-X) DI-CP needed 0.56, 0.84, 0.42 (0.78 without 2011) and 0.80$\times$ the storm volume of Kp-lookup and 0.62, 0.81, 0.59 and 0.79$\times$ that of Lookup. At 690--820\,km it lost to Kp-lookup in the two tests with several such satellites (1.11 and 1.28), while the single high satellite of tests 2 and 3 (MetOp-B) gained against Kp-lookup (0.86, 0.79) but not against Lookup (1.14, 0.96). The low-altitude satellites form only three independent orbit groups per test, drawn from two families (Swarm/GRACE-FO in tests 1 and 4, CHAMP/GRACE/TerraSAR-X in tests 2 and 3), and altitude is confounded with mission type, so intervals over groups are only indicative. This is consistent with the physics: at these altitudes drag dominates the growth of TLE error~\cite{vallado2014,emmert2015} and a model of it explains much of the error's variation, whereas higher up the drag term mostly adds noise to a scale that a lookup estimates well. Two cautions: the split is post hoc and the altitude boundary is set by the satellites available, not estimated;
-and DI-CP's storm coverage of the low-altitude satellites was 84.0--87.6\%, so a deployable version needs a recalibration that restores storm coverage where it saves volume.
+\subsection{Where drag normalization helps (exploratory)}\label{sec:alt}
+After test 1 we observed that the gain was concentrated in low-altitude satellites. Tests 2--4 were not designed to test this, and plan v5 was locked after the observation without pre-registering it, a missed confirmatory opportunity.
+Fig.~\ref{fig:alt} shows every satellite in every test. Below 520\,km (Swarm, GRACE, GRACE-FO, CHAMP, TerraSAR-X/TanDEM-X) DI-CP needed less storm volume than Kp-lookup in 18 of 20 satellite-tests (the exceptions are GRACE-1/2 in test 3,
+at 1.10), with pooled ratios of 0.56, 0.84, 0.78 (test 3 without 2011) and 0.80; above 690\,km it did so in 5 of 14, and the clear losses (1.18--1.40) all come from Sentinel and MetOp-B satellites in tests 1 and 4, while the single
+high satellite of tests 2 and 3 (MetOp-B) gained (0.86, 0.79). The low-orbit evidence comes from two families with about three independent orbits each (Swarm/GRACE-FO in tests 1 and 4, CHAMP/GRACE/TerraSAR-X in tests 2 and 3), the high-orbit loss is
+essentially one family contrast seen twice, and altitude is confounded with mission type. The pattern is consistent with physics, since drag dominates TLE error growth at low altitude~\cite{vallado2014,emmert2015}, but it is a hypothesis to be
+pre-registered on new satellites, not a result. DI-CP's storm coverage of the low orbits was 84.0--87.6\%, so the volume saving is measured at a matched miss rate and has not yet been shown for a deployable region at nominal coverage.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_altitude.pdf}
+\caption{Per-satellite storm-window screening volume of DI-CP relative to Kp-lookup at a matched 10\% miss rate, against mean altitude, for all four locked tests (satellites with $\ge$300 storm forecasts; test 3 without 2011). Post hoc.}\label{fig:alt}\end{figure}
 
 \input{tab_all.tex}
 
@@ -244,17 +243,17 @@ and DI-CP's storm coverage of the low-altitude satellites was 84.0--87.6\%, so a
 On the 2025--26 data, gradient-boosted variance and CQR models gave 11--13\% narrower along-track intervals than DI-CP but needed more volume or under-covered and lost validity on unseen satellites; in tests 2--4 the learned variance model again needed more volume (DI-CP/model 0.63--0.80) and was invalid in test 4 (worst group $\ge$80\% in 3 of 6 years), while CQR needed less volume than DI-CP in tests 2 and 4 (1.12 and 1.22, intervals including 1) with storm coverage of 85.3\% and 83.9\% (repository). Leaving one satellite out of fitting dropped DI-CP's coverage to \LOSOmin\% for held-out low-altitude satellites.
 
 \section{Limitations}
-(1) \emph{Truth.} Gold uses 12 smooth, well-tracked payloads, seven of them higher-altitude Sentinels with weak drag, and the effect is confined to the five lower-altitude satellites (Sec.~V-B); most of the catalogue is debris whose TLEs are noisier and which may manoeuvre or tumble.
-Silver truth covers it but inherits SGP4 error. (2) \emph{Storm weeks.} There are \GWeeks{} storm weeks, of very unequal size, and consecutive weeks are not strictly independent. (3)
-\emph{Endpoint choice.} The primary endpoint was changed after a development rule disfavoured the drag term (Sec.~\ref{sec:protocol}); we argued why, but the change was ours. (4)
-\emph{No new guarantee.} Static calibration is conformal only under exchangeability, which storms break; coverage by regime is empirical. (5) \emph{Screening volume is a proxy:}
-it assumes uniformly distributed secondaries and ignores probability of collision and manoeuvre decisions. (6) \emph{Comparators.} The learned and Mahalanobis comparators were run only post hoc (Sec.~V-D), and published learned covariance models~\cite{moody2026,escribano2025} were re-implemented in spirit, not reproduced. (7) We use realised, not forecast, $K_p$, although the $K_p$ term contributes nothing in any test.
+(1) \emph{Truth and objects.} All precise-orbit truth comes from 19 science and Earth-observation payloads in two altitude bands; debris, which dominates the catalogue, appears only in the silver test, whose truth inherits SGP4 error.
+(2) \emph{Post hoc steps.} The primary endpoint was changed during development, the D1 orbit check of test 3 was adopted after its results were seen, and the altitude split is exploratory. (3) \emph{Data defects.} Mislabelled reference orbits
+(MetOp-B, 2013) and a corrupt TLE (TerraSAR-X, 2011) were found only because results looked wrong; others may remain. (4) \emph{Validity.} H1 rules differ between plans (Sec.~\ref{sec:v5}), and storm coverage is below nominal for low orbits; static
+calibration has no guarantee under storm shift. (5) \emph{Screening volume is a proxy} that assumes uniformly distributed secondaries and ignores collision probability. (6) \emph{Comparators.} Learned models are re-implementations in spirit of
+published ones~\cite{moody2026,escribano2025}, run post hoc. (7) Maneuver windows are removed using later TLEs, which flatters coverage for maneuvering objects.
 
 \section{Conclusion}
-Four tests locked before their data were read do not establish that drag-normalised conformal regions need less screening volume than strong lookup baselines across LEO: the primary criterion was met in test 1 and,
-after a post hoc data check, in test 3, but not in test 2 or in the last and cleanest test. Across all four, below about 520\,km the drag model cut storm screening volume at the same miss rate by 16--44\% against Kp-lookup (more in test 3,
-where the baseline failed), while for the Sentinel and MetOp-B satellites above 690\,km it did not help. This altitude effect rests on two families of low satellites and was not pre-registered. A next study should pre-register
-it, restore storm coverage for low-altitude objects, include debris, and measure collision-probability outcomes.
+Four tests locked before their data were read do not establish that drag-normalized conformal regions need less screening volume than strong lookup baselines across LEO: the primary criterion was met in test 1 and,
+after a post hoc data check, in test 3, but not in test 2 or in the cleanest test, test 4. An exploratory split suggests where the method helps: below about 520\,km it needed 16--44\% less storm volume than Kp-lookup in every test, and above
+690\,km it did not, a pattern that rests on two satellite families and was not pre-registered. No deployable version has yet been shown to save volume at nominal coverage, because DI-CP under-covers low orbits in storms. A next study should
+pre-register the low-orbit hypothesis on new satellite families and debris, with a recalibration that restores storm coverage, and measure collision-probability outcomes.
 
 \textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.24942139}; element sets are from the public mirror~\cite{spacetrackmirror}
 and orbits from~\cite{tugraz_orbits}; both are re-downloadable and checksummed.

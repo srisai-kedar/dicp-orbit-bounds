@@ -1,0 +1,29 @@
+"""Figure: per-satellite storm screening-volume ratio (DI-CP / Kp-lookup, matched 10% miss) vs mean altitude, four tests."""
+import numpy as np, pandas as pd, matplotlib
+matplotlib.use("Agg"); import matplotlib.pyplot as plt
+t = pd.read_csv("results/per_sat_all_tests.csv")
+src = {"Test 1 (2025-26)": "data/processed_conf/gold_conf.csv.gz", "Test 2 (2003-17)": "data/processed_hist/gold_hist.csv.gz",
+       "Test 3 (2006-16)": "data/processed_v4/gold_v4_qc.csv.gz", "Test 4 (2018-23)": "data/processed_v5/gold_v5_qc.csv.gz"}
+alt = {}
+for name, f in src.items():
+    d = pd.read_csv(f, usecols=["gold_sat", "t_k", "alt_km"])
+    mo = pd.to_datetime(d.t_k - 2440587.5, unit="D")
+    d = d[(mo.dt.month >= 6) | name.startswith("Test 1")]
+    for s, a in d.groupby("gold_sat").alt_km.mean().items():
+        alt[(name, s)] = a
+t["alt"] = [alt[(a, b)] for a, b in zip(t.test, t.sat)]
+t.to_csv("results/per_sat_all_tests.csv", index=False)
+STY = {"Test 1 (2025-26)": ("#0072B2", "o"), "Test 2 (2003-17)": ("#E69F00", "s"), "Test 3 (2006-16)": ("#009E73", "^"), "Test 4 (2018-23)": ("#CC79A7", "D")}
+fig, ax = plt.subplots(figsize=(3.45, 2.35), dpi=300)
+ax.axhline(1.0, color="0.5", lw=0.8, zorder=0)
+for name, (c, mk) in STY.items():
+    x = t[t.test == name]
+    ax.scatter(x.alt, x.ratio, s=16, c=c, marker=mk, edgecolors="white", linewidths=0.4, label=name, zorder=3)
+ax.set_yscale("log"); ax.set_yticks([0.3, 0.5, 0.7, 1, 1.4]); ax.set_yticklabels(["0.3", "0.5", "0.7", "1", "1.4"])
+ax.minorticks_off()
+ax.set_xlabel("Mean altitude in test period (km)", fontsize=7); ax.set_ylabel("Storm volume, DI-CP / Kp-lookup", fontsize=7)
+ax.tick_params(labelsize=6.5); [s.set_linewidth(0.6) for s in ax.spines.values()]
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(fontsize=5.6, frameon=False, loc="lower right", ncol=1, handletextpad=0.2, borderaxespad=0.2)
+fig.tight_layout(pad=0.3); fig.savefig("paper/fig_altitude.pdf"); fig.savefig("/tmp/fig_altitude.png")
+print(t.round(2).sort_values("alt").to_string())
