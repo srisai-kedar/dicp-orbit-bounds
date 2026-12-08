@@ -11,9 +11,8 @@ for name, f in src.items():
     d = d[(mo.dt.month >= 6) | name.startswith("Test 1")]
     for s, a in d.groupby("gold_sat").alt_km.mean().items():
         alt[(name, s)] = a
-t["alt"] = [alt[(a, b)] for a, b in zip(t.test, t.sat)]
-t.to_csv("results/per_sat_all_tests.csv", index=False)
-STY = {"Test 1 (2025-26)": ("#0072B2", "o"), "Test 2 (2003-17)": ("#E69F00", "s"), "Test 3 (2006-16)": ("#009E73", "^"), "Test 4 (2018-23)": ("#CC79A7", "D")}
+t["alt"] = [alt.get((a, b), v) for a, b, v in zip(t.test, t.sat, t.alt)]
+STY = {"Test 1 (2025-26)": ("#0072B2", "o"), "Test 2 (2003-17)": ("#E69F00", "s"), "Test 3 (2006-16)": ("#009E73", "^"), "Test 4 (2018-23)": ("#CC79A7", "D"), "Test 5 (COSMIC-2, 2021-25)": ("#D55E00", "v")}
 fig, ax = plt.subplots(figsize=(3.45, 2.35), dpi=300)
 ax.axhline(1.0, color="0.5", lw=0.8, zorder=0)
 for name, (c, mk) in STY.items():
