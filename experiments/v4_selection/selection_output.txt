@@ -1,0 +1,10 @@
+                m  n_worst_ok  min_worst  cov_hist  cov_conf  storm_hist  vol_hist  vol_conf  valid
+      DICP+bal|ro           8      0.808     0.893     0.898       0.871     0.693     0.713   True
+    DICP+bal|r500           8      0.811     0.894     0.897       0.870     0.594     0.757   True
+     DICP+bal|obj           7      0.788     0.891     0.899       0.864     0.687     0.729   True
+  DICP+bal|static           6      0.715     0.885     0.898       0.864     0.857     0.861   True
+  KpLookup+bal|ro           7      0.795     0.886     0.900       0.859     1.000     1.000   True
+KpLookup+bal|r500           8      0.806     0.891     0.898       0.862     0.887     1.046   True
+ KpLookup+bal|obj           7      0.798     0.889     0.899       0.860     0.964     1.020   True
+Lookup+bal|static           4      0.734     0.871     0.917       0.845     1.013     0.987  False
+SELECTED: DICP+bal|r500 (valid candidates: ['DICP+bal|ro', 'DICP+bal|r500', 'DICP+bal|obj'] )

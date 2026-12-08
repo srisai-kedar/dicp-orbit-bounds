@@ -1,0 +1,33 @@
+# Plan v4: confirmatory test of DI-CP v4 (= DI-CP v2 scale model + axis balancing, recalibrated with a rolling buffer of
+# W=500 scores per horizon x altitude group) on untouched years. Written BEFORE any data of the test years was opened
+# and before any precise orbit of those years was downloaded. Method chosen by the rule committed in
+# experiments/v4_selection/SELECTION_RULE_v4.md (output: selection_output.txt) on already-analysed data only.
+version: 4
+method_frozen: {primary: "DICP+bal|r500", eps0: 0.15, beta: 0.30, note: "code at the commit of this file"}
+data:
+  tle_source: HF juliensimon/space-track-tle-history tle_{2006,2007,2008,2010,2011,2013,2014,2016}.parquet (hashes in confirmatory/v4_inputs_sha256.txt)
+  orbits: TU Graz ITSG reducedDynamicOrbit, thinned with tools/thin_orbit.py, leap-second-correct reader (amendment C1 of plan v3)
+  satellite_years:
+    CHAMP:      {norad: 26405, years: [2006, 2007, 2008, 2010]}
+    GRACE-1:    {norad: 27391, years: [2006, 2007, 2008, 2010, 2011, 2013, 2014, 2016]}
+    GRACE-2:    {norad: 27392, years: [2006, 2007, 2008, 2010, 2011, 2013, 2014, 2016]}
+    TerraSAR-X: {norad: 31698, years: [2008, 2010, 2011, 2013, 2014, 2016]}   # 2007 excluded in advance: launched June 2007, no DEV window
+    TanDEM-X:   {norad: 36605, years: [2011, 2013, 2014, 2016]}
+    MetOp-B:    {norad: 38771, years: [2013, 2014, 2016]}
+  trajectory_groups: {CHAMP: CHAMP, GRACE-1: GRACE, GRACE-2: GRACE, TerraSAR-X: TSX, TanDEM-X: TSX, MetOp-B: METOPB}
+  splits_per_year: same as plan v3 (DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24)
+  pairs: src/data/build_dataset.gold_pairs unchanged
+comparators:
+  primary: ["KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500"]   # last = same calibration as DI-CP v4 (fairness control)
+  secondary: ["DICP+bal|static", "DICP+bal|ro", "DecLookup+bal|rolling", "KpLookup+bal|agaci", "MLVar|static", "CQR|static", "DICP-nodrag+bal|static"]
+endpoints:
+  H1_validity: >
+    VALID if pooled test coverage >= 0.88 AND worst plan-defined group >= 0.80 in at least 6 of the 8 test years.
+    'Storm-robust' may be written only if pooled storm (Kp_win >= 5) coverage >= 0.88.
+  H2_primary: >
+    Storm-window 3-D screening volume at matched 10% miss (pooled), DI-CP v4 / comparator, for all three primary
+    comparators; 95% cluster bootstrap (2000 draws, seed 2027) over trajectory-group x year clusters. CONFIRMED if all three
+    upper bounds < 1; Holm over the three one-sided bootstrap p-values reported.
+  H3: storm along-track Winkler vs the three primary comparators, ISO-week sign-flip (1e5 draws), Holm(3).
+  secondary: per cluster, per satellite, per horizon, Kp >= 7, cross-fitted scale, arithmetic means.
+reporting: every endpoint and method reported whatever the direction; deviations logged as amendments D1, D2, ...
