@@ -1,0 +1,27 @@
+# Plan v6: pre-registered test of the low-orbit hypothesis on a NEW satellite family (COSMIC-2 / FORMOSAT-7), with the
+# storm-coverage fix chosen by experiments/v6_selection (rule committed before running; output selection_output.txt).
+# Committed BEFORE any COSMIC-2 TLE was read and before any COSMIC-2 orbit was downloaded, except one format-inspection
+# day (2021-03-01) that is excluded from all analysis (it falls in the 2021 DEV window; it is dropped).
+version: 6
+hypothesis: >
+  For a low-orbit family not used before (COSMIC-2, six satellites, ~530-580 km, 24 deg inclination), DI-CP v6 needs less
+  storm-window 3-D screening volume than lookup baselines at a matched 10% miss rate, with valid storm coverage.
+method_frozen: {primary: "DICP+bal|r500hdk", note: "DI-CP v2 scales + axis balancing; rolling W=500 per horizon x altitude x decay tertile x Kp regime; code at this commit"}
+data:
+  tle_source: "HF mirror tle_2021, tle_2022, tle_2023, tle_2025, tle_2026 parquet (hashes already recorded in confirmatory/*_inputs_sha256.txt)"
+  satellites: {FORMOSAT 7-1: 44349, FORMOSAT 7-2: 44351, FORMOSAT 7-3: 44343, FORMOSAT 7-4: 44350, FORMOSAT 7-5: 44358, FORMOSAT 7-6: 44353}
+  sp3_id_to_norad: "for each SP3 spacecraft id and year, the NORAD id whose SGP4 position at that id's first orbit epoch in January is nearest (recorded in the build log)"
+  years: [2021, 2022, 2023, 2025]   # 2019-20 excluded in advance: launch and orbit-lowering campaign; 2024 has no TLE file
+  orbits: "UCAR CDAAC COSMIC-2 NRT leoOrb SP3 (ITRF, GPS time) converted to GCRS by tools/thin_cosmic2.py; leap-second-correct"
+  splits_per_year: same as plans v3-v5 (DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24)
+  reference_orbit_qc: pre-specified, identical to plan v5 (tools/truth_qc.py + tools/apply_truth_qc.py, 100 km)
+  clusters: satellite x year
+comparators:
+  primary: ["KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500hdk"]
+  secondary: ["DICP+bal|r500", "DICP+bal|static", "KpLookup+bal|r500", "DecLookup+bal|rolling", "MLVar|static", "CQR|static", "DICP-nodrag+bal|static"]
+endpoints:
+  H1: "VALID if pooled coverage >= 0.88 AND pooled storm (Kp_win >= 5) coverage >= 0.88 AND worst group >= 0.80 in at least 3 of 4 years"
+  H2: "CONFIRMED if the 95% cluster-bootstrap (2000 draws, seed 2027) upper bound of the storm volume ratio DI-CP/comparator is < 1 for all three primary comparators"
+  claim: "The low-orbit hypothesis is CONFIRMED on this family only if H1 and H2 both hold."
+  H3: "storm along-track Winkler, ISO-week sign-flip, Holm over 3 (secondary)"
+reporting: "all endpoints, methods, the no-QC run and every cluster, whatever the direction; deviations as F1, F2"

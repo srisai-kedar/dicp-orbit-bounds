@@ -1,0 +1,11 @@
+                   m   cov  low_storm_cov  low_cov  low_storm_vol_vs_Kp                 per_test
+       DICP+bal|r500 0.896          0.867    0.895                0.566  [0.54, 0.57, 0.42, 0.8]
+     DICP+bal|r500hk 0.897          0.870    0.895                0.600 [0.54, 0.65, 0.44, 0.84]
+     DICP+bal|r500hd 0.896          0.867    0.895                0.567  [0.54, 0.58, 0.4, 0.83]
+    DICP+bal|r500hdk 0.897          0.881    0.898                0.659  [0.8, 0.62, 0.45, 0.86]
+ KpLookup+bal|r500hk 0.896          0.869    0.895                1.074 [1.01, 0.96, 1.31, 1.04]
+ KpLookup+bal|r500hd 0.896          0.862    0.895                1.015  [1.0, 0.92, 1.12, 1.03]
+KpLookup+bal|r500hdk 0.896          0.867    0.896                1.065 [1.12, 1.02, 1.09, 1.04]
+KpLookup+bal|rolling 0.897          0.861    0.894                1.000     [1.0, 1.0, 1.0, 1.0]
+ELIGIBLE: ['DICP+bal|r500hdk']
+SELECTED: DICP+bal|r500hdk
