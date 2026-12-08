@@ -1,0 +1,9 @@
+# Plan v4 untouched-year TLE inputs (HF mirror), downloaded by the author 2026-12-08 ~20:40 IST, hashed before any analysis
+a7bac5d9a263f42a50187cbbebec58dc96b5e197e70df1ee56f169ff31b8144a  tle_2006.parquet
+878d26e9379c6fa7c9017ed7f57fa7516e8f3fcdff4f99d3685e19d9d18c1a88  tle_2007.parquet
+9c2c41b0d20854f91d746eb563ed16bac1343d98c645dbae3bf4456325299409  tle_2008.parquet
+d19b75ee9ea277d81af47fce2f1b871e4e8b9ed1d0134d0a1fd61177bbc4c944  tle_2010.parquet
+bc120e83e7e3a2b4ee8ebf23cff9f6fbc39f7c368f298876f2f1281dd4e20d1b  tle_2011.parquet
+f2a2e40b2c01f0189adeb4beb66eb57cb9ac711bd40ec35f301dc3a9e77e7946  tle_2013.parquet
+3dac0ec704ea1e85c97fed94db272b0cd7cacf23ec15799a014aa8607802d6e9  tle_2014.parquet
+d65a19aaa1bff1da5808ec3318bc1ded63d09f4be6316984b7164f1608fb663c  tle_2016.parquet
