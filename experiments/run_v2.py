@@ -44,6 +44,16 @@ def method_set(kind, cfg):
     if kind == "post":   # post-hoc control (after the confirmatory result): lookup stratified by fitted decay rate
         return [V2Method(f"DecLookup{sfx}|{tr}", LookupScale(False, decay=True), "h", tr, balance=bal)
                 for tr in ["static", "rolling"] for bal, sfx in ((False, ""), (True, "+bal"))]
+    if kind == "learned":   # added 2026-12-08 (post-confirmatory): learned and ellipsoidal comparators + candidates
+        from src.algorithms.learned import EllipMethod, LearnedScale
+        return [V2Method("MLVar|static", LearnedScale("mlvar"), "h", "static"),
+                V2Method("CQR|static", LearnedScale("cqr"), "h", "static"),
+                V2Method("MLVar+phys|static", LearnedScale("mlvar", phys=fx()), "h", "static"),
+                EllipMethod("Mahal|static", None, "h", "static"),
+                EllipMethod("Mahal-Lookup|static", LookupScale(False), "h", "static"),
+                EllipMethod("DICP-ellip|static", fx(), "h", "static"),
+                EllipMethod("DICP-ellip|rolling", fx(), "h", "rolling"),
+                EllipMethod("MLVar-ellip|static", LearnedScale("mlvar"), "h", "static")]
     if kind == "tune":   # tuning budget for the online baselines (development only)
         return [V2Method(f"KpLookup+bal|{tr}", LookupScale(True), "h", tr, balance=True)
                 for tr in ["pid", "pid_lr001", "pid_lr003", "pid_lr03", "aci_g0005", "aci_g002"]]
@@ -130,8 +140,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post") else \
-            [m for k in ("baselines", "dev", "tune", "post") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()
@@ -161,7 +171,7 @@ def main():
                     samp[f"lv|{m.name}"] = r["log_volume"].astype("float32")
                     # multiplier the box needs to just cover this sample (for matched-miss-rate comparisons)
                     ee = np.abs(test[["e_R", "e_S", "e_W"]].to_numpy())
-                    samp[f"m|{m.name}"] = (ee / r["half"]).max(1).astype("float32")
+                    samp[f"m|{m.name}"] = (r["mult"] if "mult" in r else (ee / r["half"]).max(1)).astype("float32")
                 s = S[-1]
                 print(f"s{seed} a={alpha:.2f} {m.name:28s} cov={s['coverage']:.3f} worst={s['worst']:.3f} "
                       f"storm={s['storm_cov']:.3f} W_S={s['W_S']/1e3:7.1f} W_S_storm={s['W_S_storm']/1e3:7.1f} "
