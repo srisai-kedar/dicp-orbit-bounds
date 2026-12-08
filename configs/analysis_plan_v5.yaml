@@ -1,0 +1,31 @@
+# Plan v5: fourth locked test. Same frozen method and criteria as plan v4, with the amendment-D1 reference-orbit check
+# written in ADVANCE. Committed before the 2018-2023 TLE files were read and before any 2018-2023 orbit was downloaded.
+version: 5
+method_frozen: {primary: "DICP+bal|r500", note: "identical code path to plan v4 (commit of this file)"}
+data:
+  tle_source: HF juliensimon/space-track-tle-history tle_2018..tle_2023 (hashes in confirmatory/v5_inputs_sha256.txt)
+  orbits: TU Graz ITSG reducedDynamicOrbit, tools/thin_orbit.py, leap-second-correct reader
+  satellite_years:   # all with TU Graz orbits and a full DEV window; exclusions fixed in advance
+    Swarm-1:     {norad: 39452, years: [2018, 2019, 2020, 2021, 2022, 2023]}
+    Swarm-2:     {norad: 39451, years: [2018, 2019, 2020, 2021, 2022, 2023]}
+    Swarm-3:     {norad: 39453, years: [2018, 2019, 2020, 2021, 2022, 2023]}
+    GRACEFO-1:   {norad: 43476, years: [2019, 2020, 2021, 2022, 2023]}    # launched May 2018: no 2018 DEV window
+    GRACEFO-2:   {norad: 43477, years: [2019, 2020, 2021, 2022, 2023]}
+    Sentinel-1A: {norad: 39634, years: [2018, 2019, 2020, 2021, 2022, 2023]}
+    Sentinel-1B: {norad: 41456, years: [2018, 2019, 2020, 2021]}          # failed Dec 2021
+    Sentinel-3A: {norad: 41335, years: [2018, 2019, 2020, 2021, 2022, 2023]}
+    Sentinel-3B: {norad: 43437, years: [2019, 2020, 2021, 2022, 2023]}    # launched Apr 2018
+    MetOp-B:     {norad: 38771, years: [2018, 2019, 2020, 2021, 2022]}    # TU Graz products end 2022
+  trajectory_groups: {Swarm-1: SWARM_AC, Swarm-3: SWARM_AC, Swarm-2: SWARM_B, GRACEFO-1: GFO, GRACEFO-2: GFO,
+                      Sentinel-1A: S1, Sentinel-1B: S1, Sentinel-3A: S3, Sentinel-3B: S3, MetOp-B: METOPB}
+  splits_per_year: same as plans v3/v4 (DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24)
+  reference_orbit_qc: >
+    PRE-SPECIFIED (amendment D1 of plan v4, unchanged): tools/truth_qc.py then tools/apply_truth_qc.py; keep a pair only if
+    its label day has >= 1 TLE epoch and all TLE epochs that day are within 100 km of the precise orbit; all methods, all splits.
+    The run without QC is also reported as a sensitivity analysis.
+comparators: "same as plan v4 - primary KpLookup+bal|rolling, Lookup+bal|static, KpLookup+bal|r500; same secondaries"
+endpoints: >
+  same as plan v4 - H1 VALID if pooled coverage >= 0.88 and worst group >= 0.80 in at least 5 of the 6 test years;
+  H2 CONFIRMED if all three cluster-bootstrap upper bounds < 1; H3 along-track sign-flip, Holm over 3;
+  storm-robust wording only if pooled storm coverage >= 0.88
+reporting: "all endpoints, all methods, the no-QC sensitivity run and every cluster, whatever the direction; deviations as E1, E2"
