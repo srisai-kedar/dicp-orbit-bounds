@@ -1,0 +1,68 @@
+test forecasts 127410, storm 19501, satellites 6, clusters 16, storm clusters 16
+
+== H1 validity (pooled over satellite-years), alpha=0.10 ==
+Lookup+bal|static          cov=0.871 storm=0.845 worst(h x sat)=0.606 worst(plan groups, min over years)=0.734 mean storm W_S=85.9km
+KpLookup+bal|rolling       cov=0.886 storm=0.859 worst(h x sat)=0.802 worst(plan groups, min over years)=0.795 mean storm W_S=89.8km
+KpLookup+bal|nexcp         cov=0.891 storm=0.865 worst(h x sat)=0.819 worst(plan groups, min over years)=0.800 mean storm W_S=89.8km
+KpLookup+bal|agaci         cov=0.892 storm=0.867 worst(h x sat)=0.860 worst(plan groups, min over years)=0.815 mean storm W_S=89.6km
+DICP|static                cov=0.887 storm=0.882 worst(h x sat)=0.801 worst(plan groups, min over years)=0.755 mean storm W_S=67.8km
+DICP+bal|static            cov=0.885 storm=0.864 worst(h x sat)=0.751 worst(plan groups, min over years)=0.715 mean storm W_S=68.7km
+DICP+bal|rolling           cov=0.893 storm=0.871 worst(h x sat)=0.863 worst(plan groups, min over years)=0.808 mean storm W_S=66.3km
+DICP-nodrag+bal|static     cov=0.883 storm=0.857 worst(h x sat)=0.650 worst(plan groups, min over years)=0.695 mean storm W_S=75.0km
+DICP-nokp+bal|static       cov=0.885 storm=0.856 worst(h x sat)=0.734 worst(plan groups, min over years)=0.691 mean storm W_S=69.5km
+KpLookup+bal|pid_lr001     cov=0.888 storm=0.860 worst(h x sat)=0.745 worst(plan groups, min over years)=0.802 mean storm W_S=90.1km
+KpLookup+bal|aci_g0005     cov=0.892 storm=0.866 worst(h x sat)=0.832 worst(plan groups, min over years)=0.799 mean storm W_S=89.9km
+DecLookup+bal|rolling      cov=0.887 storm=0.859 worst(h x sat)=0.814 worst(plan groups, min over years)=0.763 mean storm W_S=83.8km
+MLVar|static               cov=0.874 storm=0.869 worst(h x sat)=0.794 worst(plan groups, min over years)=0.779 mean storm W_S=88.1km
+CQR|static                 cov=0.870 storm=0.853 worst(h x sat)=0.780 worst(plan groups, min over years)=0.772 mean storm W_S=79.7km
+Mahal|static               cov=0.888 storm=0.862 worst(h x sat)=0.778 worst(plan groups, min over years)=0.733 mean storm W_S=123.4km
+DICP-ellip|static          cov=0.889 storm=0.863 worst(h x sat)=0.815 worst(plan groups, min over years)=0.719 mean storm W_S=109.6km
+
+== H2 primary: storm screening volume at matched 10% miss, DI-CP / comparator; cluster bootstrap over trajectory-group x year ==
+KpLookup+bal|rolling       ratio=0.857 95%[0.65,1.02] p1=0.0530 arith=0.112
+Lookup+bal|static          ratio=0.845 95%[0.72,0.98] p1=0.0135 arith=0.104
+KpLookup+bal|nexcp         ratio=0.900 95%[0.65,1.07] p1=0.1446 arith=0.115
+KpLookup+bal|agaci         ratio=1.005 95%[0.65,1.54] p1=0.4638 arith=0.102
+DICP|static                ratio=0.965 95%[0.83,1.08] p1=0.2768 arith=0.975
+DICP+bal|rolling           ratio=1.235 95%[1.03,1.53] p1=0.9975 arith=1.734
+DICP-nodrag+bal|static     ratio=0.899 95%[0.79,0.97] p1=0.0025 arith=0.814
+DICP-nokp+bal|static       ratio=0.984 95%[0.96,1.01] p1=0.1022 arith=0.987
+KpLookup+bal|pid_lr001     ratio=0.807 95%[0.63,0.99] p1=0.0200 arith=0.077
+KpLookup+bal|aci_g0005     ratio=0.881 95%[0.68,1.07] p1=0.1047 arith=0.118
+DecLookup+bal|rolling      ratio=0.979 95%[0.79,1.17] p1=0.3541 arith=0.019
+MLVar|static               ratio=0.738 95%[0.47,1.08] p1=0.0773 arith=1.106
+CQR|static                 ratio=1.117 95%[0.58,1.79] p1=0.5511 arith=1.051
+Mahal|static               ratio=0.485 95%[0.32,0.72] p1=0.0025 arith=0.098
+DICP-ellip|static          ratio=0.684 95%[0.50,1.03] p1=0.0474 arith=0.126
+Holm(2) p: [np.float64(0.053), np.float64(0.027)] REPLICATED: False
+cross-fitted ratios: {'KpLookup+bal|rolling': 0.851, 'Lookup+bal|static': 0.84}
+
+== G generality: per cluster (>=500 storm forecasts) ratio vs Kp-lookup / Lookup ==
+  CHAMP-2003     n=  1776 vsKp=0.80 vsLk=0.75 covDICP=0.847 covKp=0.834
+  CHAMP-2005     n=   639 vsKp=1.17 vsLk=0.92 covDICP=0.850 covKp=0.886
+  GRACE-2003     n=  3504 vsKp=0.82 vsLk=0.84 covDICP=0.786 covKp=0.839
+  GRACE-2004     n=  1241 vsKp=1.38 vsLk=0.94 covDICP=0.790 covKp=0.817
+  GRACE-2005     n=  1537 vsKp=1.33 vsLk=1.29 covDICP=0.857 covKp=0.865
+  GRACE-2012     n=  1112 vsKp=0.62 vsLk=0.67 covDICP=0.898 covKp=0.859
+  GRACE-2015     n=  1881 vsKp=0.33 vsLk=0.60 covDICP=0.888 covKp=0.877
+  METOPB-2015    n=   907 vsKp=0.88 vsLk=1.23 covDICP=0.963 covKp=0.918
+  METOPB-2017    n=  1067 vsKp=0.90 vsLk=1.15 covDICP=0.870 covKp=0.873
+  TSX-2012       n=  1715 vsKp=0.75 vsLk=0.87 covDICP=0.913 covKp=0.873
+  TSX-2015       n=  2949 vsKp=0.65 vsLk=0.64 covDICP=0.934 covKp=0.881
+clusters with ratio<1 vs Kp-lookup: 8/11
+
+== per satellite and per horizon, Kp>=7 ==
+  CHAMP       n=  2896 vsKp=0.81 vsLk=0.74
+  GRACE-1     n=  4945 vsKp=0.77 vsLk=0.85
+  GRACE-2     n=  4786 vsKp=0.80 vsLk=0.87
+  MetOp-B     n=  1974 vsKp=0.86 vsLk=1.14
+  TanDEM-X    n=  2227 vsKp=0.75 vsLk=0.70
+  TerraSAR-X  n=  2673 vsKp=0.77 vsLk=0.67
+  tau 0-1: vsKp=1.11 vsLk=1.08
+  tau 1-3: vsKp=0.93 vsLk=0.86
+  tau 3-7.01: vsKp=0.66 vsLk=0.68
+  Kp>=7: n=3639 vsKp=0.85 vsLk=0.78 covDICP=0.808 covKp=0.805
+
+== H3: storm along-track Winkler (ISO-week sign-flip) ==
+  KpLookup+bal|rolling   gain=+21.0% [+16.5,+25.4] raw p=0.00001 holm=0.00002 weeks=133
+  Lookup+bal|static      gain=+16.5% [+11.8,+21.4] raw p=0.00001 holm=0.00002 weeks=133

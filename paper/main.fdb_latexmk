@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1796719639.40546 "main.aux" "main.bbl" "main" 1796719640.25413 0
+["bibtex main"] 1796721263.25977 "main.aux" "main.bbl" "main" 1796721263.96995 0
   "./IEEEtran.bst" 1796640578.23323 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
   "./refs.bib" 1796719487.34575 7300 2d4dd229415b8a895d7037fe33819203 ""
-  "main.aux" 1796719640.10451 7279 c0ce7e556ee2cf8e1d499ced564cb155 "pdflatex"
+  "main.aux" 1796721263.8686 7645 725fbdb15746eabccb6a589b0f5c15cc "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796719639.4331 "main.tex" "main.pdf" "main" 1796719640.25438 0
+["pdflatex"] 1796721263.28249 "main.tex" "main.pdf" "main" 1796721263.97022 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1795172207 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1795172207 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -52,11 +52,14 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1248133631 36094 798f80770b3b148ceedd006d487db67c ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1248133631 32734 69e00a6b65cedb993666e42eedb3d48f ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1248133631 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb" 1248133631 32587 1788b0c1c5b39540c96f5e42ccd6dae8 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1136849748 45758 19968a0990191524e34e1994d4a31cb6 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb" 1136849748 44729 811d6c62865936705a31c797a1d5dada ""
@@ -192,19 +195,20 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795172207 124420 19feb0458b8681cc7c600be8c493a0f9 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795172207 6831002 9879c82672716631ba081dc2721aa397 ""
   "IEEEtran.cls" 1796640578.2327 281957 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
-  "main.aux" 1796719640.10451 7279 c0ce7e556ee2cf8e1d499ced564cb155 "pdflatex"
-  "main.bbl" 1796719639.42795 6586 30b107c4ebeec30b203bae4d2fda874d "bibtex main"
-  "main.out" 1796719640.10851 2723 9fb0dc301bcc3e27f8373e87a65ee660 "pdflatex"
-  "main.tex" 1796719504.03775 28784 f8de45beecbc80c70427474b82b3728a ""
+  "main.aux" 1796721263.8686 7645 725fbdb15746eabccb6a589b0f5c15cc "pdflatex"
+  "main.bbl" 1796721263.2766 6586 30b107c4ebeec30b203bae4d2fda874d "bibtex main"
+  "main.out" 1796721263.8686 2961 1e5e841a90a6bc85ec27288a36095adb "pdflatex"
+  "main.tex" 1796721262.36222 30374 9c39153b5a6da2295b22d1aa31df7d31 ""
   "numbers.tex" 1796640578.23331 4316 7bb82e65ffe03fe7475301fe983b1d9c ""
   "numbers_conf.tex" 1796665067.31888 1945 89606a2f3f3fadf20eb5f036993727e0 ""
+  "numbers_hist.tex" 1796721160.8286 659 32c297b415640a8fd84d75d56eb8c7a5 ""
   "numbers_post.tex" 1796714155.57077 814 8084930439452c18f26844cc24661e33 ""
   "numbers_robust.tex" 1796661476.92486 929 5c17e27b2250798970ac78fa5550f3d5 ""
   "numbers_silver.tex" 1796664531.96945 907 1a9b2070aa3c78714fe5125325c77bd2 ""
   "tab_conf_gold.tex" 1796665076.23933 1401 64b0271f45ac04b4b9b6d926f4a5d936 ""
   "tab_conf_sat.tex" 1796665262.30502 803 a66a7b261460a4fe3bcc8be5cb4c07ae ""
   "tab_conf_silver.tex" 1796719638.1478 763 fd6a5a63780b680a6f19eeeb83ef86ee ""
-  "tab_post.tex" 1796714155.5717 1452 528e2d85374bec43cc42fc8e5e8b47f0 ""
+  "tab_hist.tex" 1796721218.56182 1243 9f7e7a8370315adc687c2d3fbf7b97ef ""
   (generated)
   "main.aux"
   "main.log"

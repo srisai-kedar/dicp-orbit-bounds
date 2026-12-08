@@ -41,8 +41,8 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Setting and drag-perturbation normaliser}{2}{subsection.3.1}\protected@file@percent }
 \newlabel{eq:z}{{1}{2}{Setting and drag-perturbation normaliser}{equation.3.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Axis balancing and calibration}{2}{subsection.3.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces DI-CP pipeline. Only past TLEs and labels observed before the forecast time are used.}}{2}{figure.1}\protected@file@percent }
-\newlabel{fig:pipe}{{1}{2}{DI-CP pipeline. Only past TLEs and labels observed before the forecast time are used}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces DI-CP v2 pipeline (frozen primary). Floors and axis-balancing scales are fitted on development data; the quantile $q$ comes from a separate calibration period. Only TLEs issued up to $t_k$ enter the forecast-time inputs.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:pipe}{{1}{2}{DI-CP v2 pipeline (frozen primary). Floors and axis-balancing scales are fitted on development data; the quantile $q$ comes from a separate calibration period. Only TLEs issued up to $t_k$ enter the forecast-time inputs}{figure.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Protocol}{2}{section.4}\protected@file@percent }
 \newlabel{sec:protocol}{{IV}{2}{Protocol}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Data and truth}{2}{subsection.4.1}\protected@file@percent }
@@ -62,12 +62,14 @@
 \newlabel{sec:results}{{V}{3}{Results}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Gold truth (primary)}{3}{subsection.5.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Where the gain is, and what drives it}{3}{subsection.5.2}\protected@file@percent }
+\citation{tugraz_orbits}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Post-hoc: storm-window screening volume of DI-CP v2 at a matched 10\% miss rate, per satellite, (DI-CP/comparator) relative to Kp-lookup-balanced-rolling and Lookup-balanced-static.}}{4}{table.2}\protected@file@percent }
 \newlabel{tab:sat}{{II}{4}{Post-hoc: storm-window screening volume of DI-CP v2 at a matched 10\% miss rate, per satellite, (DI-CP/comparator) relative to Kp-lookup-balanced-rolling and Lookup-balanced-static}{table.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Confirmatory test with TLE-derived (silver) truth, mean over 5 seeds, $\alpha =0.10$; volume ratios are means of the 5 per-seed ratios.}}{4}{table.3}\protected@file@percent }
 \newlabel{tab:csilver}{{III}{4}{Confirmatory test with TLE-derived (silver) truth, mean over 5 seeds, $\alpha =0.10$; volume ratios are means of the 5 per-seed ratios}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Silver truth (TLE-derived)}{4}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Post-hoc extensions (not pre-registered)}{4}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Out-of-time replication (plan v3)}{4}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:hist}{{\mbox  {V-D}}{4}{Out-of-time replication (plan v3)}{subsection.5.4}{}}
 \citation{moody2026}
 \citation{escribano2025}
 \citation{spacetrackmirror}
@@ -76,6 +78,12 @@
 \bibdata{refs}
 \bibcite{hoots1980}{1}
 \bibcite{vallado2006}{2}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Out-of-time replication (plan v3): six satellites, 2003--2017, test June--December of each year, gold truth, $\alpha =0.10$. Worst: lowest plan-defined group over years. Vol.: storm screening volume at matched 10\% miss relative to DI-CP ($>1$: needs more), 95\% bootstrap over trajectory-group$\times $year clusters.}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:hist}{{IV}{5}{Out-of-time replication (plan v3): six satellites, 2003--2017, test June--December of each year, gold truth, $\alpha =0.10$. Worst: lowest plan-defined group over years. Vol.: storm screening volume at matched 10\% miss relative to DI-CP ($>1$: needs more), 95\% bootstrap over trajectory-group$\times $year clusters}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Post-hoc extensions (not pre-registered)}{5}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{5}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{section*.1}\protected@file@percent }
 \bibcite{flohrer2008}{3}
 \bibcite{moody2026}{4}
 \bibcite{ma2025}{5}
@@ -98,15 +106,10 @@
 \bibcite{guo2025}{22}
 \bibcite{spacetrackmirror}{23}
 \bibcite{tugraz_orbits}{24}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{5}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{5}{section*.1}\protected@file@percent }
 \bibcite{suesser2022}{25}
 \bibcite{celestrak_sw}{26}
 \bibcite{winkler1972}{27}
 \bibcite{gneiting2007}{28}
 \bibcite{phipson2010}{29}
 \bibcite{holm1979}{30}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Post-hoc extended comparison (not pre-registered; confirmatory data reused). Gold truth, $\alpha =0.10$. Vol.: storm screening volume at matched 10\% miss relative to DI-CP v2 box ($>1$: needs more), with 95\% satellite-resampled interval. LOSO: lowest coverage on a satellite whose data were excluded from fitting and calibration. Silver: seed 0. $^\dagger $Chosen on development data before this run.}}{6}{table.4}\protected@file@percent }
-\newlabel{tab:post}{{IV}{6}{Post-hoc extended comparison (not pre-registered; confirmatory data reused). Gold truth, $\alpha =0.10$. Vol.: storm screening volume at matched 10\% miss relative to DI-CP v2 box ($>1$: needs more), with 95\% satellite-resampled interval. LOSO: lowest coverage on a satellite whose data were excluded from fitting and calibration. Silver: seed 0. $^\dagger $Chosen on development data before this run}{table.4}{}}
 \gdef \@abspage@last{6}
