@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\caption{Third locked test (plan v4): six satellites, eight untouched years (2006--16), gold truth, $\alpha=0.10$, after reference-orbit QC (D1). Valid yrs: years with worst group $\ge$80\%. Vol.: storm screening volume at matched 10\% miss, DI-CP v4 / method ($<1$: DI-CP needs less), 95\% cluster bootstrap; last column: pre-specified run without QC.}\label{tab:v4}\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule Method & Cov. & Storm & Valid yrs & Vol. (QC) & Vol. (no QC) \\\midrule
+\textbf{DI-CP v4 (frozen)} & 89.4 & 88.2 & 8/8 & 1 & 1 \\
+Kp-lookup, rolling & 89.4 & 85.5 & 7/8 & 0.43 [0.16,0.86] & 0.43 [0.11,0.88] \\
+Lookup, static & 88.3 & 87.3 & 7/8 & 0.62 [0.40,0.92] & 1.11 [0.75,2.17] \\
+Kp-lookup, same calib. & 89.4 & 85.9 & 8/8 & 0.39 [0.14,0.81] & 0.38 [0.10,0.82] \\
+DI-CP v2 (static) & 88.2 & 87.3 & 6/8 & 1.03 [0.96,1.14] & 1.31 [0.98,2.25] \\
+DI-CP v2 w/o drag & 88.5 & 88.1 & 6/8 & 0.95 [0.84,1.11] & 1.21 [0.87,1.84] \\
+Decay-rate lookup & 89.1 & 86.9 & 8/8 & 0.70 [0.51,0.92] & 0.78 [0.66,0.96] \\
+Kp-lookup + AgACI & 89.7 & 85.7 & 8/8 & 0.37 [0.11,0.77] & 0.32 [0.06,0.77] \\
+Learned variance & 89.8 & 86.7 & 6/8 & 0.63 [0.39,1.03] & 0.73 [0.40,1.42] \\
+CQR & 89.8 & 86.6 & 6/8 & 0.18 [0.02,0.80] & 0.12 [0.00,1.20] \\
+\bottomrule\end{tabular}}\end{table}

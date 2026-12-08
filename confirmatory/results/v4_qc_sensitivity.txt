@@ -1,0 +1,8 @@
+GRACE2011 DICP+bal|r500 median lv 25.7 90% m 0.73
+GRACE2011 KpLookup+bal|rolling median lv 32.8 90% m 2.43
+GRACE2011 Lookup+bal|static median lv 26.7 90% m 0.89
+GRACE2011 KpLookup+bal|r500 median lv 32.6 90% m 1.29
+excl. 2011 GRACE/TSX vs KpLookup+bal|rolling   ratio=0.761 [0.60,0.99]  median per-cluster=0.76 (8/11 <1)
+excl. 2011 GRACE/TSX vs Lookup+bal|static      ratio=0.819 [0.67,1.02]  median per-cluster=0.89 (7/11 <1)
+excl. 2011 GRACE/TSX vs KpLookup+bal|r500      ratio=0.730 [0.58,0.95]  median per-cluster=0.74 (7/11 <1)
+storm cov excl. 0.883
