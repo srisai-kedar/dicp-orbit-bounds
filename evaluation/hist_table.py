@@ -19,13 +19,10 @@ NAMES = {"DICP+bal|static": r"\textbf{DI-CP v2 (frozen)}", "DICP+bal|rolling": "
 rng = np.random.default_rng(11); rows = []
 for m, nm in NAMES.items():
     cov = (g[f"m|{m}"] <= 1).mean(); sc = (st[f"m|{m}"] <= 1).mean(); w = S[(S.method == m) & (S.alpha == .1)].worst.min()
-    if m == O:
-        v = "1"
-    else:
-        b = [np.exp(k(x, m) - k(x, O)) for x in (pd.concat([by[u] for u in rng.choice(units, len(units))]) for _ in range(400))]
-        v = f"{np.exp(k(st, m) - k(st, O)):.2f} [{np.quantile(b,.025):.2f},{np.quantile(b,.975):.2f}]"
+    H = pd.read_csv("results/hist/h2_ratios.csv").set_index("method")
+    v = "1" if m == O else f"{H.loc[m,'ratio']:.2f} [{H.loc[m,'lo']:.2f},{H.loc[m,'hi']:.2f}]"
     rows.append(f"{nm} & {100*cov:.1f} & {100*sc:.1f} & {100*w:.1f} & {v} \\\\")
 open("paper/tab_hist.tex", "w").write("\\begin{table}[t]\\centering\\caption{Out-of-time replication (plan v3): six satellites, 2003--2017, test June--December of each year, gold truth, $\\alpha=0.10$. "
-  "Worst: lowest plan-defined group over years. Vol.: storm screening volume at matched 10\\% miss relative to DI-CP ($>1$: needs more), 95\\% bootstrap over trajectory-group$\\times$year clusters.}\\label{tab:hist}\\footnotesize\n"
+  "Worst: lowest plan-defined group over years. Vol.: storm screening volume at matched 10\\% miss, DI-CP divided by the method ($<1$: DI-CP needs less), with the pre-registered 95\\% bootstrap over trajectory-group$\\times$year clusters.}\\label{tab:hist}\\footnotesize\n"
   "\\resizebox{\\columnwidth}{!}{\\begin{tabular}{lrrrr}\\toprule Method & Cov. & Storm cov. & Worst & Vol. [cluster 95\\%] \\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}}\\end{table}\n")
 print("\n".join(rows))

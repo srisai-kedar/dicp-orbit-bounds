@@ -48,10 +48,7 @@ On 12 satellites with precise orbits, DI-CP covered \GCov\% of forecasts at a 90
 below our 88\% bar) and needed \GVolKp$\times$ and \GVolLk$\times$ the storm-window 3-D screening volume of two lookup baselines at a
 matched 10\% miss rate (week-cluster 95\% CIs \GVolKpLo--\GVolKpHi, \GVolLkLo--\GVolLkHi); the gain was confined to lower-altitude
 satellites, and resampling satellites gave an interval that includes 1. We then ran a second, locked, out-of-time replication
-on six other satellites at 330--820\,km over 2003--2017. The point estimates replicated (\HVolKp$\times$ and \HVolLk$\times$), and DI-CP
-gained on every one of the six satellites, but the pre-registered criterion was met only against one baseline (cluster CIs
-\HVolKpLo--\HVolKpHi{} and \HVolLkLo--\HVolLkHi); along-track interval scores were \HGainKp\% and \HGainLk\% lower ($p<10^{-4}$). Coverage
-is not uniform: the worst group fell to 72\%, as for most baselines. A decay-rate-stratified lookup is nearly as good, and the
+on six other satellites at 300--820\,km over 2003--2017. The pre-registered replication criterion was not met: the volume ratios were similar (\HVolKp$\times$ and \HVolLk$\times$) but the cluster CI against Kp-lookup reached \HVolKpHi{} (against Lookup \HVolLkLo--\HVolLkHi), and validity failed (worst group 71.5\%, the lowest of all baselines). Along-track interval scores were \HGainKp\% and \HGainLk\% lower ($p<10^{-4}$). A decay-rate-stratified lookup is nearly as good, and the
 $K_p$ term contributes nothing.
 \end{abstract}
 
@@ -222,16 +219,16 @@ are the independent units and we cluster only by week. And in development the sa
 \input{tab_conf_silver.tex}
 
 \subsection{Out-of-time replication (plan v3)}\label{sec:hist}
-After the confirmatory analysis we locked a replication plan (committed and pushed before any historical orbit was downloaded) that keeps the method, priors, endpoints and
+After the confirmatory analysis we locked a replication plan (committed and pushed before any historical orbit was downloaded and before any method ran on historical data; the historical TLE files had been downloaded earlier that day) that keeps the method, priors, endpoints and
 inference frozen and changes only the data: TU Graz orbits~\cite{tugraz_orbits} of CHAMP, GRACE-1/2, TerraSAR-X, TanDEM-X and MetOp-B for every downloaded year (2003--05, 2009, 2012, 2015, 2017),
-with per-year DEV (January--March), CAL (April--May) and TEST (June--December) windows. H2 is now inferred by a bootstrap over trajectory-group$\times$year clusters (tandem pairs merged; 16 clusters).
-A data check before any method ran exposed a fixed GPS$-$UTC offset in our orbit reader, exact only from 2017; it was fixed (amendment C1) and cannot affect earlier results, which all post-date 2017.
+with per-year DEV (January--March), CAL (April--May) and TEST (June--December) windows. H2 is now inferred by a bootstrap over trajectory-group$\times$year clusters (tandem pairs merged; 16 clusters, five with fewer than 300 storm forecasts).
+A data check before any method ran exposed a fixed GPS$-$UTC offset in our orbit reader, exact only from 2017; it was fixed (amendment C1) and cannot affect earlier results, because all v1/v2 data are from 2024--26.
 On \HN{} test forecasts (\HNstorm{} in storm windows; Table~\ref{tab:hist}) DI-CP needed \HVolKp$\times$ the storm screening volume of Kp-lookup (95\% \HVolKpLo--\HVolKpHi) and
-\HVolLk$\times$ that of Lookup (\HVolLkLo--\HVolLkHi): the point estimates match the confirmatory ones, but the pre-registered criterion holds only for the second comparator.
-DI-CP needed less volume than Kp-lookup on all six satellites (0.75--0.86, including MetOp-B at 817\,km) and in \HWin{} of \HNc{} clusters with at least 500 storm forecasts, with losses in 2004--2005
-(GRACE 1.33--1.38, CHAMP 1.17). Along-track scores were \HGainKp\% and \HGainLk\% lower (raw $p<10^{-4}$, 133 storm weeks), and the drag ablation again cost volume (1.11). Two cautions are as important as the gain.
-Validity is not uniform: pooled coverage was \HCov\% (storm \HStorm\%) but the worst group fell to 71.5\% in 2003, when the Halloween storms followed a quiet calibration period; six of the ten baselines also failed the 80\% bar.
-And a lookup stratified by decay rate needs only 1.02$\times$ DI-CP's volume here, so the specific drag functional form adds little beyond using each object's decay rate; the $K_p$ term again adds nothing (1.02).
+\HVolLk$\times$ that of Lookup (\HVolLkLo--\HVolLkHi): \textbf{the pre-registered replication criterion (both upper bounds below 1) was not met}; the point estimates are close to the confirmatory ones.
+Against Kp-lookup, DI-CP's point estimate was below 1 on all six satellites (0.75--0.86, four independent trajectory groups); against Lookup, MetOp-B at 820\,km lost (1.14), and in \HWin{} of \HNc{} clusters with at least 500 storm forecasts, with losses in 2004--2005
+(GRACE 1.33--1.38, CHAMP 1.17). Along-track scores were \HGainKp\% and \HGainLk\% lower (raw $p<10^{-4}$, 133 storm weeks), and removing the drag term again cost volume (DI-CP needs 0.90$\times$ the variant's). Two results in Table~\ref{tab:hist} cut against DI-CP: its own rolling arm needs 0.81$\times$ its volume, and Kp-lookup with AgACI calibration ties it (1.01). Two cautions are as important as the gain.
+\textbf{H1 failed}: pooled coverage was \HCov\% (storm \HStorm\%) but the worst group fell to 71.5\% in 2003, when the Halloween storms followed a quiet calibration period, and to 75.8\% in 2009; eight of the ten baselines also missed the 80\% bar, but DI-CP's worst group was the lowest of all of them.
+And a lookup stratified by decay rate nearly ties DI-CP here (ratio 0.98), so the specific drag functional form adds little beyond using each object's decay rate; the $K_p$ term again adds nothing (0.98).
 
 \input{tab_hist.tex}
 
@@ -249,11 +246,11 @@ Silver truth covers it but inherits SGP4 error. (2) \emph{Storm weeks.} There ar
 it assumes uniformly distributed secondaries and ignores probability of collision and manoeuvre decisions. (6) \emph{Comparators.} The learned and Mahalanobis comparators were run only post hoc (Sec.~V-D), and published learned covariance models~\cite{moody2026,escribano2025} were re-implemented in spirit, not reproduced. (7) We use realised, not forecast, $K_p$, although the $K_p$ term contributes nothing in any test.
 
 \section{Conclusion}
-Normalising TLE errors by a first-order drag model and calibrating the result conformally gives regions that, at the same miss rate, need about 14\% less storm-window screening volume than
-strong lookup baselines, on two independent precise-orbit tests locked before their data were seen (2025--26 and 2003--17). The along-track gain replicated strongly; the volume gain replicated in size and on every
-historical satellite but not with the pre-registered confidence against the stronger baseline. Coverage is close to nominal on average and not uniform across satellites, years and strong storms, most of the gain comes
-from using each object's decay rate rather than from the exact functional form, and the $K_p$ prior is unsupported. Next steps: per-object online recalibration from TLE-derived labels, a collision-probability study, and passive
-laser-ranging targets as further truth.
+Normalising TLE errors by a first-order drag model and calibrating the result conformally gave regions that, at the same miss rate, needed about 14\% less storm-window screening volume than
+strong lookup baselines on 2025--26 precise-orbit data, under a plan locked before the data were obtained. A second locked test on six satellites over 2003--17 found similar point estimates
+and a strongly replicated along-track gain, but did \emph{not} meet its pre-registered volume criterion against the stronger baseline and failed the worst-group validity bar. Coverage is close to
+nominal on average but not uniform across satellites, years and strong storms; most of the gain comes from using each object's decay rate rather than the exact functional form; and the $K_p$ prior is unsupported.
+Next steps: per-object online recalibration from TLE-derived labels, a collision-probability study, and passive laser-ranging targets as further truth.
 
 \textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.24942139}; element sets are from the public mirror~\cite{spacetrackmirror}
 and orbits from~\cite{tugraz_orbits}; both are re-downloadable and checksummed.

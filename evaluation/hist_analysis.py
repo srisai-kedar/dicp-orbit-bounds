@@ -39,6 +39,7 @@ for c in PRIM + [m for m in ms if m not in PRIM + [O]]:
     pt = r(st, O, c); p1 = (1 + np.sum(b >= 1)) / (len(b) + 1); res[c] = (pt, *np.quantile(b, [.025, .975]), p1)
     ar = float(np.exp(np.log(np.mean(np.exp(st[f"lv|{O}"] + 3*np.log(np.quantile(st[f"m|{O}"], .9)) - 20))) - np.log(np.mean(np.exp(st[f"lv|{c}"] + 3*np.log(np.quantile(st[f"m|{c}"], .9)) - 20)))))
     P(f"{c:26s} ratio={pt:.3f} 95%[{res[c][1]:.2f},{res[c][2]:.2f}] p1={p1:.4f} arith={ar:.3f}")
+pd.DataFrame([(c, *v) for c, v in res.items()], columns=["method", "ratio", "lo", "hi", "p1"]).to_csv("results/hist/h2_ratios.csv", index=False)
 adj = holm([res[c][3] for c in PRIM])
 P("Holm(2) p:", [round(a, 4) for a in adj], "REPLICATED:", all(res[c][2] < 1 for c in PRIM))
 # cross-fitted (deployable) k: alternate storm weeks
