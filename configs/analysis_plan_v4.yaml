@@ -31,3 +31,15 @@ endpoints:
   H3: storm along-track Winkler vs the three primary comparators, ISO-week sign-flip (1e5 draws), Holm(3).
   secondary: per cluster, per satellite, per horizon, Kp >= 7, cross-fitted scale, arithmetic means.
 reporting: every endpoint and method reported whatever the direction; deviations logged as amendments D1, D2, ...
+amendments:
+  - id: D1
+    date: "2026-12-08, AFTER the pre-specified run had been computed and inspected"
+    text: >
+      The pre-specified run (results/v4) gave non-physical values (storm along-track widths > 10,000 km, a zero-coverage
+      group, volume ratios of 0.00). A method-agnostic check of the reference orbits (tools/truth_qc.py: precise orbit vs SGP4 of
+      each TLE at its own epoch) found MetOp-B 2013 reference orbits ~14,261 km off on 138 of 246 checked epochs and 16 TerraSAR-X
+      epochs > 100 km off in 2010-11; the plan v3 data have 1 such epoch in ~14,000. Rule adopted (tools/apply_truth_qc.py):
+      keep a pair only if its label day has >= 1 TLE epoch and all TLE epochs that day are within 100 km of the precise orbit;
+      applied to DEV, CAL and TEST for all methods. Results are reported both without (pre-specified) and with D1. Because the rule
+      was adopted after seeing the pre-specified results, the D1 analysis is not confirmatory in the strict sense. The same rule is
+      applied to the plan v3 data as a sensitivity check (results/hist_qc).
