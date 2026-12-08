@@ -61,6 +61,10 @@ def _jd(y, mo, d, h, mi, s):
     return jdn - 0.5 + (h + mi / 60 + s / 3600) / 24
 
 
+import os as _os
+_LOCAL_GAP = bool(_os.environ.get("INTERP_LOCAL_GAP"))
+
+
 def interp_positions(T, P, t, order: int = 8):
     """Lagrange interpolation of SP3 positions at times t (JD). NaN where t is outside data or in a gap."""
     t = np.asarray(t, float)
@@ -76,7 +80,11 @@ def interp_positions(T, P, t, order: int = 8):
         if lo < 0 or hi > len(T):
             continue
         tt = T[lo:hi]
-        if (tt[-1] - tt[0]) > (order + 0.5) * dt_nom:
+        if _LOCAL_GAP:   # amendment F1 (COSMIC-2 only): gap test on local spacing, for series with mixed 10 s / 60 s sampling
+            dd = np.diff(tt)
+            if dd.max() > 2.5 * np.median(dd) or dd.max() > 180.0 / 86400:
+                continue
+        elif (tt[-1] - tt[0]) > (order + 0.5) * dt_nom:
             continue  # data gap
         x = (tt - tk) * 86400.0
         w = np.ones(len(tt))

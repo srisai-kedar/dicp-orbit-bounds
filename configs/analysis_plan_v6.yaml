@@ -25,3 +25,14 @@ endpoints:
   claim: "The low-orbit hypothesis is CONFIRMED on this family only if H1 and H2 both hold."
   H3: "storm along-track Winkler, ISO-week sign-flip, Holm over 3 (secondary)"
 reporting: "all endpoints, methods, the no-QC run and every cluster, whatever the direction; deviations as F1, F2"
+amendments:
+  - id: F1
+    date: "2026-12-09, after the 2021-23 results had been computed and seen, before any 2025 result existed"
+    text: >
+      Two data-construction defects, both mine and unrelated to any method: (a) the first COSMIC-2 converter rounded SP3 epochs
+      to the minute (found by the pre-analysis id-mapping check; fixed and re-downloaded before any method ran); (b) the fixed
+      converter keeps exact epochs, giving 10 s spacing in 2021-23 and 60 s in 2025; the Lagrange interpolator's gap test used
+      the series' median spacing, so all of 2025 and the 60 s stretches of 2021-23 were treated as gaps (2025 had no forecasts
+      and the 2025 run crashed). Fix: a local-spacing gap test (src/data/sp3.py, enabled only for the COSMIC-2 build via
+      INTERP_LOCAL_GAP=1; all earlier data are uniform 60 s, unaffected). The pre-fix 2021-23 results (results/c2_qc_prefix)
+      are reported alongside the post-fix results for all four years.
