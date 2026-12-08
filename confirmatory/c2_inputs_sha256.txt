@@ -1,0 +1,3 @@
+4441e3bdf35b288276cbb58d191f76c52c805f1baa70d5d1ec4cbcf4a30a877e  gold_c2 orbit files (sorted sha256 list digest)
+cd8d81946143fe708ca3aa31250b161a7632de5b63d88dbb9b4315a0e9fab430  /home/claude/c2_elements.csv.gz
+49e33a8cca36db288c3207738aca9fda5fd4ba65362c9d4e6b7ac2d1f0272dc9  data/processed_c2/gold_c2.csv.gz
