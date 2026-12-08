@@ -32,18 +32,18 @@ def main(day, out):
                 elif line.startswith("P") and t is not None:
                     p = line.split(); xyz = [float(p[1]), float(p[2]), float(p[3])]
                     if abs(xyz[0]) < 1e5:
-                        sats.setdefault(sid, {})[round(t * 1440)] = xyz   # later arcs overwrite: dedupe per minute
+                        sats.setdefault(sid, {})[round(t * 86400)] = xyz   # exact epoch (bug fix: no rounding to the minute)
     if not sats:
         print(day, "fail empty"); return
     from astropy import units as u
     from astropy.coordinates import GCRS, ITRS, CartesianRepresentation
     from astropy.time import Time
     for sid, rec in sats.items():
-        k = np.array(sorted(rec)); T = k / 1440.0
+        k = np.array(sorted(rec)); T = k / 86400.0
         T = T[(T >= mjd(d.year, d.month, d.day, 0, 0, 0)) & (T < mjd(d.year, d.month, d.day, 0, 0, 0) + 1)]
-        if len(T) < 600:
+        if len(T) < 600:  # need most of the day
             continue
-        P = np.array([rec[int(round(x * 1440))] for x in T]) * 1e3
+        P = np.array([rec[int(round(x * 86400))] for x in T]) * 1e3
         tu = Time(T - gps_minus_utc(T), format="mjd", scale="utc")
         it = ITRS(CartesianRepresentation(P[:, 0] * u.m, P[:, 1] * u.m, P[:, 2] * u.m), obstime=tu)
         g = it.transform_to(GCRS(obstime=tu)).cartesian
