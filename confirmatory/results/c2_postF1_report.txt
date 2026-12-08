@@ -1,0 +1,64 @@
+test forecasts 107514, storm 15254, satellites 6, clusters 23, storm clusters 23
+
+valid years (worst>=0.80) per method: {'Lookup+bal|static': 3, 'KpLookup+bal|rolling': 3, 'DICP+bal|static': 2, 'DICP-nodrag+bal|static': 3, 'DecLookup+bal|rolling': 3, 'MLVar|static': 2, 'CQR|static': 3, 'DICP+bal|r500': 3, 'KpLookup+bal|r500': 3, 'DICP+bal|r500hdk': 3, 'KpLookup+bal|r500hdk': 3}
+== H1 validity (pooled over satellite-years), alpha=0.10 ==
+Lookup+bal|static          cov=0.902 storm=0.862 worst(h x sat)=0.869 worst(plan groups, min over years)=0.714 mean storm W_S=62.1km
+KpLookup+bal|rolling       cov=0.888 storm=0.852 worst(h x sat)=0.851 worst(plan groups, min over years)=0.744 mean storm W_S=63.6km
+DICP+bal|static            cov=0.889 storm=0.828 worst(h x sat)=0.844 worst(plan groups, min over years)=0.777 mean storm W_S=47.8km
+DICP-nodrag+bal|static     cov=0.905 storm=0.874 worst(h x sat)=0.888 worst(plan groups, min over years)=0.704 mean storm W_S=58.0km
+DecLookup+bal|rolling      cov=0.891 storm=0.839 worst(h x sat)=0.850 worst(plan groups, min over years)=0.752 mean storm W_S=61.2km
+MLVar|static               cov=0.890 storm=0.783 worst(h x sat)=0.764 worst(plan groups, min over years)=0.599 mean storm W_S=68.2km
+CQR|static                 cov=0.910 storm=0.825 worst(h x sat)=0.827 worst(plan groups, min over years)=0.780 mean storm W_S=57.9km
+DICP+bal|r500              cov=0.887 storm=0.849 worst(h x sat)=0.850 worst(plan groups, min over years)=0.772 mean storm W_S=49.7km
+KpLookup+bal|r500          cov=0.887 storm=0.860 worst(h x sat)=0.862 worst(plan groups, min over years)=0.749 mean storm W_S=64.2km
+DICP+bal|r500hdk           cov=0.888 storm=0.849 worst(h x sat)=0.852 worst(plan groups, min over years)=0.791 mean storm W_S=48.5km
+KpLookup+bal|r500hdk       cov=0.889 storm=0.862 worst(h x sat)=0.861 worst(plan groups, min over years)=0.757 mean storm W_S=64.8km
+
+== H2 primary: storm screening volume at matched 10% miss, DI-CP / comparator; cluster bootstrap over trajectory-group x year ==
+KpLookup+bal|rolling       ratio=0.783 95%[0.67,0.95] p1=0.0095 arith=0.372
+Lookup+bal|static          ratio=0.746 95%[0.68,0.82] p1=0.0005 arith=0.617
+KpLookup+bal|r500hdk       ratio=0.739 95%[0.64,0.90] p1=0.0020 arith=0.362
+DICP+bal|static            ratio=1.036 95%[0.99,1.09] p1=0.9377 arith=1.537
+DICP-nodrag+bal|static     ratio=0.918 95%[0.83,0.96] p1=0.0025 arith=1.786
+DecLookup+bal|rolling      ratio=0.824 95%[0.74,0.93] p1=0.0075 arith=0.721
+MLVar|static               ratio=0.303 95%[0.26,0.36] p1=0.0025 arith=0.215
+CQR|static                 ratio=0.768 95%[0.60,1.05] p1=0.0574 arith=1.048
+DICP+bal|r500              ratio=0.960 95%[0.92,1.00] p1=0.0299 arith=0.701
+KpLookup+bal|r500          ratio=0.713 95%[0.60,0.91] p1=0.0100 arith=0.348
+Holm p: [np.float64(0.0095), np.float64(0.0015), np.float64(0.004)] REPLICATED: True
+cross-fitted ratios: {'KpLookup+bal|rolling': 0.787, 'Lookup+bal|static': 0.757, 'KpLookup+bal|r500hdk': 0.742}
+
+== G generality: per cluster (>=500 storm forecasts) ratio vs Kp-lookup / Lookup ==
+  FS7-1-2023     n=   599 vsKp=1.21 vsKpf=1.10 covDICP=0.821 covKp=0.836
+  FS7-1-2025     n=  1247 vsKp=0.52 vsKpf=0.48 covDICP=0.889 covKp=0.909
+  FS7-2-2022     n=   675 vsKp=1.01 vsKpf=1.06 covDICP=0.850 covKp=0.858
+  FS7-2-2023     n=   742 vsKp=0.87 vsKpf=0.88 covDICP=0.854 covKp=0.830
+  FS7-2-2025     n=  1336 vsKp=0.57 vsKpf=0.54 covDICP=0.894 covKp=0.906
+  FS7-3-2023     n=   591 vsKp=1.07 vsKpf=1.05 covDICP=0.816 covKp=0.827
+  FS7-4-2022     n=   522 vsKp=1.06 vsKpf=1.19 covDICP=0.816 covKp=0.870
+  FS7-4-2023     n=   644 vsKp=1.11 vsKpf=0.97 covDICP=0.831 covKp=0.806
+  FS7-4-2025     n=  1314 vsKp=0.58 vsKpf=0.53 covDICP=0.887 covKp=0.920
+  FS7-5-2022     n=   567 vsKp=1.11 vsKpf=1.14 covDICP=0.808 covKp=0.804
+  FS7-5-2023     n=   633 vsKp=1.67 vsKpf=1.49 covDICP=0.831 covKp=0.831
+  FS7-5-2025     n=  1156 vsKp=0.51 vsKpf=0.52 covDICP=0.857 covKp=0.868
+  FS7-6-2022     n=   566 vsKp=0.99 vsKpf=1.02 covDICP=0.811 covKp=0.809
+  FS7-6-2023     n=   597 vsKp=1.32 vsKpf=1.12 covDICP=0.831 covKp=0.811
+  FS7-6-2025     n=  1223 vsKp=0.52 vsKpf=0.53 covDICP=0.887 covKp=0.908
+clusters with ratio<1 vs Kp-lookup: 7/15
+
+== per satellite and per horizon, Kp>=7 ==
+  FORMOSAT7-1 n=  2621 vsKp=0.73 vsLk=0.76
+  FORMOSAT7-2 n=  3031 vsKp=0.74 vsLk=0.80
+  FORMOSAT7-3 n=  1390 vsKp=0.89 vsLk=0.69
+  FORMOSAT7-4 n=  2856 vsKp=0.79 vsLk=0.78
+  FORMOSAT7-5 n=  2670 vsKp=0.88 vsLk=0.71
+  FORMOSAT7-6 n=  2686 vsKp=0.79 vsLk=0.76
+  tau 0-1: vsKp=1.24 vsLk=1.03
+  tau 1-3: vsKp=0.93 vsLk=0.91
+  tau 3-7.01: vsKp=0.54 vsLk=0.54
+  Kp>=7: n=1232 vsKp=0.48 vsLk=0.40 covDICP=0.716 covKp=0.728
+
+== H3: storm along-track Winkler (ISO-week sign-flip) ==
+  KpLookup+bal|rolling   gain=+29.8% [+17.4,+41.2] raw p=0.00073 holm=0.00146 weeks=80
+  Lookup+bal|static      gain=+25.6% [+13.0,+37.3] raw p=0.00087 holm=0.00146 weeks=80
+  KpLookup+bal|r500hdk   gain=+30.9% [+18.9,+41.9] raw p=0.00028 holm=0.00084 weeks=80
