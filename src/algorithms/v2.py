@@ -103,6 +103,8 @@ def group_keys(df, mode, decay_edges=None):
     if mode in ("hd", "hdk") and decay_edges is not None:
         d = np.digitize(np.log10(np.abs(df.adot_hat.to_numpy()) + 1e-12), decay_edges)
         k = k * 10 + d
+    if mode == "ho":   # per object x horizon (plan v4 candidate)
+        return df.norad.to_numpy().astype(np.int64) * 10 + h
     if mode in ("hk", "hdk"):
         r = np.digitize(df.kp_now.fillna(3.0).to_numpy(), [4.0, 5.0])
         k = k * 10 + r
@@ -113,7 +115,7 @@ TRACKERS = {
     "static": lambda a: Static(a), "rolling": lambda a: Rolling(a), "nexcp": lambda a: NexCP(a, rho=0.999),
     "aci": lambda a: ACI(a, gamma=0.005), "agaci": lambda a: AgACI(a), "pid": lambda a: PID(a),
     "pid_lr001": lambda a: PID(a, lr=0.001), "pid_lr003": lambda a: PID(a, lr=0.003), "pid_lr03": lambda a: PID(a, lr=0.03),
-    "aci_g0005": lambda a: ACI(a, gamma=0.0005), "aci_g002": lambda a: ACI(a, gamma=0.002),
+    "aci_g0005": lambda a: ACI(a, gamma=0.0005), "rolling500": lambda a: Rolling(a, window=500), "aci_g002": lambda a: ACI(a, gamma=0.002),
 }
 
 
