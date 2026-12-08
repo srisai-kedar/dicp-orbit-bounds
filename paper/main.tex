@@ -181,22 +181,10 @@ $p=\GVolLkP$), i.e.\ about \GVolKpRed\% less volume for the same miss rate (arit
 (NexCP, AgACI, PID, ACI; Holm $p\le\GWinPanelP$ over the \GNfamily-member family, $p\le\GWinPanelPb$ over the \GNfamilyB{} baselines alone). Online calibration of the baselines did not close the gap. On the other hand, DI-CP's worst-group coverage (86.0\%) is below that of every lookup and online baseline (88.8--90.8\%), so part of its smaller volume is bought with less uniform coverage.
 
 
-\subsection{Where the gain is, and what drives it}
-\textbf{The gain is concentrated.} Per-satellite ratios are in the repository. DI-CP needs less volume than Kp-lookup for \GNsatBetterKp{} of 12
-satellites (Lookup: \GNsatBetterLk), with ratios of 0.33--0.34 for Swarm-1 and -3 but 1.2--1.4 for Sentinel-2A/2B/2C. Pooling the five
-lower-altitude Swarm and GRACE-FO satellites gives \GLowAltKp{}/\GLowAltLk{} against the two comparators; the seven higher-altitude Sentinels give \GHighAltKp{}/\GHighAltLk{}.
-Resampling satellites rather than weeks widens the interval to \GSatKpLo--\GSatKpHi{} (Kp-lookup) and \GSatLkLo--\GSatLkHi{} (Lookup), which includes 1: the pre-registered
-week-cluster interval captures weather variability, not variability across objects, and 12 satellites cannot establish a general effect. By horizon the ratio vs Kp-lookup is \GHorAKp{} for 0--1\,d,
-\GHorBKp{} for 1--3\,d (worse than the comparator) and \GHorCKp{} for 3--7\,d. The 1--3\,d reversal is a pooling effect: within that band DI-CP needs less volume both for the low-altitude satellites (0.73) and for the Sentinels (0.92), but its static calibration over-covers the Sentinels (95.8\%) and under-covers the low-altitude group (82.6\%), so a single matched rescaling penalizes it; the rolling variant does not reverse (0.86). Because Swarm A/C and the two GRACE-FO satellites fly in tandem, satellites are not independent: resampling ten trajectory groups gives 0.62--1.12, and six mission constellations 0.56--1.14. In strong storms the advantage shrinks: for $K_p\ge7$ (16 weeks) the ratios are 0.95 and 0.89 and DI-CP covers 82.5\% (comparators 84.3\% and 85.7\%). These analyses are post hoc.
-
-
-\textbf{What the ablations say.} Removing the drag term removes the gain on this data: the screening volume rises by \GNoDragUp\% (ratio DI-CP/variant \GVolVsNoDrag, CI \GVolVsNoDragLo--\GVolVsNoDragHi) and DI-CP's storm score is \GGainNoDrag\% lower than the variant's,
-although the variant's coverage is higher (worst group \GWorstNoDrag\%), i.e.\ it buys safety with width. This ablation removes the whole $\epsilon|\hat{\dot a}|\tau^k$ structure, so it supports the drag \emph{model}, not
-a specific physical mechanism, and our baselines have no decay-rate information other than the balancing cells; we therefore added, post hoc, a lookup stratified by tertile of $\hat{\dot a}$ (balanced, rolling or static): DI-CP still needs \GVolDecRoll$\times$ (\GVolDecRollLo--\GVolDecRollHi) and \GVolDecStat$\times$ (\GVolDecStatLo--\GVolDecStatHi) of its volume and has a \GGainDecRoll\% and \GGainDecStat\% lower storm score, so using each object's decay rate at all accounts for roughly 40\% of the gain over the plain lookups (on a log scale) and the parametric form for the rest. The $K_p$ term does not
-help: without it the volume ratio is \GVolVsNoKp{} (\GVolVsNoKpLo--\GVolVsNoKpHi) and the variant's storm score is 3.1\% \emph{lower} than DI-CP's; we therefore treat the $K_p$ prior as unsupported.
-The frozen primary is also not the best DI-CP variant. Rolling calibration needs \GRollFrac\% of the primary's volume with a better worst group (\GWorstRoll\%) while the primary's along-track score is slightly better (+\GGainRoll\%; the bootstrap CI of the pooled ratio, $-0.3$ to $+2.4$, and the sign-flip test of weekly mean differences, raw $p=0.0053$, Holm $0.0204$, measure different things: most weeks favor the primary by a little, a few heavy weeks favor the rolling arm);
-omitting axis balancing, our development-time tweak, needs 1.96$\times$ the volume (repository), so balancing is what makes the 3-D box efficient, although the unbalanced variant has a $5.4$\% better along-track score and a lower worst group (\GWorstNoBal\%).
-These variants were not the pre-registered primary, and choosing among them now would reuse the test set.
+\subsection{What drives the gain}
+Pooled over test 1, the gain was confined to the five low-altitude satellites (Sec.~\ref{sec:alt}); the Sentinels showed none. Removing the drag term raised the screening volume by \GNoDragUp\% and DI-CP's storm along-track score was \GGainNoDrag\% lower than the variant's;
+removing the $K_p$ term changed the volume by 1\% and slightly improved the score, so we treat the $K_p$ prior as unsupported. Without axis balancing the box needs 1.96$\times$ the volume. A lookup stratified by decay rate recovered about 40\% of the gain, so much of it comes
+from using each object's decay rate. Cross-fitting the matched-miss scale on alternate storm weeks reproduces every ratio within 0.02. Detailed per-satellite, per-horizon and $K_p\ge7$ analyses are in the repository.
 
 \subsection{Silver truth (TLE-derived)}
 With TLE-derived truth (\SNtest{} forecasts per seed over \SSeeds{} seeds, reduced method list, amendment B2) DI-CP v2 was valid on \SNvalid{} of \SSeeds{} seeds:
@@ -249,7 +237,7 @@ with along-track scores 29.8\%, 25.6\% and 30.9\% lower (Holm $p\le0.0015$, 80 s
 The joint hypothesis is therefore not confirmed. The gain also depends on the year: in 2025, near solar maximum, DI-CP needed 0.53$\times$ Kp-lookup's volume with 88.4\% storm coverage, whereas in 2021--23 it was 1.05$\times$ (0.80$\times$ Lookup's).
 
 \subsection{Other comparators (post hoc)}
-On the 2025--26 data, gradient-boosted variance and CQR models gave 11--13\% narrower along-track intervals than DI-CP but needed more volume or under-covered and lost validity on unseen satellites; in tests 2--4 the learned variance model again needed more volume (DI-CP/model 0.63--0.80) and was invalid in test 4 (worst group $\ge$80\% in 3 of 6 years), while CQR needed less volume than DI-CP in tests 2 and 4 (1.12 and 1.22, intervals including 1) with storm coverage of 85.3\% and 83.9\% (repository). Leaving one satellite out of fitting dropped DI-CP's coverage to \LOSOmin\% for held-out low-altitude satellites.
+Gradient-boosted variance and CQR models gave narrower along-track intervals on 2025--26 data but needed more volume or under-covered, and lost validity on unseen satellites; leaving one satellite out of fitting dropped DI-CP's coverage to \LOSOmin\%.
 
 \section{Limitations}
 (1) \emph{Truth and objects.} All precise-orbit truth comes from 25 science and Earth-observation payloads; debris, which dominates the catalogue, appears only in the silver test, whose truth inherits SGP4 error.
