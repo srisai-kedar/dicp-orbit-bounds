@@ -73,6 +73,7 @@ lock:
   dev_silver_sha256: "c70ec574bea55df0291820f7e30c417eefd9296f507d548c0ab97c48629ae86e"
   dev_gold_sha256: "b0f8a12e76fd22d35e987a3c5f16e316cc853cadd5fca69024301d552cff5b8a"
   zenodo_doi: "10.5281/zenodo.24942139"   # filled after the Zenodo deposit; the deposit contains this file with this commit hash
+  zenodo_doi_all_plans: "10.5281/zenodo.24995399"   # version v2 of the same record: plans v2-v6, selection records, git history (published 2026-12-09)
   locked_on: "2026-12-07, before any confirmatory TLE data was downloaded"
 
 amendments:
