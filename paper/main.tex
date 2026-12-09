@@ -126,7 +126,7 @@ secondary arm. Fig.~\ref{fig:pipe} summarizes the pipeline.
 \node[box, below=of z] (buf) {axis balancing +\\Mondrian split CP\\(static), quantile $q$};
 \node[box, right=of z] (out) {box\\$\hat r\pm q\,z$\\(RSW)};
 \node[box, below=of out] (lab) {calibration\\labels};
-\draw[->] (tle)--(sgp); \draw[->] (tle)--(adot); \draw[->] (adot) -| (z); \draw[->] (kp)--(z.south west);
+\draw[->] (tle)--(sgp); \draw[->] (tle)--(adot); \draw[->] (adot.east) -- ++(2mm,0) |- ([yshift=-1.5mm]sgp.south) -| ([xshift=-3.5mm]z.south); \draw[->] (kp.north east)--([yshift=-2.5mm]z.west);
 \draw[->] (sgp)--(z); \draw[->] (z)--(out); \draw[->] (buf)--(z); \draw[->] (lab)--(buf);
 \end{tikzpicture}
 \caption{DI-CP v2 pipeline (frozen primary). Floors and axis-balancing scales are fitted on development data; the quantile $q$ comes from a separate calibration period. Only TLEs issued up to $t_k$ enter the forecast-time inputs.}
