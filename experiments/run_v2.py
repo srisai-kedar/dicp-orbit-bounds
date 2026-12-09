@@ -44,6 +44,10 @@ def method_set(kind, cfg):
     if kind == "post":   # post-hoc control (after the confirmatory result): lookup stratified by fitted decay rate
         return [V2Method(f"DecLookup{sfx}|{tr}", LookupScale(False, decay=True), "h", tr, balance=bal)
                 for tr in ["static", "rolling"] for bal, sfx in ((False, ""), (True, "+bal"))]
+    if kind == "robust":   # post hoc: robust (median-based) lookups
+        return [V2Method("RKpLookup+bal|rolling", LookupScale(True, robust=True), "h", "rolling", balance=True),
+                V2Method("RLookup+bal|static", LookupScale(False, robust=True), "h", "static", balance=True),
+                V2Method("RKpLookup+bal|r500hdk", LookupScale(True, robust=True), "hdk", "rolling500", balance=True)]
     if kind == "v4":   # plan v4 candidates and fairness-matched baselines (2026-12-08)
         out = []
         for nm, gr, tr in [("ro", "h", "rolling"), ("r500", "h", "rolling500"), ("obj", "ho", "rolling500"),
@@ -159,8 +163,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4") else \
-            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

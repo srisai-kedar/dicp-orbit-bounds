@@ -38,23 +38,29 @@ def _strata(df, kp=False, dec_edges=None):
 
 
 class LookupScale:
-    def __init__(self, kp=False, min_n=30, decay=False):
-        self.kp, self.min_n, self.decay = kp, min_n, decay
+    def __init__(self, kp=False, min_n=30, decay=False, robust=False):
+        self.kp, self.min_n, self.decay, self.robust = kp, min_n, decay, robust
         self.dec_edges = None
 
     def fit(self, dev):
         if self.decay:
             self.dec_edges = np.quantile(np.log10(np.abs(dev.adot_hat.to_numpy()) + 1e-12), [1 / 3, 2 / 3])
         k = _strata(dev, self.kp, self.dec_edges)
-        e2 = dev[list(AXES)].to_numpy() ** 2
-        self.glob = np.sqrt(e2.mean(0))
-        df = pd.DataFrame(e2, columns=AXES); df["k"] = k
-        g = df.groupby("k")
-        rms = np.sqrt(g.mean())
+        if self.robust:   # robust scale: median |e| / 0.6745 (post hoc control, 2026-12-09)
+            ea = np.abs(dev[list(AXES)].to_numpy()) / 0.6745
+            self.glob = np.median(ea, 0)
+            df = pd.DataFrame(ea, columns=AXES); df["k"] = k
+            g = df.groupby("k"); rms = g.median()
+        else:
+            e2 = dev[list(AXES)].to_numpy() ** 2
+            self.glob = np.sqrt(e2.mean(0))
+            df = pd.DataFrame(e2, columns=AXES); df["k"] = k
+            g = df.groupby("k")
+            rms = np.sqrt(g.mean())
         n = g.size()
         self.tab = {kk: rms.loc[kk].to_numpy() for kk in rms.index if n.loc[kk] >= self.min_n}
         if self.kp:   # fallback to the Kp-free table
-            self.base = LookupScale(False, self.min_n, self.decay).fit(dev)
+            self.base = LookupScale(False, self.min_n, self.decay, self.robust).fit(dev)
         return self
 
     def z(self, df):

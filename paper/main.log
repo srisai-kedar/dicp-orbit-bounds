@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  9 DEC 2026 02:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  9 DEC 2026 11:25
 entering extended mode
 **main.tex
 (./main.tex
@@ -753,7 +753,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 2990) in paragraph at lines 53--55
+Underfull \hbox (badness 2990) in paragraph at lines 54--56
 []\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---space sit-u-a-tional aware-ness,
  two-line el-e-
  []
@@ -764,21 +764,25 @@ dist/fonts/enc/dvips/base/8r.enc}
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-39.
+40.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 ) [2] [3]
-Underfull \hbox (badness 1838) in paragraph at lines 217--223
+Underfull \hbox (badness 1838) in paragraph at lines 218--224
 \OT1/ptm/m/n/10 GRACE, GRACE-FO, CHAMP, TerraSAR-X/TanDEM-X)
  []
 
-<fig_altitude.pdf, id=215, 249.3315pt x 169.8345pt>
+<fig_altitude.pdf, id=216, 249.3315pt x 169.8345pt>
 File: fig_altitude.pdf Graphic file (type pdf)
 <use fig_altitude.pdf>
-Package pdftex.def Info: fig_altitude.pdf  used on input line 224.
+Package pdftex.def Info: fig_altitude.pdf  used on input line 225.
 (pdftex.def)             Requested size: 252.0pt x 171.65327pt.
-(./tab_all.tex) [4 <./fig_altitude.pdf>] [5] (./main.bbl
+(./tab_all.tex) [4 <./fig_altitude.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5]
+(./main.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 125--129
 []\OT1/ptm/m/n/8 J. Si-mon, ``Space-track tle his-tory (hug-ging face dataset
  []
@@ -810,7 +814,7 @@ Here is how much of TeX's memory you used:
  43560 multiletter control sequences out of 15000+600000
  604838 words of font info for 132 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 84i,12n,93p,736b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,93p,738b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texli
@@ -820,19 +824,20 @@ fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
 blic/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
 sfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
-m/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></
-usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/time
-s/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 277124 bytes).
+m/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
+rw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8
+a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (6 pages, 286015 bytes).
 PDF statistics:
- 407 PDF objects out of 1000 (max. 8388607)
- 304 compressed objects within 4 object streams
+ 412 PDF objects out of 1000 (max. 8388607)
+ 307 compressed objects within 4 object streams
  63 named destinations out of 1000 (max. 500000)
  194 words of extra memory for PDF output out of 10000 (max. 10000000)
 
