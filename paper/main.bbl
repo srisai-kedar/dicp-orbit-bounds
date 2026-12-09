@@ -55,14 +55,20 @@ G.~Escribano, P.~Rajasekar, Y.~Khatri, M.~Sanjurjo-Rivo, and S.~Setty,
 W.~E. Parker and R.~Linares, ``Satellite drag analysis during the {May} 2024
   {Gannon} geomagnetic storm,'' \emph{J. Spacecraft Rockets}, 2024.
 
-\bibitem{vovk2005}
-V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random
-  World}.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2005.
+\bibitem{fang2022}
+T.-W. Fang, A.~Kubaryk, D.~Goldstein, Z.~Li, T.~Fuller-Rowell, G.~Millward,
+  H.~J. Singer, R.~Steenburgh, S.~Westerman, and E.~Babcock, ``Space weather
+  environment during the {SpaceX} {Starlink} satellite loss in {February}
+  2022,'' \emph{Space Weather}, vol.~20, no.~11, p. e2022SW003193, 2022.
 
-\bibitem{lei2018}
-J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman,
-  ``Distribution-free predictive inference for regression,'' \emph{J. Amer.
-  Statist. Assoc.}, vol. 113, no. 523, pp. 1094--1111, 2018.
+\bibitem{vovk2022}
+V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random
+  World}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Cham: Springer, 2022.
+
+\bibitem{angelopoulosbates2023}
+A.~N. Angelopoulos and S.~Bates, ``Conformal prediction: A gentle
+  introduction,'' \emph{Found. Trends Mach. Learn.}, vol.~16, no.~4, pp.
+  494--591, 2023.
 
 \bibitem{gibbs2021}
 I.~Gibbs and E.~J. Cand{\`e}s, ``Adaptive conformal inference under
@@ -89,6 +95,11 @@ C.~Levit and W.~Marshall, ``Improved orbit predictions using two-line
 H.~Peng and X.~Bai, ``Improving orbit prediction accuracy through supervised
   machine learning,'' \emph{Adv. Space Res.}, 2018, arXiv:1801.04856.
 
+\bibitem{lei2018}
+J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman,
+  ``Distribution-free predictive inference for regression,'' \emph{J. Amer.
+  Statist. Assoc.}, vol. 113, no. 523, pp. 1094--1111, 2018.
+
 \bibitem{romano2019}
 Y.~Romano, E.~Patterson, and E.~J. Cand{\`e}s, ``Conformalized quantile
   regression,'' in \emph{Proc. NeurIPS}, 2019.
@@ -111,9 +122,15 @@ D.~A. Vallado and D.~Finkleman, ``A critical assessment of satellite drag and
 J.~T. Emmert, ``Thermospheric mass density: A review,'' \emph{Adv. Space Res.},
   vol.~56, no.~5, pp. 773--824, 2015.
 
-\bibitem{kinghele1987}
-D.~King-Hele, \emph{Satellite Orbits in an Atmosphere: Theory and
-  Applications}.\hskip 1em plus 0.5em minus 0.4em\relax Blackie, 1987.
+\bibitem{oliveira2025}
+D.~M. Oliveira, E.~Zesta, and K.~Garcia-Sage, ``Tracking reentries of
+  {Starlink} satellites during the rising phase of solar cycle 25,''
+  \emph{Front. Astron. Space Sci.}, vol.~12, p. 1572313, 2025.
+
+\bibitem{vallado2022}
+D.~A. Vallado, \emph{Fundamentals of Astrodynamics and Applications},
+  5th~ed.\hskip 1em plus 0.5em minus 0.4em\relax Hawthorne, CA: Microcosm
+  Press, 2022.
 
 \bibitem{guo2025}
 Z.~Guo, Q.~Shi, X.~Xu, S.~Shan, L.~Qin, L.~Ge, R.~Zhang, Y.~Dai, H.~Zhu, and

@@ -59,16 +59,16 @@ space situational awareness, two-line elements, SGP4, conformal prediction, geom
 Collision screening, sensor tasking and re-entry monitoring for most LEO objects still run on TLEs propagated
 with SGP4~\cite{hoots1980,vallado2006}. TLEs ship without covariance; operators either assume a static error
 table~\cite{flohrer2008} or fit a learned error model~\cite{moody2026,ma2025,escribano2025}. During the 10--11 May 2024
-Gannon storm, forecast position errors grew to several kilometres within a day~\cite{parker2024}: the error
+Gannon storm, forecast position errors grew to several kilometres within a day~\cite{parker2024}, and a minor storm in February 2022 raised densities enough to bring down 38 newly launched Starlink satellites~\cite{fang2022}. The error
 distribution shifts precisely when conjunction workload rises. A region that is calibrated on quiet days and
 under-covers in storms suppresses alerts when drag is least known; one that is too wide floods operators with
 false alerts.
 
-Conformal prediction~\cite{vovk2005,lei2018} gives finite-sample coverage under exchangeability, which storms
+Conformal prediction~\cite{vovk2022,angelopoulosbates2023} gives finite-sample coverage under exchangeability, which storms
 violate. Online variants (ACI~\cite{gibbs2021}, AgACI~\cite{zaffran2022}, conformal PID~\cite{angelopoulos2023}) track shift but
 need timely labels; for a 7-day forecast the truth arrives up to 7 days late.
 
-\textbf{What this paper is.} We ask a narrow, operational question: does normalizing TLE errors by a physical drag
+\textbf{Question and contributions.} We ask a narrow, operational question: does normalizing TLE errors by a physical drag
 model produce smaller conjunction-screening volumes, at the same miss rate, than strong empirical lookup baselines? Contributions: (i) DI-CP, a drag-normalized Mondrian conformal region (Sec.~\ref{sec:method}); (ii) a confirmatory
 protocol in which the method, comparators, endpoints and tests were frozen and time-stamped before the test data
 were obtained (\cite{prereg2026}; Sec.~\ref{sec:protocol}); (iii) three further tests, each locked before its data were read, on six to ten satellites in untouched years from 2003 to 2023 (Secs.~\ref{sec:hist}--\ref{sec:v5}), plus a silver-truth test on 581 catalogue objects including objects that later re-entered; (iv) a post hoc finding that the gain appears in low orbits (Sec.~\ref{sec:alt}), and (v) a pre-registered test of that finding on a new satellite family (Sec.~\ref{sec:c2}). Every outcome is reported, positive or not. We also report what failed during development, because it changed what we claim.
@@ -86,13 +86,13 @@ Barber et al.~\cite{barber2023} bound the loss of weighted conformal prediction 
 shift \emph{before} calibration through a physics normalizer; we do not claim a new guarantee.
 
 \textit{Thermospheric density uncertainty.} Empirical density models have errors of order ten percent in quiet times and larger
-during storms~\cite{vallado2014,emmert2015}; this motivates the fractional drag-error prior in Eq.~\eqref{eq:z}.
+during storms~\cite{vallado2014,emmert2015}, and TLE histories of 523 re-entering Starlink satellites show decay speeding up with geomagnetic activity~\cite{oliveira2025}; this motivates the fractional drag-error prior in Eq.~\eqref{eq:z}.
 
 \section{Method}\label{sec:method}
 \subsection{Setting and drag-perturbation normalizer}
 For a TLE issued at $t_k$, SGP4 forecasts the position at $t_k+\tau$, $\tau\in(0,7]$\,d. The error
 $e=(e_R,e_S,e_W)$ lies in the radial, along-track and cross-track frame of the reference state. Labels arrive at
-$t_k+\tau$. Let $\dot a=-B\rho\sqrt{\mu a}$ be the drag-induced semi-major-axis decay~\cite{kinghele1987}. If the TLE's
+$t_k+\tau$. Let $\dot a=-B\rho\sqrt{\mu a}$ be the drag-induced semi-major-axis decay~\cite{vallado2022}. If the TLE's
 decay rate is off by a fraction $\epsilon$, the forecast accumulates $\delta a=\epsilon|\dot a|\tau$, a mean-motion error $\delta n=-\tfrac32(n/a)\delta a$ and an along-track error $a\!\int\!\delta n\,dt=\tfrac34 n\epsilon|\dot a|\tau^2$. With
 $\epsilon(K_p)=\epsilon_0[1+\beta\max(K_p-3,0)]$, fixed priors $\epsilon_0=0.15$, $\beta=0.30$ (not tuned), the per-axis scales are
 \begin{align}
