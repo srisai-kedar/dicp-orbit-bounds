@@ -137,7 +137,7 @@ storm window if its maximum realized $K_p\ge5$ (used only to stratify evaluation
 survivorship bias of our development set.
 
 \subsection{Pre-registration and development record}
-Each test's plan (v2--v7) was committed to a public repository before its data were read, with input checksums recorded on arrival; plan v2 is archived with a DOI~\cite{prereg2026}, and plans v2--v6, the selection records and the commit history (whose push times date each plan) in a later version of that record~\cite{plans2026}; plan v7 and its selection record are in the repository. Table~\ref{tab:amend} lists every deviation with its timing and its direction of effect. Most steps taken after results were seen favored DI-CP, and a first plan (v1) failed its own tests; we report this because it bears on how much to trust the method.
+Each test's plan (v2--v7) was committed to a public repository before its data were read, with input checksums recorded on arrival; plan v2 is archived with a DOI~\cite{prereg2026}, and plans v2--v7, the selection records and the commit history (whose push times date each plan) in a later version of that record~\cite{plans2026}. Table~\ref{tab:amend} lists every deviation with its timing and its direction of effect. Most steps taken after results were seen favored DI-CP, and a first plan (v1) failed its own tests; we report this because it bears on how much to trust the method.
 
 \begin{table}[t]\centering\caption{Plans, amendments and their effect on DI-CP.}\label{tab:amend}\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lll@{}}\toprule
@@ -213,7 +213,7 @@ published ones~\cite{moody2026,escribano2025}, run post hoc. (7) Test 6 has two 
 \section{Conclusion}
 Six tests locked before their data were read do not show that drag-normalized conformal regions beat strong lookup baselines across LEO. Post hoc, the four tests on 2003--26 data showed a low-orbit pattern. Its first pre-registered test, on COSMIC-2, failed on storm coverage. With a storm guard chosen on already-seen data, a second pre-registered test on two missions never used before, KOMPSAT-5 and PAZ, met both criteria: nominal storm coverage (88.9\%, and 80.3\% for $K_p\ge7$) and 0.73--0.76$\times$ the storm screening volume of three guarded lookups. The evidence now supports a specific claim: below about 550\,km, normalizing TLE errors by each object's decay rate shrinks storm screening volumes at equal miss rate and, with the storm guard, keeps storm coverage near nominal. The margin is narrow and concentrated in one year, the same gain is available from a lookup stratified by decay rate, and the $K_p$ term adds nothing. What remains is to measure the benefit in collision-probability terms, on debris, and on more missions.
 
-\textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.24995399}; element sets are from the public mirror~\cite{spacetrackmirror}
+\textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.25042403}; element sets are from the public mirror~\cite{spacetrackmirror}
 and orbits from~\cite{tugraz_orbits}; both are re-downloadable and checksummed.
 
 \section*{Acknowledgment}
