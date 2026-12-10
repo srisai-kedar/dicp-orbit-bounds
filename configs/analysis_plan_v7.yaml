@@ -1,0 +1,55 @@
+# Plan v7: pre-registered test 6 of the low-orbit hypothesis on two missions never used in any precise-orbit test
+# (KOMPSAT-5 and PAZ), with the storm guard chosen in experiments/v7_selection (rule committed before candidates B, C ran).
+# Committed BEFORE any KOMPSAT-5 or PAZ orbit used here was downloaded and before their TLEs were extracted or read.
+# Only one format-inspection file was opened: KOMPSAT-5 2024 day 100 (2024 cannot enter the analysis: no 2024 TLE file).
+version: 7
+date: "2026-12-10"
+hypothesis: >
+  For two low-LEO missions not used in tests 1-5 (KOMPSAT-5, ~550 km, sun-synchronous; PAZ, ~514 km, sun-synchronous),
+  DI-CP v7 needs less storm-window 3-D screening volume than lookup baselines at a matched 10% miss rate, and its regions
+  keep valid coverage in storm windows.
+method_frozen:
+  primary: "DICP+bal|r500hdk+sg"
+  note: >
+    DI-CP v6 (DI-CP v2 scales, axis balancing, rolling W=500 per horizon x altitude x decay tertile x Kp regime) plus storm
+    guard A: the threshold is raised where needed to the conformal quantile of past storm-window (Kp_win >= 5) scores of the
+    same horizon x altitude group, seeded from CAL, updated causally as labels arrive; >= 30 scores else pooled; code at this commit.
+data:
+  satellites: {KOMPSAT-5: 39227, PAZ: 43215}
+  tle_source: "HF mirror parquet files tle_2016 ... tle_2023, tle_2025 (sha256 recorded in confirmatory/v7_inputs_sha256.txt at extraction)"
+  orbits: >
+    UCAR CDAAC postProc level1b leoOrb SP3 (IGS20/ITRF, GPS time, 60 s), one spacecraft per mission, converted to GCRS with
+    astropy by tools/thin_cdaac.py (same conversion as tools/thin_cosmic2.py; leap-second-correct). No id mapping is needed.
+  years:
+    KOMPSAT-5: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025]
+    PAZ: [2019, 2020, 2021, 2022, 2023, 2025]
+    excluded_in_advance: >
+      2024 (no TLE file), 2026 (the postProc archive stops in June 2026 for KOMPSAT-5 and in May for PAZ, so no TEST window),
+      KOMPSAT-5 2013-15 (no postProc orbits listed before 2015; 2015 is its commissioning-to-operations year) and PAZ 2018
+      (launch year).
+  splits_per_year: "same as plans v3-v6: DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24 (run_v2.py --time-only --hist-year)"
+  interpolation: "INTERP_LOCAL_GAP=1 (the local-spacing gap test of amendment F1) for this build"
+  reference_orbit_qc: "pre-specified, identical to plans v5 and v6 (tools/truth_qc.py + tools/apply_truth_qc.py, 100 km)"
+  clusters: "satellite x year (15 clusters)"
+  known_overlap: >
+    Both NORAD ids are among the 581 objects of the silver (TLE-derived truth) test of 2025-26, whose pooled result is known;
+    no per-object silver result was examined. Sensitivity analysis S1 below drops 2025.
+comparators:
+  primary: ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"]   # same storm guard: fair
+  secondary: ["DICP+bal|r500hdk", "KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500hdk",
+              "DICP+bal|r500", "DICP+bal|static", "DecLookup+bal|rolling", "MLVar|static", "CQR|static", "DICP-nodrag+bal|static",
+              "RKpLookup+bal|rolling", "RLookup+bal|static", "RKpLookup+bal|r500hdk"]
+endpoints:
+  H1: >
+    VALID if, for DI-CP v7, pooled coverage >= 0.88 AND pooled storm (Kp_win >= 5) coverage >= 0.88 AND the worst plan group
+    (horizon, altitude band, quiet/active/storm) >= 0.80 in at least 6 of the 9 test years.
+  H1b: "reported, not part of the claim: coverage in Kp_win >= 7 windows (target >= 0.80)"
+  H2: >
+    CONFIRMED if the 95% cluster-bootstrap (2000 draws, seed 2027, satellite x year clusters) upper bound of the storm-window
+    matched-miss (10%) screening-volume ratio DI-CP v7 / comparator is < 1 for all three primary comparators.
+  claim: "The low-orbit hypothesis is CONFIRMED on new missions only if H1 and H2 both hold."
+  H3: "storm along-track Winkler score, ISO-week sign-flip test, Holm over the 3 primary comparators (secondary)"
+  S1: "sensitivity: H1 and H2 recomputed without 2025"
+  S2: "sensitivity: H2 per satellite (point ratios only)"
+reporting: "every endpoint, method, cluster and the no-QC run, whatever the direction; any deviation as an amendment G1, G2, ..."
+analysis_script: "evaluation/v7_analysis.py (written before any test-6 result exists)"
