@@ -1,0 +1,10 @@
+== test6: storm forecasts 12502; density at mean altitude 2.37e-08 /km^3
+  DICP+bal|r500hdk+sg        alerts per 10^4 forecasts matched-miss=0.11  own-quantile=0.10 (storm cov 0.889)
+  KpLookup+bal|rolling+sg    alerts per 10^4 forecasts matched-miss=0.14  own-quantile=0.12 (storm cov 0.882)  ratio DI-CP/this: matched 0.79 [0.71,0.98], own 0.84
+  Lookup+bal|static+sg       alerts per 10^4 forecasts matched-miss=0.19  own-quantile=0.18 (storm cov 0.898)  ratio DI-CP/this: matched 0.61 [0.53,0.93], own 0.57
+  KpLookup+bal|r500hdk+sg    alerts per 10^4 forecasts matched-miss=0.19  own-quantile=0.17 (storm cov 0.891)  ratio DI-CP/this: matched 0.60 [0.52,0.96], own 0.60
+== test5: storm forecasts 15254; density at mean altitude 2.21e-08 /km^3
+  DICP+bal|r500hdk           alerts per 10^4 forecasts matched-miss=0.08  own-quantile=0.06 (storm cov 0.849)
+  KpLookup+bal|rolling       alerts per 10^4 forecasts matched-miss=0.22  own-quantile=0.17 (storm cov 0.852)  ratio DI-CP/this: matched 0.36 [0.19,0.70], own 0.35
+  Lookup+bal|static          alerts per 10^4 forecasts matched-miss=0.13  own-quantile=0.10 (storm cov 0.862)  ratio DI-CP/this: matched 0.60 [0.34,1.05], own 0.61
+  KpLookup+bal|r500hdk       alerts per 10^4 forecasts matched-miss=0.23  own-quantile=0.19 (storm cov 0.862)  ratio DI-CP/this: matched 0.35 [0.18,0.73], own 0.32

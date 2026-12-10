@@ -1,0 +1,8 @@
+== test6: storm forecasts 12502, clusters 15
+  vs KpLookup+bal|rolling+sg    deployable storm vol ratio=0.779 [0.54,1.04] storm cov DI-CP=0.889 comp=0.882 | sign-flip over 15 clusters: mean log ratio=-0.238 (ratio 0.79), one-sided exact p=0.0032
+  vs Lookup+bal|static+sg       deployable storm vol ratio=0.704 [0.45,1.01] storm cov DI-CP=0.889 comp=0.898 | sign-flip over 15 clusters: mean log ratio=-0.040 (ratio 0.96), one-sided exact p=0.0628
+  vs KpLookup+bal|r500hdk+sg    deployable storm vol ratio=0.729 [0.48,0.99] storm cov DI-CP=0.889 comp=0.891 | sign-flip over 15 clusters: mean log ratio=-0.224 (ratio 0.80), one-sided exact p=0.0097
+== test5: storm forecasts 15254, clusters 23
+  vs KpLookup+bal|rolling       deployable storm vol ratio=0.750 [0.63,0.93] storm cov DI-CP=0.849 comp=0.852 | sign-flip over 23 clusters: mean log ratio=-0.149 (ratio 0.86), one-sided exact p=0.0247
+  vs Lookup+bal|static          deployable storm vol ratio=0.759 [0.69,0.88] storm cov DI-CP=0.849 comp=0.862 | sign-flip over 23 clusters: mean log ratio=-0.284 (ratio 0.75), one-sided exact p=0.0000
+  vs KpLookup+bal|r500hdk       deployable storm vol ratio=0.676 [0.58,0.83] storm cov DI-CP=0.849 comp=0.862 | sign-flip over 23 clusters: mean log ratio=-0.238 (ratio 0.79), one-sided exact p=0.0026
