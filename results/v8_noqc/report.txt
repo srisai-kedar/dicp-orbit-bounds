@@ -1,0 +1,153 @@
+test forecasts 261133, storm 34421, satellites 59, clusters 93, storm clusters 91
+
+valid years (worst>=0.80) per method, of 4 : {'Lookup+bal|static': 2, 'KpLookup+bal|rolling': 4, 'DICP+bal|static': 3, 'DICP-nodrag+bal|static': 3, 'DecLookup+bal|rolling': 3, 'DICP+bal|r500hdk': 4, 'KpLookup+bal|r500hdk': 4, 'RKpLookup+bal|rolling': 2, 'RLookup+bal|static': 1, 'RKpLookup+bal|r500hdk': 3, 'DICP+bal|r500hdk+sg': 4, 'KpLookup+bal|rolling+sg': 4, 'Lookup+bal|static+sg': 4, 'KpLookup+bal|r500hdk+sg': 4}
+== H1 validity (pooled over satellite-years), alpha=0.10 ==
+Lookup+bal|static          cov=0.908 storm=0.872 worst(h x sat)=0.380 worst(plan groups, min over years)=0.771 mean storm W_S=190.6km
+KpLookup+bal|rolling       cov=0.901 storm=0.873 worst(h x sat)=0.346 worst(plan groups, min over years)=0.800 mean storm W_S=190.1km
+DICP+bal|static            cov=0.893 storm=0.852 worst(h x sat)=0.298 worst(plan groups, min over years)=0.767 mean storm W_S=293.8km
+DICP-nodrag+bal|static     cov=0.900 storm=0.877 worst(h x sat)=0.289 worst(plan groups, min over years)=0.765 mean storm W_S=196.4km
+DecLookup+bal|rolling      cov=0.901 storm=0.868 worst(h x sat)=0.343 worst(plan groups, min over years)=0.791 mean storm W_S=183.3km
+DICP+bal|r500hdk           cov=0.896 storm=0.863 worst(h x sat)=0.469 worst(plan groups, min over years)=0.843 mean storm W_S=239.3km
+KpLookup+bal|r500hdk       cov=0.896 storm=0.867 worst(h x sat)=0.491 worst(plan groups, min over years)=0.803 mean storm W_S=187.8km
+RKpLookup+bal|rolling      cov=0.897 storm=0.856 worst(h x sat)=0.225 worst(plan groups, min over years)=0.756 mean storm W_S=202.2km
+RLookup+bal|static         cov=0.901 storm=0.857 worst(h x sat)=0.197 worst(plan groups, min over years)=0.709 mean storm W_S=223.8km
+RKpLookup+bal|r500hdk      cov=0.893 storm=0.857 worst(h x sat)=0.282 worst(plan groups, min over years)=0.785 mean storm W_S=197.7km
+DICP+bal|r500hdk+sg        cov=0.940 storm=0.914 worst(h x sat)=0.575 worst(plan groups, min over years)=0.890 mean storm W_S=331.2km
+KpLookup+bal|rolling+sg    cov=0.924 storm=0.901 worst(h x sat)=0.405 worst(plan groups, min over years)=0.868 mean storm W_S=193.5km
+Lookup+bal|static+sg       cov=0.930 storm=0.904 worst(h x sat)=0.380 worst(plan groups, min over years)=0.860 mean storm W_S=190.3km
+KpLookup+bal|r500hdk+sg    cov=0.936 storm=0.913 worst(h x sat)=0.560 worst(plan groups, min over years)=0.871 mean storm W_S=197.5km
+
+== H2 primary: storm screening volume at matched 10% miss, DI-CP / comparator; cluster bootstrap over trajectory-group x year ==
+KpLookup+bal|rolling+sg    ratio=0.963 95%[0.89,1.05] p1=0.1679 arith=1.769
+Lookup+bal|static+sg       ratio=0.920 95%[0.82,1.01] p1=0.0360 arith=2.735
+KpLookup+bal|r500hdk+sg    ratio=0.971 95%[0.91,1.04] p1=0.2289 arith=1.561
+Lookup+bal|static          ratio=0.894 95%[0.82,0.97] p1=0.0025 arith=2.574
+KpLookup+bal|rolling       ratio=0.973 95%[0.90,1.05] p1=0.2569 arith=1.662
+DICP+bal|static            ratio=1.019 95%[0.91,1.12] p1=0.6334 arith=0.996
+DICP-nodrag+bal|static     ratio=0.971 95%[0.83,1.09] p1=0.3067 arith=2.272
+DecLookup+bal|rolling      ratio=1.069 95%[0.95,1.18] p1=0.8928 arith=2.795
+DICP+bal|r500hdk           ratio=1.262 95%[1.17,1.34] p1=1.0000 arith=1.606
+KpLookup+bal|r500hdk       ratio=1.054 95%[0.97,1.14] p1=0.8678 arith=1.290
+RKpLookup+bal|rolling      ratio=0.892 95%[0.73,1.02] p1=0.0798 arith=2.520
+RLookup+bal|static         ratio=0.863 95%[0.65,1.04] p1=0.0848 arith=2.409
+RKpLookup+bal|r500hdk      ratio=1.065 95%[0.92,1.20] p1=0.7980 arith=1.477
+Holm p: [np.float64(0.3358), np.float64(0.1079), np.float64(0.3358)] H2 CONFIRMED: False
+H1: pooled cov=0.940 storm=0.914 years worst>=0.80: 4/4 -> VALID; H1b Kp>=7 coverage=0.824 (n=2535)
+CLAIM (H1 and H2): NOT CONFIRMED
+cross-fitted ratios: {'KpLookup+bal|rolling+sg': 0.96, 'Lookup+bal|static+sg': 0.909, 'KpLookup+bal|r500hdk+sg': 0.967}
+
+== G generality: per cluster (>=500 storm forecasts) ratio vs Kp-lookup / Lookup ==
+  SP-44402-2022  n=   528 vsKp=0.99 vsKpf=0.91 covDICP=0.953 covKp=0.951
+  SP-44855-2022  n=   526 vsKp=1.21 vsKpf=0.98 covDICP=0.985 covKp=0.968
+  SP-44863-2022  n=   500 vsKp=0.98 vsKpf=0.88 covDICP=0.992 covKp=0.974
+  SP-46316-2022  n=   551 vsKp=0.94 vsKpf=0.95 covDICP=0.967 covKp=0.953
+  SP-46317-2022  n=   610 vsKp=0.91 vsKpf=0.84 covDICP=0.966 covKp=0.952
+  SP-46318-2022  n=   597 vsKp=0.69 vsKpf=0.72 covDICP=0.966 covKp=0.943
+  SP-46908-2022  n=   515 vsKp=0.99 vsKpf=0.71 covDICP=0.736 covKp=0.641
+  SP-46909-2022  n=   524 vsKp=0.87 vsKpf=0.75 covDICP=0.607 covKp=0.462
+  SP-47453-2022  n=   631 vsKp=0.83 vsKpf=0.81 covDICP=0.987 covKp=0.973
+  SP-47457-2022  n=   531 vsKp=0.88 vsKpf=0.89 covDICP=0.981 covKp=0.964
+  SP-47511-2022  n=   552 vsKp=0.87 vsKpf=0.79 covDICP=0.991 covKp=0.986
+  SP-47525-2022  n=   515 vsKp=0.82 vsKpf=0.91 covDICP=0.975 covKp=0.977
+  SP-48269-2022  n=   614 vsKp=1.59 vsKpf=1.20 covDICP=0.963 covKp=0.896
+  SP-48273-2022  n=  1020 vsKp=1.82 vsKpf=1.51 covDICP=0.946 covKp=0.893
+  SP-48273-2025  n=  1228 vsKp=1.51 vsKpf=1.57 covDICP=0.801 covKp=0.711
+  SP-51021-2022  n=   601 vsKp=0.88 vsKpf=0.76 covDICP=0.988 covKp=0.985
+  SP-51022-2022  n=   606 vsKp=0.82 vsKpf=0.77 covDICP=0.992 covKp=0.993
+  SP-60533-2025  n=  1103 vsKp=1.14 vsKpf=1.17 covDICP=0.875 covKp=0.866
+  SP-60533-2026  n=   531 vsKp=1.05 vsKpf=1.04 covDICP=0.898 covKp=0.887
+  SP-60536-2025  n=  1290 vsKp=0.97 vsKpf=0.96 covDICP=0.886 covKp=0.892
+  SP-60536-2026  n=   647 vsKp=1.01 vsKpf=0.97 covDICP=0.886 covKp=0.886
+  SP-60576-2025  n=  1024 vsKp=1.04 vsKpf=1.07 covDICP=0.887 covKp=0.878
+  SP-60576-2026  n=   649 vsKp=1.10 vsKpf=1.10 covDICP=0.895 covKp=0.861
+  SP-60577-2025  n=  1081 vsKp=1.19 vsKpf=1.18 covDICP=0.906 covKp=0.925
+  SP-60577-2026  n=   777 vsKp=0.92 vsKpf=0.90 covDICP=0.931 covKp=0.918
+  SP-60579-2025  n=  1297 vsKp=0.89 vsKpf=0.88 covDICP=0.907 covKp=0.894
+  SP-60579-2026  n=   739 vsKp=0.89 vsKpf=0.88 covDICP=0.913 covKp=0.889
+  SP-62706-2026  n=   519 vsKp=0.83 vsKpf=0.81 covDICP=0.850 covKp=0.904
+  SP-62712-2026  n=   714 vsKp=0.80 vsKpf=0.82 covDICP=0.875 covKp=0.902
+  SP-63248-2025  n=  1241 vsKp=0.77 vsKpf=0.75 covDICP=0.930 covKp=0.943
+  SP-63248-2026  n=   773 vsKp=0.62 vsKpf=0.63 covDICP=0.867 covKp=0.925
+  SP-63261-2025  n=  1045 vsKp=0.83 vsKpf=0.79 covDICP=0.911 covKp=0.915
+  SP-66786-2026  n=   738 vsKp=0.72 vsKpf=0.74 covDICP=0.913 covKp=0.944
+clusters with ratio<1 vs Kp-lookup: 23/33
+
+== per satellite and per horizon, Kp>=7 ==
+  SP-44084    n=   427 vsKp=0.33 vsLk=0.27
+  SP-44087    n=   359 vsKp=0.33 vsLk=0.30
+  SP-44396    n=   339 vsKp=1.13 vsLk=1.46
+  SP-44402    n=   588 vsKp=0.97 vsLk=1.10
+  SP-44407    n=    35 vsKp=0.74 vsLk=0.59
+  SP-44855    n=   526 vsKp=1.21 vsLk=1.42
+  SP-44863    n=   568 vsKp=0.80 vsLk=0.87
+  SP-46299    n=   506 vsKp=0.98 vsLk=0.97
+  SP-46315    n=   447 vsKp=0.83 vsLk=1.00
+  SP-46316    n=   641 vsKp=1.06 vsLk=1.04
+  SP-46317    n=   706 vsKp=1.00 vsLk=0.97
+  SP-46318    n=   682 vsKp=0.92 vsLk=1.00
+  SP-46908    n=   581 vsKp=0.90 vsLk=0.73
+  SP-46909    n=   574 vsKp=0.81 vsLk=0.92
+  SP-46910    n=   512 vsKp=0.96 vsLk=0.79
+  SP-47453    n=   675 vsKp=0.87 vsLk=0.91
+  SP-47457    n=   565 vsKp=0.82 vsLk=1.02
+  SP-47511    n=   583 vsKp=0.89 vsLk=0.91
+  SP-47525    n=   565 vsKp=0.89 vsLk=0.98
+  SP-48269    n=   614 vsKp=1.59 vsLk=1.77
+  SP-48273    n=  2412 vsKp=1.25 vsLk=1.16
+  SP-48925    n=   524 vsKp=1.03 vsLk=1.37
+  SP-48927    n=   398 vsKp=0.73 vsLk=0.80
+  SP-48959    n=   436 vsKp=1.17 vsLk=1.30
+  SP-51021    n=   650 vsKp=0.80 vsLk=0.86
+  SP-51022    n=   667 vsKp=0.75 vsLk=0.86
+  SP-52732    n=   368 vsKp=0.81 vsLk=0.89
+  SP-52736    n=   335 vsKp=0.62 vsLk=0.92
+  SP-55013    n=    41 vsKp=0.51 vsLk=0.82
+  SP-55017    n=    63 vsKp=0.57 vsLk=0.60
+  SP-55038    n=    39 vsKp=0.66 vsLk=0.55
+  SP-55088    n=    33 vsKp=0.61 vsLk=0.56
+  SP-60533    n=  1634 vsKp=1.09 vsLk=0.96
+  SP-60536    n=  1937 vsKp=1.01 vsLk=0.90
+  SP-60576    n=  1673 vsKp=1.06 vsLk=0.94
+  SP-60577    n=  1858 vsKp=1.04 vsLk=0.92
+  SP-60579    n=  2036 vsKp=0.89 vsLk=0.79
+  SP-62696    n=   484 vsKp=0.85 vsLk=0.70
+  SP-62699    n=   357 vsKp=0.81 vsLk=0.68
+  SP-62706    n=   519 vsKp=0.83 vsLk=0.61
+  SP-62711    n=   967 vsKp=0.95 vsLk=0.82
+  SP-62712    n=  1171 vsKp=0.85 vsLk=0.75
+  SP-63248    n=  2014 vsKp=0.71 vsLk=0.66
+  SP-63261    n=  1045 vsKp=0.83 vsLk=0.70
+  SP-63262    n=   482 vsKp=0.53 vsLk=0.41
+  SP-63395    n=     1 vsKp=0.52 vsLk=0.52
+  SP-66783    n=   213 vsKp=0.59 vsLk=0.47
+  SP-66784    n=   211 vsKp=0.40 vsLk=0.35
+  SP-66786    n=   738 vsKp=0.72 vsLk=0.59
+  SP-67365    n=    50 vsKp=0.06 vsLk=0.06
+  SP-67366    n=    55 vsKp=0.09 vsLk=0.09
+  SP-67370    n=    70 vsKp=0.06 vsLk=0.06
+  SP-67387    n=   131 vsKp=0.39 vsLk=0.25
+  SP-67388    n=   198 vsKp=0.39 vsLk=0.30
+  SP-68471    n=    45 vsKp=0.34 vsLk=0.30
+  SP-68479    n=     5 vsKp=0.29 vsLk=0.22
+  SP-68491    n=    27 vsKp=0.35 vsLk=0.27
+  SP-68493    n=    41 vsKp=0.52 vsLk=0.44
+  tau 0-1: vsKp=1.07 vsLk=0.98
+  tau 1-3: vsKp=1.03 vsLk=1.08
+  tau 3-7.01: vsKp=0.88 vsLk=0.82
+  Kp>=7: n=2535 vsKp=1.03 vsLk=0.96 covDICP=0.824 covKp=0.822
+
+== H3: storm along-track Winkler (ISO-week sign-flip) ==
+  KpLookup+bal|rolling+sg gain=-27.8% [-45.1,-10.8] raw p=0.00265 holm=0.00795 weeks=66
+  Lookup+bal|static+sg   gain=-26.4% [-44.9,-8.2] raw p=0.02313 holm=0.02313 weeks=66
+  KpLookup+bal|r500hdk+sg gain=-24.4% [-41.1,-8.3] raw p=0.00542 holm=0.01084 weeks=66
+H2b sign-flip vs KpLookup+bal|rolling+sg: clusters=55 mean log ratio=-0.165 (ratio 0.85) one-sided p=0.0004
+H2b sign-flip vs Lookup+bal|static+sg: clusters=55 mean log ratio=-0.213 (ratio 0.81) one-sided p=0.0001
+H2b sign-flip vs KpLookup+bal|r500hdk+sg: clusters=55 mean log ratio=-0.200 (ratio 0.82) one-sided p=0.0000
+H2b Holm: [np.float64(0.0004), np.float64(0.0002), np.float64(0.0001)]
+S1 deployable vs KpLookup+bal|rolling+sg: storm cov DI-CP=0.914 comp=0.901 storm gm-volume ratio=1.086
+S1 deployable vs Lookup+bal|static+sg: storm cov DI-CP=0.914 comp=0.904 storm gm-volume ratio=1.006
+S1 deployable vs KpLookup+bal|r500hdk+sg: storm cov DI-CP=0.914 comp=0.913 storm gm-volume ratio=0.985
+S2: run evaluation/false_alerts.py with results/v8_qc (density per spacecraft altitude)
+S3 band <450: n=786 KpLookup/rolling+sg=0.326 Lookup/static+sg=0.280 KpLookup/r500hdk+sg=0.314
+S3 band 450-550: n=21436 KpLookup/rolling+sg=1.096 Lookup/static+sg=1.098 KpLookup/r500hdk+sg=1.096
+S3 band >550: n=12199 KpLookup/rolling+sg=0.749 Lookup/static+sg=0.654 KpLookup/r500hdk+sg=0.755
