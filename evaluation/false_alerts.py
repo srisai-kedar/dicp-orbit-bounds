@@ -23,6 +23,7 @@ def rho(year):
     return n / shell   # objects per km^3
 alt = pd.read_csv("results/per_sat_all_tests.csv")
 T = {"test6": ("results/v7_qc", "DICP+bal|r500hdk+sg", ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"], "Test 6"),
+     "test7": ("results/v8_qc", "DICP+bal|r500hdk+sg", ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"], "SATALT"),
      "test5": ("results/c2_qc", "DICP+bal|r500hdk", ["KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500hdk"], "Test 5")}
 out = []; P = lambda *x: (print(*x), out.append(" ".join(map(str, x))))
 R_ = {}
@@ -31,7 +32,9 @@ for name, (R, O, C, tl) in T.items():
     for f in sorted(glob.glob(R + "/20*/samples_seed0.csv.gz")):
         x = pd.read_csv(f); x["yr"] = int(f.split("/")[-2]); D.append(x)
     g = pd.concat(D, ignore_index=True); st = g[g.kp_win >= 5].reset_index(drop=True)
-    a = alt[alt.test.str.startswith(tl)].set_index("sat").alt
+    if not glob.glob(R + "/20*/samples_seed0.csv.gz"):
+        continue
+    a = pd.read_csv(R + "/sat_alt.csv").set_index("sat").alt if tl == "SATALT" else alt[alt.test.str.startswith(tl)].set_index("sat").alt
     h = st.gold_sat.map(a).to_numpy()
     rr = {}
     for y in st.yr.unique():

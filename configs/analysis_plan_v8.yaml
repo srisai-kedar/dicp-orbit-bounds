@@ -1,0 +1,50 @@
+# Plan v8: pre-registered test 7 of the low-orbit result on the Spire LEMUR-2 constellation (3U cubesats: a different bus,
+# size and drag regime from every earlier test, several inclinations). Method frozen as DI-CP v7 (plan v7), no change.
+# Committed BEFORE any Spire orbit used here was downloaded and before any Spire TLE was extracted or read. Only one
+# format-inspection file was opened: Spire NRT leoOrb 2024 day 100 (2024 cannot enter: no 2024 TLE file). Archive
+# listings (which days exist) were read to choose the years.
+version: 8
+date: "2026-12-10"
+hypothesis: >
+  For low-LEO spacecraft of a type not used in tests 1-6 (Spire LEMUR-2 cubesats), DI-CP v7 needs less storm-window 3-D
+  screening volume than guarded lookup baselines at a matched 10% miss rate, and keeps valid storm coverage.
+method_frozen:
+  primary: "DICP+bal|r500hdk+sg"   # identical code path to plan v7 (configs/analysis_plan_v7.sha256)
+data:
+  orbits: >
+    UCAR CDAAC spire/noaa/nrt level1b leoOrb (NOAA commercial purchase; SP3, ITRF, GPS time, 60 s arcs), merged per
+    spacecraft and converted ITRS -> GCRS exactly as tools/thin_cosmic2.py (tools/thin_spire.py differs only in URL and name).
+  years: [2022, 2023, 2025, 2026]
+  years_note: >
+    2020 (orbits start in December) and 2021 (no orbits 15 Jan - 8 Sep) have no DEV/CAL; 2024 has no TLE file. 2023 orbits
+    end on day 199 and 2026 TLEs end on 5 December, so those TEST windows are truncated to the data (labels need +7 days).
+  spacecraft_to_norad: >
+    Per year and SP3 id: nearest SGP4 position (TLE epoch closest in time) among SATCAT objects named LEMUR-2* launched
+    before 31 Dec of that year and not decayed before 1 Jan, at the id's first orbit epoch of that year
+    (tools/map_spire.py). Mapped only if the nearest is < 50 km and the second nearest > 2x farther; otherwise the id is
+    excluded for that year and reported. Any NORAD id in confirmatory/selected.json (silver-test objects) is excluded.
+  tle_source: "HF mirror parquet tle_2022, tle_2023, tle_2025, tle_2026 (sha256 recorded at extraction)"
+  splits_per_year: "DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24 (run_v2.py --time-only --hist-year), as plans v3-v7"
+  interpolation: "INTERP_LOCAL_GAP=1 (amendment F1 gap test)"
+  reference_orbit_qc: "pre-specified, identical to plans v5-v7 (100 km, tools/truth_qc.py + tools/apply_truth_qc.py)"
+  clusters: "spacecraft x year"
+comparators:
+  primary: ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"]
+  secondary: "as plan v7 (unguarded versions, DecLookup, learned, median-based lookups, no-drag ablation)"
+endpoints:
+  H1: >
+    VALID if DI-CP v7 pooled coverage >= 0.88 AND pooled storm (Kp_win >= 5) coverage >= 0.88 AND worst plan group >= 0.80
+    in at least 3 of the 4 years.
+  H1b: "reported: coverage in Kp_win >= 7 windows"
+  H2: >
+    CONFIRMED if the 95% cluster-bootstrap (2000 draws, seed 2027, spacecraft x year clusters) upper bound of the storm
+    matched-miss (10%) volume ratio DI-CP v7 / comparator is < 1 for all three primary comparators.
+  claim: "test 7 CONFIRMS the low-orbit result on a new spacecraft type only if H1 and H2 both hold"
+  H2b: >
+    secondary, few-cluster check: one-sided sign-flip test (100000 random flips, seed 2027) over clusters with >= 100
+    storm forecasts on the per-cluster log matched-miss ratio, Holm over the 3 comparators (evaluation/deploy_and_signflip.py logic).
+  S1: "deployable regions: storm coverage and storm geometric-mean volume at each method's own quantile"
+  S2: "expected false alerts per storm forecast from SATCAT density (evaluation/false_alerts.py logic)"
+  S3: "per altitude band of the spacecraft (< 450 km, 450-550, > 550 km): point ratios only"
+reporting: "every endpoint whatever the direction; any deviation as amendment J1, J2, ..."
+analysis_script: "evaluation/v8_analysis.py (written before any test-7 result exists)"
