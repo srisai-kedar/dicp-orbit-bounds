@@ -1,4 +1,4 @@
-"""Figure: per-satellite storm screening-volume ratio (DI-CP / Kp-lookup, matched 10% miss) vs mean altitude, four tests."""
+"""Figure: per-satellite storm screening-volume ratio (DI-CP / Kp-lookup, matched 10% miss) vs mean altitude, six tests."""
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 t = pd.read_csv("results/per_sat_all_tests.csv")
@@ -12,12 +12,12 @@ for name, f in src.items():
     for s, a in d.groupby("gold_sat").alt_km.mean().items():
         alt[(name, s)] = a
 t["alt"] = [alt.get((a, b), v) for a, b, v in zip(t.test, t.sat, t.alt)]
-STY = {"Test 1 (2025-26)": ("#0072B2", "o"), "Test 2 (2003-17)": ("#E69F00", "s"), "Test 3 (2006-16)": ("#009E73", "^"), "Test 4 (2018-23)": ("#CC79A7", "D"), "Test 5 (COSMIC-2, 2021-25)": ("#D55E00", "v")}
+STY = {"Test 1 (2025-26)": ("#0072B2", "o"), "Test 2 (2003-17)": ("#E69F00", "s"), "Test 3 (2006-16)": ("#009E73", "^"), "Test 4 (2018-23)": ("#CC79A7", "D"), "Test 5 (COSMIC-2, 2021-25)": ("#D55E00", "v"), "Test 6 (KOMPSAT-5/PAZ)": ("#000000", "P")}
 fig, ax = plt.subplots(figsize=(3.45, 2.35), dpi=300)
 ax.axhline(1.0, color="0.5", lw=0.8, zorder=0)
 for name, (c, mk) in STY.items():
     x = t[t.test == name]
-    ax.scatter(x.alt, x.ratio, s=16, c=c, marker=mk, edgecolors="white", linewidths=0.4, label=name, zorder=3)
+    ax.scatter(x.alt, x.ratio, s=(34 if name.startswith("Test 6") else 16), c=c, marker=mk, edgecolors="white", linewidths=0.4, label=name, zorder=3)
 ax.set_yscale("log"); ax.set_yticks([0.3, 0.5, 0.7, 1, 1.4]); ax.set_yticklabels(["0.3", "0.5", "0.7", "1", "1.4"])
 ax.minorticks_off()
 ax.set_xlabel("Mean altitude in test period (km)", fontsize=7); ax.set_ylabel("Storm volume, DI-CP / Kp-lookup", fontsize=7)
