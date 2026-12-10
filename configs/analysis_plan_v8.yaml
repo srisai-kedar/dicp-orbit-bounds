@@ -48,3 +48,10 @@ endpoints:
   S3: "per altitude band of the spacecraft (< 450 km, 450-550, > 550 km): point ratios only"
 reporting: "every endpoint whatever the direction; any deviation as amendment J1, J2, ..."
 analysis_script: "evaluation/v8_analysis.py (written before any test-7 result exists)"
+amendments:
+  - id: J1
+    date: "2026-12-10, during orbit conversion, before any test-7 result"
+    text: >
+      Three NRT orbit days (2025-01-30, 2025-08-06, 2026-06-02) crashed tools/thin_spire.py because a few SP3 position
+      lines had merged fields. The reader now parses the SP3 fixed-width columns; those three days were reconverted. All
+      other days are unchanged (fixed-width and whitespace parsing give identical values where both work).

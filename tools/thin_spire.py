@@ -30,7 +30,7 @@ def main(day, out):
                 if line.startswith("*  "):
                     p = line.split(); t = mjd(int(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5]), float(p[6]))
                 elif line.startswith("P") and t is not None:
-                    p = line.split(); xyz = [float(p[1]), float(p[2]), float(p[3])]
+                    xyz = [float(line[4:18]), float(line[18:32]), float(line[32:46])]   # amendment J1: SP3 fixed-width fields (a few lines had merged fields)
                     if abs(xyz[0]) < 1e5:
                         sats.setdefault(sid, {})[round(t * 86400)] = xyz   # exact epoch (bug fix: no rounding to the minute)
     if not sats:
