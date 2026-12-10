@@ -95,6 +95,16 @@ C.~Levit and W.~Marshall, ``Improved orbit predictions using two-line
 H.~Peng and X.~Bai, ``Improving orbit prediction accuracy through supervised
   machine learning,'' \emph{Adv. Space Res.}, 2018, arXiv:1801.04856.
 
+\bibitem{valladoseago2009}
+D.~A. Vallado and J.~H. Seago, ``Covariance realism,'' in \emph{Proc. AAS/AIAA
+  Astrodynamics Specialist Conf.}, 2009, aAS 09-304.
+
+\bibitem{poore2016}
+A.~B. Poore, J.~M. Aristoff, J.~T. Horwood \emph{et~al.}, ``Covariance and
+  uncertainty realism in space surveillance and tracking,'' Working Group on
+  Covariance Realism, Air Force Space Command Astrodynamics Innovation
+  Committee, Tech. Rep., 2016, dTIC AD1020892.
+
 \bibitem{lei2018}
 J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman,
   ``Distribution-free predictive inference for regression,'' \emph{J. Amer.
