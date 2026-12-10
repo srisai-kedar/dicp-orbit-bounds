@@ -65,6 +65,11 @@ def method_set(kind, cfg):
                 EllipMethod("DICP-ellip|static", fx(), "h", "static"),
                 EllipMethod("DICP-ellip|rolling", fx(), "h", "rolling"),
                 EllipMethod("MLVar-ellip|static", LearnedScale("mlvar"), "h", "static")]
+    if kind == "sg":   # plan v7: storm guard (chosen on already-seen data, experiments/v7_selection)
+        return [V2Method("DICP+bal|r500hdk+sg", fx(), "hdk", "rolling500", balance=True, storm_guard=True),
+                V2Method("KpLookup+bal|rolling+sg", LookupScale(True), "h", "rolling", balance=True, storm_guard=True),
+                V2Method("Lookup+bal|static+sg", LookupScale(False), "h", "static", balance=True, storm_guard=True),
+                V2Method("KpLookup+bal|r500hdk+sg", LookupScale(True), "hdk", "rolling500", balance=True, storm_guard=True)]
     if kind == "tune":   # tuning budget for the online baselines (development only)
         return [V2Method(f"KpLookup+bal|{tr}", LookupScale(True), "h", tr, balance=True)
                 for tr in ["pid", "pid_lr001", "pid_lr003", "pid_lr03", "aci_g0005", "aci_g002"]]
@@ -163,8 +168,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust") else \
-            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

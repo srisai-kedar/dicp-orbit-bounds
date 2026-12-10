@@ -195,3 +195,44 @@ def run_online(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal
         if qexp_out is not None:
             qexp_out[i] = tracker._last[1]
     return q_out
+
+
+def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm, cal_storm,
+                  test_ckeys, cal_ckeys, min_storm=30, window_storm=2000, min_n=50):
+    """Storm guard (plan v7, chosen on already-seen data only): the base tracker's threshold, raised where needed to the
+    conformal quantile of past storm-window scores (Kp_win >= 5) of the same coarse group (horizon x altitude band).
+    A window's storm status is used only after its label has arrived, so the rule is causal. Groups with fewer than
+    min_storm storm scores use the pooled storm scores of all groups; with fewer than min_storm pooled, no guard."""
+    n = len(test_scores)
+    q_out = np.empty(n)
+    for g in np.unique(np.r_[cal_keys, test_keys]):
+        s = cal_scores[cal_keys == g]
+        if len(s) < min_n:
+            s = cal_scores
+        if len(s) > tracker.window:
+            s = np.random.default_rng(0).choice(s, tracker.window, replace=False)
+        tracker.seed(g, s)
+    sbuf, sall = {}, deque(maxlen=window_storm)
+    for s_, c_ in zip(cal_scores[cal_storm], cal_ckeys[cal_storm]):
+        sbuf.setdefault(c_, deque(maxlen=window_storm)).append(float(s_)); sall.append(float(s_))
+    order_pred = np.argsort(t_pred, kind="stable")
+    order_lab = np.argsort(t_label, kind="stable")
+    i_l = 0
+    a = tracker.alpha
+    for i in order_pred:
+        tp = t_pred[i]
+        while i_l < n and t_label[order_lab[i_l]] <= tp:
+            j = order_lab[i_l]
+            tracker.observe(test_keys[j], test_scores[j], q_out[j])
+            if test_storm[j]:
+                sbuf.setdefault(test_ckeys[j], deque(maxlen=window_storm)).append(float(test_scores[j]))
+                sall.append(float(test_scores[j]))
+            i_l += 1
+        q = tracker.threshold(test_keys[i])
+        b = sbuf.get(test_ckeys[i])
+        if b is not None and len(b) >= min_storm:
+            q = max(q, _cq(np.sort(np.fromiter(b, float)), a))
+        elif len(sall) >= min_storm:
+            q = max(q, _cq(np.sort(np.fromiter(sall, float)), a))
+        q_out[i] = q
+    return q_out
