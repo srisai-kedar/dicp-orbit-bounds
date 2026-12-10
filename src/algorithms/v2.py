@@ -104,6 +104,8 @@ class DragScale:
 
 def group_keys(df, mode, decay_edges=None):
     h = np.digitize(df.tau.to_numpy(), [1.0, 3.0])
+    if mode == "honly":   # plan v7 storm-guard candidate C
+        return h
     a = np.digitize(df.alt_km.to_numpy(), [450.0, 600.0])
     k = h * 10 + a
     if mode in ("hd", "hdk") and decay_edges is not None:
@@ -129,9 +131,9 @@ class V2Method:
     """name, scale model, grouping mode, tracker; optional causal per-object scale."""
 
     def __init__(self, name, scale, groups="h", tracker="rolling", objscale=False, min_group=200,
-                 ks_n0=(30, 10), balance=False, storm_guard=False):
+                 ks_n0=(30, 10), balance=False, storm_guard=False, sg_dev_seed=False, sg_coarse="h0"):
         self.name, self.scale, self.groups, self.tracker = name, scale, groups, tracker
-        self.storm_guard = storm_guard
+        self.storm_guard, self.sg_dev_seed, self.sg_coarse = storm_guard, sg_dev_seed, sg_coarse
         self.balance = balance
         self.objscale, self.min_group, self.ks_n0 = objscale, min_group, ks_n0
         self.history = None
@@ -183,7 +185,12 @@ class V2Method:
         self.small = set(cnt.index[cnt < self.min_group])
         self.cal_k = self._fallback(k, kh)
         self.cal_storm = cal.kp_win.to_numpy() >= 5.0
-        self.cal_ck = group_keys(cal, "h0")
+        self.cal_ck = group_keys(cal, self.sg_coarse)
+        self.sg_extra = None
+        if self.storm_guard and self.sg_dev_seed:
+            dst = dev[dev.kp_win.to_numpy() >= 5.0]
+            if len(dst):
+                self.sg_extra = ((np.abs(dst[list(AXES)].to_numpy()) / self._z(dst)).max(1), group_keys(dst, self.sg_coarse))
         return self
 
     def _fallback(self, k, kh):
@@ -196,7 +203,8 @@ class V2Method:
         if self.storm_guard:
             q = run_online_sg(TRACKERS[self.tracker](self.alpha), s, k, test.t_k.to_numpy(),
                               (test.t_k + test.tau).to_numpy(), self.cal_s, self.cal_k,
-                              test.kp_win.to_numpy() >= 5.0, self.cal_storm, group_keys(test, "h0"), self.cal_ck)
+                              test.kp_win.to_numpy() >= 5.0, self.cal_storm, group_keys(test, self.sg_coarse), self.cal_ck,
+                              extra=self.sg_extra)
         else:
             q = run_online(TRACKERS[self.tracker](self.alpha), s, k, test.t_k.to_numpy(),
                            (test.t_k + test.tau).to_numpy(), self.cal_s, self.cal_k)

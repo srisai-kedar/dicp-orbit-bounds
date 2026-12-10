@@ -66,7 +66,9 @@ def method_set(kind, cfg):
                 EllipMethod("DICP-ellip|rolling", fx(), "h", "rolling"),
                 EllipMethod("MLVar-ellip|static", LearnedScale("mlvar"), "h", "static")]
     if kind == "sg":   # plan v7: storm guard (chosen on already-seen data, experiments/v7_selection)
-        return [V2Method("DICP+bal|r500hdk+sg", fx(), "hdk", "rolling500", balance=True, storm_guard=True),
+        return [V2Method("DICP+bal|r500hdk+sgB", fx(), "hdk", "rolling500", balance=True, storm_guard=True, sg_dev_seed=True),
+                V2Method("DICP+bal|r500hdk+sgC", fx(), "hdk", "rolling500", balance=True, storm_guard=True, sg_dev_seed=True, sg_coarse="honly"),
+                V2Method("DICP+bal|r500hdk+sg", fx(), "hdk", "rolling500", balance=True, storm_guard=True),
                 V2Method("KpLookup+bal|rolling+sg", LookupScale(True), "h", "rolling", balance=True, storm_guard=True),
                 V2Method("Lookup+bal|static+sg", LookupScale(False), "h", "static", balance=True, storm_guard=True),
                 V2Method("KpLookup+bal|r500hdk+sg", LookupScale(True), "hdk", "rolling500", balance=True, storm_guard=True)]

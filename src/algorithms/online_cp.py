@@ -198,7 +198,7 @@ def run_online(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal
 
 
 def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm, cal_storm,
-                  test_ckeys, cal_ckeys, min_storm=30, window_storm=2000, min_n=50):
+                  test_ckeys, cal_ckeys, min_storm=30, window_storm=2000, min_n=50, extra=None):
     """Storm guard (plan v7, chosen on already-seen data only): the base tracker's threshold, raised where needed to the
     conformal quantile of past storm-window scores (Kp_win >= 5) of the same coarse group (horizon x altitude band).
     A window's storm status is used only after its label has arrived, so the rule is causal. Groups with fewer than
@@ -213,6 +213,9 @@ def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, 
             s = np.random.default_rng(0).choice(s, tracker.window, replace=False)
         tracker.seed(g, s)
     sbuf, sall = {}, deque(maxlen=window_storm)
+    if extra is not None:   # earlier (DEV) storm scores first, so CAL and test scores are the most recent
+        for s_, c_ in zip(*extra):
+            sbuf.setdefault(c_, deque(maxlen=window_storm)).append(float(s_)); sall.append(float(s_))
     for s_, c_ in zip(cal_scores[cal_storm], cal_ckeys[cal_storm]):
         sbuf.setdefault(c_, deque(maxlen=window_storm)).append(float(s_)); sall.append(float(s_))
     order_pred = np.argsort(t_pred, kind="stable")

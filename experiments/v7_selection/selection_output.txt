@@ -1,0 +1,13 @@
+hist A cov=0.930 storm=0.911 kp7=0.859 n_storm=19238 ratios={'KpLookup+bal|rolling+sg': 0.827, 'Lookup+bal|static+sg': 0.909, 'KpLookup+bal|r500hdk+sg': 0.75}
+hist B cov=0.927 storm=0.905 kp7=0.853 n_storm=19238 ratios={'KpLookup+bal|rolling+sg': 0.813, 'Lookup+bal|static+sg': 0.893, 'KpLookup+bal|r500hdk+sg': 0.738}
+hist C cov=0.936 storm=0.913 kp7=0.857 n_storm=19238 ratios={'KpLookup+bal|rolling+sg': 1.027, 'Lookup+bal|static+sg': 1.128, 'KpLookup+bal|r500hdk+sg': 0.932}
+v5   A cov=0.926 storm=0.912 kp7=0.851 n_storm=30691 ratios={'KpLookup+bal|rolling+sg': 0.939, 'Lookup+bal|static+sg': 0.98, 'KpLookup+bal|r500hdk+sg': 0.891}
+v5   B cov=0.924 storm=0.909 kp7=0.845 n_storm=30691 ratios={'KpLookup+bal|rolling+sg': 0.933, 'Lookup+bal|static+sg': 0.974, 'KpLookup+bal|r500hdk+sg': 0.886}
+v5   C cov=0.928 storm=0.918 kp7=0.857 n_storm=30691 ratios={'KpLookup+bal|rolling+sg': 1.003, 'Lookup+bal|static+sg': 1.047, 'KpLookup+bal|r500hdk+sg': 0.952}
+c2   A cov=0.932 storm=0.893 kp7=0.790 n_storm=15254 ratios={'KpLookup+bal|rolling+sg': 0.751, 'Lookup+bal|static+sg': 0.726, 'KpLookup+bal|r500hdk+sg': 0.723}
+c2   B cov=0.929 storm=0.893 kp7=0.789 n_storm=15254 ratios={'KpLookup+bal|rolling+sg': 0.713, 'Lookup+bal|static+sg': 0.689, 'KpLookup+bal|r500hdk+sg': 0.687}
+c2   C cov=0.929 storm=0.893 kp7=0.789 n_storm=15254 ratios={'KpLookup+bal|rolling+sg': 0.713, 'Lookup+bal|static+sg': 0.689, 'KpLookup+bal|r500hdk+sg': 0.687}
+candidate A: min storm coverage over tests = 0.893 (all-window cov <= 0.96: True)
+candidate B: min storm coverage over tests = 0.893 (all-window cov <= 0.96: True)
+candidate C: min storm coverage over tests = 0.893 (all-window cov <= 0.96: True)
+SELECTED: A = DICP+bal|r500hdk+sg
