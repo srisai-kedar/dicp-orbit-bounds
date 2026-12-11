@@ -225,3 +225,40 @@ def winkler_axes(test, res, alpha):
     h = res["half"]
     w = 2 * h + (2 / alpha) * np.maximum(np.abs(e) - h, 0.0)
     return w   # n x 3 (R, S, W)
+
+
+class MSISLookupScale(LookupScale):
+    """Post hoc (2026-12-11) physics-density comparator: RMS lookup per horizon x altitude x tertile of the NRLMSIS
+    density anomaly (log density at issue time minus its development median in the same altitude band)."""
+    def __init__(self, min_n=30):
+        super().__init__(False, min_n)
+
+    def _anom(self, df):
+        from .msis_feature import log_density
+        lr = log_density(df.t_k.to_numpy(), df.alt_km.to_numpy())
+        a = np.clip(np.searchsorted(ALT, df.alt_km.to_numpy(), side="right") - 1, 0, len(ALT) - 2)
+        return lr - np.array([self.med.get(x, np.nan) for x in a]), a, lr
+
+    def fit(self, dev):
+        from .msis_feature import log_density
+        lr = log_density(dev.t_k.to_numpy(), dev.alt_km.to_numpy())
+        a = np.clip(np.searchsorted(ALT, dev.alt_km.to_numpy(), side="right") - 1, 0, len(ALT) - 2)
+        self.med = pd.Series(lr).groupby(a).median().to_dict()
+        an = lr - np.array([self.med[x] for x in a])
+        self.edges = np.quantile(an, [1 / 3, 2 / 3])
+        k = _strata(dev) * 10 + np.digitize(an, self.edges)
+        e2 = dev[list(AXES)].to_numpy() ** 2
+        self.glob = np.sqrt(e2.mean(0))
+        d = pd.DataFrame(e2, columns=AXES); d["k"] = k; g = d.groupby("k"); rms = np.sqrt(g.mean()); n = g.size()
+        self.tab = {kk: rms.loc[kk].to_numpy() for kk in rms.index if n.loc[kk] >= self.min_n}
+        self.base = LookupScale(False, self.min_n).fit(dev)
+        return self
+
+    def z(self, df):
+        an, a, lr = self._anom(df)
+        an = np.nan_to_num(an, nan=0.0)
+        k = _strata(df) * 10 + np.digitize(an, self.edges)
+        fb = self.base.z(df); out = np.empty((len(df), 3))
+        for i, kk in enumerate(k):
+            out[i] = self.tab.get(kk, fb[i])
+        return out

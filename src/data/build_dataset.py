@@ -9,6 +9,7 @@ Every feature is computed from information available at the prediction epoch t_k
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import numpy as np
@@ -68,7 +69,8 @@ def silver_pairs(obj: pd.DataFrame, sw, cfg, rng) -> pd.DataFrame:
     m = len(obj)
     if m < 5:
         return pd.DataFrame()
-    steps = maneuver_steps(ep, obj.a.to_numpy(), obj.adot_hat.to_numpy(), cfg["data"]["maneuver_dn_sigma"])
+    sig = float(os.environ.get("MANEUVER_SIGMA", cfg["data"]["maneuver_dn_sigma"]))   # post hoc sensitivity: very large = keep maneuvers
+    steps = maneuver_steps(ep, obj.a.to_numpy(), obj.adot_hat.to_numpy(), sig)
     cum_flag = np.r_[0, np.cumsum(steps)]           # number of flagged steps before index i
     sats = satrecs(obj)
     # reference states of every TLE at its own epoch
@@ -128,7 +130,8 @@ def gold_pairs(obj: pd.DataFrame, T_sp3, P_truth, sw, cfg, taus=None, to_teme=No
     ep = obj.epoch.to_numpy()
     if taus is None:
         taus = np.geomspace(cfg["min_horizon_days"], cfg["max_horizon_days"], 16)
-    steps = maneuver_steps(ep, obj.a.to_numpy(), obj.adot_hat.to_numpy(), cfg["data"]["maneuver_dn_sigma"])
+    sig = float(os.environ.get("MANEUVER_SIGMA", cfg["data"]["maneuver_dn_sigma"]))   # post hoc sensitivity: very large = keep maneuvers
+    steps = maneuver_steps(ep, obj.a.to_numpy(), obj.adot_hat.to_numpy(), sig)
     cum_flag = np.r_[0, np.cumsum(steps)]
     K, Tt = [], []
     for k in range(len(ep)):
