@@ -192,4 +192,9 @@ B.~Phipson and G.~K. Smyth, ``Permutation p-values should never be zero:
 S.~Holm, ``A simple sequentially rejective multiple test procedure,''
   \emph{Scand. J. Statist.}, vol.~6, no.~2, pp. 65--70, 1979.
 
+\bibitem{emmert2021msis}
+J.~T. Emmert \emph{et~al.}, ``{NRLMSIS} 2.0: A whole-atmosphere empirical model
+  of temperature and neutral species densities,'' \emph{Earth Space Sci.},
+  vol.~8, no.~3, p. e2020EA001321, 2021.
+
 \end{thebibliography}
