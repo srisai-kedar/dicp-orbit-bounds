@@ -1,0 +1,50 @@
+# Plan v9: pre-registered test 8 on three open-data missions never used in any earlier test: PlanetiQ GNOMES (commercial
+# GNSS-RO smallsats, ~515-600 km, sun-synchronous), GeoOptics CICERO (6U cubesats, ~470-550 km) and C/NOFS (equatorial,
+# 13 deg, elliptical ~400 x 850 km in 2011). Committed BEFORE any test-8 orbit used here was downloaded and before any of
+# these objects' TLEs were extracted or read. Format inspection only on excluded days: PlanetiQ 2024 day 293 (2024 has
+# no TLE file), GeoOptics 2022 day 099 (2022 lacks a DEV window), C/NOFS 2010 day 074 (2010 lacks a DEV window).
+version: 9
+date: "2026-12-17"
+methods:
+  primary: "DICP+bal|r500hdk+sg"            # DI-CP v7, frozen and unchanged since plan v7
+  capped_arm: "DICP+bal|r500hdk+sg+cap90"   # DI-CP v7 with |adot_hat| capped at its DEV 90th percentile; chosen on
+                                            # tests 6-7 data by experiments/v9_selection/SELECTION_RULE_v9.md
+data:
+  missions:
+    PlanetiQ: {path: planetiq/noaa/nrt, name_regex: "^GNOMES", years: [2025, 2026]}
+    GeoOptics: {path: geoopt/noaa/nrt, name_regex: "CICERO", years: [2021]}
+    C/NOFS: {path: cnofs/postProc, name_regex: "^C/NOFS", years: [2011]}
+  years_note: >
+    PlanetiQ NRT 2023 starts in spring and 2024 has no TLE file; GeoOptics 2020 starts late and 2022 lacks January-March;
+    C/NOFS 2010 starts in March. 2026 TLEs end on 5 December and GeoOptics 2021 orbits end on day 259, so those TEST
+    windows are truncated to the data.
+  orbits: >
+    tools/thin_noaa.py (same merge and ITRS->GCRS conversion as tools/thin_cosmic2.py, fixed-width SP3 parsing of
+    amendment J1) with a pre-specified arc sanity rule: an arc is kept only if every epoch is 150-1500 km above a
+    6378.137 km sphere and every step of <= 120 s implies 6.5-8.5 km/s (PlanetiQ NRT files contain diverged arcs).
+  spacecraft_to_norad: >
+    tools/map_noaa.py, the plan-v8 rule: nearest SGP4 position among SATCAT objects matching the mission's name pattern,
+    alive in that year; mapped only if < 50 km and the second nearest is > 2x farther; silver-test NORAD ids excluded
+    (this removes OSM-1 CICERO, 46294).
+  tle_source: "HF mirror parquet tle_2011, tle_2021, tle_2025, tle_2026 (sha256 recorded at extraction)"
+  splits_per_year: "DEV Jan-Mar, CAL Apr-May, TEST Jun 1 - Dec 24 (run_v2.py --time-only --hist-year), as plans v3-v8"
+  interpolation: "INTERP_LOCAL_GAP=1"
+  reference_orbit_qc: "pre-specified, identical to plans v5-v8 (100 km)"
+  clusters: "spacecraft x year"
+comparators:
+  primary: ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"]
+  secondary: "unguarded lookups, DecLookup+bal|rolling, NRLMSIS lookup (MSISLookup+bal|rolling+sg), median-based lookups"
+endpoints:
+  H1: >
+    VALID if DI-CP v7 pooled coverage >= 0.88 AND pooled storm (Kp_win >= 5) coverage >= 0.88 AND worst plan group >= 0.80
+    in at least 3 of the 4 mission-years.
+  H2: >
+    CONFIRMED if the 95% cluster-bootstrap (2000 draws, seed 2027) upper bound of the storm matched-miss (10%) volume
+    ratio DI-CP v7 / comparator is < 1 for all three primary comparators.
+  claim: "test 8 confirms the volume gain on new missions only if H1 and H2 both hold"
+  C1: "capped arm: the same H1 and H2 computed for DICP+bal|r500hdk+sg+cap90 (secondary, pre-registered)"
+  C2: "capped arm vs DI-CP v7: storm arithmetic-mean matched-miss volume ratio and expected false alerts (secondary)"
+  H2b: "sign-flip over clusters with >= 100 storm forecasts (100000 flips, seed 2027), Holm over 3 comparators"
+  S1: "per mission point ratios; deployable regions; SATCAT-density false alerts"
+reporting: "every endpoint whatever the direction; amendments K1, K2, ..."
+analysis_script: "evaluation/v9_analysis.py (written before any test-8 result exists)"

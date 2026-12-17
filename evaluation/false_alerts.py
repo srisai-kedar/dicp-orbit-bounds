@@ -24,6 +24,7 @@ def rho(year):
 alt = pd.read_csv("results/per_sat_all_tests.csv")
 T = {"test6": ("results/v7_qc", "DICP+bal|r500hdk+sg", ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"], "Test 6"),
      "test7": ("results/v8_qc", "DICP+bal|r500hdk+sg", ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"], "SATALT"),
+     "test8": ("results/v9_qc", "DICP+bal|r500hdk+sg", ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg", "DICP+bal|r500hdk+sg+cap90"], "SATALT"),
      "test5": ("results/c2_qc", "DICP+bal|r500hdk", ["KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500hdk"], "Test 5")}
 out = []; P = lambda *x: (print(*x), out.append(" ".join(map(str, x))))
 R_ = {}

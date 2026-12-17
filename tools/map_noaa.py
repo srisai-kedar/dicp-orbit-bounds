@@ -33,11 +33,11 @@ for y in YEARS:
             s = min(sat[nid], key=lambda x: abs(x.jdsatepoch + x.jdsatepochF - T[0]))
             if abs(s.jdsatepoch + s.jdsatepochF - T[0]) > 5: continue
             e, p, v = s.sgp4(T[0], 0.0); dist[nid] = float(np.linalg.norm(np.array(p) - P)) if e == 0 else 1e9
-        if len(dist) < 2:
+        if len(dist) < 1:
             log[f"{y}|{d.name}"] = {"status": "no candidates"}; continue
-        o = sorted(dist, key=dist.get); nid, d1, d2 = o[0], dist[o[0]], dist[o[1]]
+        o = sorted(dist, key=dist.get); nid, d1 = o[0], dist[o[0]]; d2 = dist[o[1]] if len(o) > 1 else float("inf")   # one candidate (C/NOFS): distance test only
         ok = d1 < 50 and d2 > 2 * d1 and nid not in silver
-        log[f"{y}|{d.name}"] = {"norad": int(nid), "km": round(d1, 2), "second_km": round(d2, 1), "mapped": bool(ok),
+        log[f"{y}|{d.name}"] = {"norad": int(nid), "km": round(d1, 2), "second_km": (round(d2, 1) if d2 < 1e12 else None), "mapped": bool(ok),
                                 "reason": "" if ok else ("silver" if nid in silver else "distance")}
         if not ok:
             continue
