@@ -1,0 +1,69 @@
+test forecasts 40457, storm 5119, satellites 5, clusters 7, storm clusters 7
+
+valid years (worst>=0.80) per method, of 4 : {'Lookup+bal|static': 3, 'KpLookup+bal|rolling': 3, 'DICP+bal|static': 4, 'DICP-nodrag+bal|static': 3, 'DecLookup+bal|rolling': 3, 'RKpLookup+bal|rolling': 3, 'RLookup+bal|static': 3, 'DICP+bal|r500hdk+sg': 4, 'KpLookup+bal|rolling+sg': 4, 'Lookup+bal|static+sg': 4, 'KpLookup+bal|r500hdk+sg': 4, 'MSISLookup+bal|rolling+sg': 4, 'DICP+bal|r500hdk+sg+cap90': 4}
+== H1 validity (pooled over satellite-years), alpha=0.10 ==
+Lookup+bal|static          cov=0.901 storm=0.887 worst(h x sat)=0.792 worst(plan groups, min over years)=0.792 mean storm W_S=78.9km
+KpLookup+bal|rolling       cov=0.900 storm=0.869 worst(h x sat)=0.793 worst(plan groups, min over years)=0.791 mean storm W_S=79.5km
+DICP+bal|static            cov=0.892 storm=0.872 worst(h x sat)=0.832 worst(plan groups, min over years)=0.837 mean storm W_S=72.8km
+DICP-nodrag+bal|static     cov=0.894 storm=0.897 worst(h x sat)=0.800 worst(plan groups, min over years)=0.764 mean storm W_S=75.4km
+DecLookup+bal|rolling      cov=0.899 storm=0.897 worst(h x sat)=0.793 worst(plan groups, min over years)=0.793 mean storm W_S=88.9km
+RKpLookup+bal|rolling      cov=0.894 storm=0.876 worst(h x sat)=0.717 worst(plan groups, min over years)=0.717 mean storm W_S=75.8km
+RLookup+bal|static         cov=0.890 storm=0.864 worst(h x sat)=0.722 worst(plan groups, min over years)=0.712 mean storm W_S=77.3km
+DICP+bal|r500hdk+sg        cov=0.943 storm=0.932 worst(h x sat)=0.878 worst(plan groups, min over years)=0.852 mean storm W_S=80.5km
+KpLookup+bal|rolling+sg    cov=0.951 storm=0.921 worst(h x sat)=0.826 worst(plan groups, min over years)=0.821 mean storm W_S=84.2km
+Lookup+bal|static+sg       cov=0.940 storm=0.925 worst(h x sat)=0.824 worst(plan groups, min over years)=0.824 mean storm W_S=84.7km
+KpLookup+bal|r500hdk+sg    cov=0.955 storm=0.934 worst(h x sat)=0.837 worst(plan groups, min over years)=0.837 mean storm W_S=88.1km
+MSISLookup+bal|rolling+sg  cov=0.943 storm=0.920 worst(h x sat)=0.824 worst(plan groups, min over years)=0.824 mean storm W_S=81.8km
+DICP+bal|r500hdk+sg+cap90  cov=0.943 storm=0.932 worst(h x sat)=0.857 worst(plan groups, min over years)=0.852 mean storm W_S=77.1km
+
+== H2 primary: storm screening volume at matched 10% miss, DI-CP / comparator; cluster bootstrap over trajectory-group x year ==
+KpLookup+bal|rolling+sg    ratio=0.490 95%[0.43,0.61] p1=0.0015 arith=0.829
+Lookup+bal|static+sg       ratio=0.493 95%[0.43,0.65] p1=0.0040 arith=1.253
+KpLookup+bal|r500hdk+sg    ratio=0.461 95%[0.40,0.60] p1=0.0025 arith=0.641
+Lookup+bal|static          ratio=0.570 95%[0.41,0.68] p1=0.0050 arith=1.285
+KpLookup+bal|rolling       ratio=0.523 95%[0.43,0.64] p1=0.0050 arith=0.724
+DICP+bal|static            ratio=1.502 95%[1.04,1.74] p1=0.9975 arith=1.889
+DICP-nodrag+bal|static     ratio=1.258 95%[0.90,1.42] p1=0.9177 arith=2.438
+DecLookup+bal|rolling      ratio=0.483 95%[0.31,0.90] p1=0.0025 arith=0.814
+RKpLookup+bal|rolling      ratio=1.097 95%[0.75,1.30] p1=0.6808 arith=1.883
+RLookup+bal|static         ratio=1.060 95%[0.71,1.24] p1=0.6509 arith=1.670
+MSISLookup+bal|rolling+sg  ratio=0.390 95%[0.33,0.55] p1=0.0050 arith=0.862
+DICP+bal|r500hdk+sg+cap90  ratio=1.001 95%[0.99,1.01] p1=0.8080 arith=1.043
+Holm p: [np.float64(0.0045), np.float64(0.005), np.float64(0.005)] H2 CONFIRMED: True
+H1: pooled cov=0.943 storm=0.932 years worst>=0.80: 4/4 -> VALID; H1b Kp>=7 coverage=0.890 (n=682)
+CLAIM (H1 and H2): CONFIRMED
+cross-fitted ratios: {'KpLookup+bal|rolling+sg': 0.496, 'Lookup+bal|static+sg': 0.509, 'KpLookup+bal|r500hdk+sg': 0.472}
+
+== G generality: per cluster (>=500 storm forecasts) ratio vs Kp-lookup / Lookup ==
+  SP-58462-2025  n=  1373 vsKp=0.40 vsKpf=0.35 covDICP=0.902 covKp=0.881
+  SP-58462-2026  n=  1006 vsKp=0.41 vsKpf=0.38 covDICP=0.942 covKp=0.920
+  SP-60574-2025  n=  1693 vsKp=0.54 vsKpf=0.53 covDICP=0.948 covKp=0.951
+  SP-60574-2026  n=   661 vsKp=0.58 vsKpf=0.55 covDICP=0.956 covKp=0.955
+clusters with ratio<1 vs Kp-lookup: 4/4
+
+== per satellite and per horizon, Kp>=7 ==
+  SP-32765    n=   196 vsKp=1.00 vsLk=1.05
+  SP-43143    n=   102 vsKp=1.75 vsLk=1.74
+  SP-43737    n=    88 vsKp=1.11 vsLk=1.09
+  SP-58462    n=  2379 vsKp=0.41 vsLk=0.44
+  SP-60574    n=  2354 vsKp=0.55 vsLk=0.59
+  tau 0-1: vsKp=0.33 vsLk=0.30
+  tau 1-3: vsKp=0.54 vsLk=0.66
+  tau 3-7.01: vsKp=0.64 vsLk=0.58
+  Kp>=7: n=682 vsKp=0.58 vsLk=0.38 covDICP=0.890 covKp=0.880
+
+== H3: storm along-track Winkler (ISO-week sign-flip) ==
+  KpLookup+bal|rolling+sg gain=+11.3% [+0.0,+22.5] raw p=0.39980 holm=0.45280 weeks=55
+  Lookup+bal|static+sg   gain=+11.9% [-3.2,+25.1] raw p=0.22640 holm=0.45280 weeks=55
+  KpLookup+bal|r500hdk+sg gain=+19.7% [+10.3,+29.7] raw p=0.03474 holm=0.10422 weeks=55
+H2b sign-flip vs KpLookup+bal|rolling+sg: clusters=6 mean log ratio=-0.399 (ratio 0.67) one-sided p=0.0781
+H2b sign-flip vs Lookup+bal|static+sg: clusters=6 mean log ratio=-0.448 (ratio 0.64) one-sided p=0.1107
+H2b sign-flip vs KpLookup+bal|r500hdk+sg: clusters=6 mean log ratio=-0.437 (ratio 0.65) one-sided p=0.0782
+H2b Holm: [np.float64(0.2342), np.float64(0.2342), np.float64(0.2342)]
+S1 deployable vs KpLookup+bal|rolling+sg: storm cov DI-CP=0.932 comp=0.921 storm gm-volume ratio=0.558
+S1 deployable vs Lookup+bal|static+sg: storm cov DI-CP=0.932 comp=0.925 storm gm-volume ratio=0.525
+S1 deployable vs KpLookup+bal|r500hdk+sg: storm cov DI-CP=0.932 comp=0.934 storm gm-volume ratio=0.454
+S2: run evaluation/false_alerts.py with results/v8_qc (density per spacecraft altitude)
+S3 band 450-550: n=190 KpLookup/rolling+sg=1.243 Lookup/static+sg=1.091 KpLookup/r500hdk+sg=1.243
+S3 band >550: n=4929 KpLookup/rolling+sg=0.473 Lookup/static+sg=0.479 KpLookup/r500hdk+sg=0.444
+C2 capped/v7 storm: geometric matched-miss ratio=0.999 arithmetic ratio=0.958

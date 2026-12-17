@@ -1,0 +1,44 @@
+{
+ "2025|PQ-004": {
+  "norad": 58462,
+  "km": 0.98,
+  "second_km": 5291.9,
+  "mapped": true,
+  "reason": ""
+ },
+ "2025|PQ-005": {
+  "norad": 60574,
+  "km": 0.34,
+  "second_km": 9593.1,
+  "mapped": true,
+  "reason": ""
+ },
+ "2025|PQ-008": {
+  "norad": 46266,
+  "km": 4022.01,
+  "second_km": 8430.6,
+  "mapped": false,
+  "reason": "distance"
+ },
+ "2026|PQ-004": {
+  "norad": 58462,
+  "km": 0.73,
+  "second_km": 8139.7,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|PQ-005": {
+  "norad": 60574,
+  "km": 0.44,
+  "second_km": 4753.2,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|PQ-008": {
+  "norad": 58462,
+  "km": 2641.84,
+  "second_km": 9906.4,
+  "mapped": false,
+  "reason": "distance"
+ }
+}

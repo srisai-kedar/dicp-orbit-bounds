@@ -1,0 +1,23 @@
+{
+ "2021|GO-001": {
+  "norad": 43143,
+  "km": 0.14,
+  "second_km": 5320.3,
+  "mapped": true,
+  "reason": ""
+ },
+ "2021|GO-003": {
+  "norad": 43737,
+  "km": 0.37,
+  "second_km": 2545.3,
+  "mapped": true,
+  "reason": ""
+ },
+ "2021|GO-004": {
+  "norad": 46294,
+  "km": 1.49,
+  "second_km": 3362.2,
+  "mapped": false,
+  "reason": "silver"
+ }
+}
