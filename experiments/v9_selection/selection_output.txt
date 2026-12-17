@@ -1,0 +1,10 @@
+test7 none geo=0.937 arith=1.275 storm cov=0.914
+test7 q90  geo=0.925 arith=1.008 storm cov=0.911
+test7 q95  geo=0.926 arith=1.080 storm cov=0.912
+test7 q99  geo=0.935 arith=1.264 storm cov=0.913
+test6 none geo=0.737 arith=0.797 storm cov=0.889
+test6 q90  geo=0.745 arith=0.783 storm cov=0.888
+test6 q95  geo=0.743 arith=0.786 storm cov=0.889
+test6 q99  geo=0.740 arith=0.800 storm cov=0.889
+kept: ['q90', 'q95', 'q99']
+SELECTED: q90 DICP+bal|r500hdk+sg+cap90
