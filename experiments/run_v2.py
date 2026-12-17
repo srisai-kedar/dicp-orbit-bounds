@@ -21,7 +21,7 @@ import pandas as pd
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.algorithms.v2 import DragScale, LookupScale, V2Method, winkler_axes  # noqa: E402
+from src.algorithms.v2 import CappedScale, DragScale, LookupScale, V2Method, winkler_axes  # noqa: E402
 
 PROTOCOLS = {"dev_P": (None, "2024-10-01", "2024-10-01", "2025-04-01"),
              "dev_R": ("2024-10-01", "2025-04-01", "2024-05-01", "2024-09-24")}
@@ -76,6 +76,9 @@ def method_set(kind, cfg):
         from src.algorithms.v2 import MSISLookupScale
         return [V2Method("MSISLookup+bal|rolling+sg", MSISLookupScale(), "h", "rolling", balance=True, storm_guard=True),
                 V2Method("MSISLookup+bal|rolling", MSISLookupScale(), "h", "rolling", balance=True)]
+    if kind == "cap":   # plan v9 candidates: DI-CP v7 with the decay-rate estimate capped at its DEV q-quantile
+        return [V2Method(f"DICP+bal|r500hdk+sg+cap{int(q*100)}", CappedScale(fx(), q), "hdk", "rolling500", balance=True, storm_guard=True)
+                for q in (0.90, 0.95, 0.99)]
     if kind == "tune":   # tuning budget for the online baselines (development only)
         return [V2Method(f"KpLookup+bal|{tr}", LookupScale(True), "h", tr, balance=True)
                 for tr in ["pid", "pid_lr001", "pid_lr003", "pid_lr03", "aci_g0005", "aci_g002"]]
@@ -174,8 +177,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis") else \
-            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

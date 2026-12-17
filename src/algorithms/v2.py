@@ -102,6 +102,26 @@ class DragScale:
         return self.norm.z(df)
 
 
+class CappedScale:
+    """Plan v9 candidate (chosen on already-seen test-7 data, experiments/v9_selection): the frozen DI-CP scale with the
+    decay-rate estimate |adot_hat| capped at its q-quantile on DEV, to curb the heavy tail of very large regions."""
+    def __init__(self, base, q):
+        self.base, self.q = base, q
+
+    def _clip(self, df):
+        d = df.copy(); a = d.adot_hat.to_numpy()
+        d["adot_hat"] = np.sign(a) * np.minimum(np.abs(a), self.cap)
+        return d
+
+    def fit(self, dev):
+        self.cap = float(np.quantile(np.abs(dev.adot_hat.to_numpy()), self.q))
+        self.base.fit(self._clip(dev))
+        return self
+
+    def z(self, df):
+        return self.base.z(self._clip(df))
+
+
 def group_keys(df, mode, decay_edges=None):
     h = np.digitize(df.tau.to_numpy(), [1.0, 3.0])
     if mode == "honly":   # plan v7 storm-guard candidate C
