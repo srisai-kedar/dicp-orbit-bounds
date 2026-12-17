@@ -48,3 +48,10 @@ endpoints:
   S1: "per mission point ratios; deployable regions; SATCAT-density false alerts"
 reporting: "every endpoint whatever the direction; amendments K1, K2, ..."
 analysis_script: "evaluation/v9_analysis.py (written before any test-8 result exists)"
+amendments:
+  - id: K1
+    date: "2026-12-17, during orbit conversion, before any test-8 result"
+    text: >
+      One PlanetiQ NRT day (2026-09-28) crashed tools/thin_noaa.py on an unparseable position field ("93-17305176.33").
+      Such a line now invalidates its arc, as the pre-specified arc sanity rule would; that day was reconverted. No other
+      day is affected.

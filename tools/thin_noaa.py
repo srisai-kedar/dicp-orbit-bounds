@@ -30,12 +30,15 @@ def main(path, prefix, day, out):
                 if line.startswith("*  "):
                     p = line.split(); t = mjd(int(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5]), float(p[6]))
                 elif line.startswith("P") and t is not None:
-                    xyz = [float(line[4:18]), float(line[18:32]), float(line[32:46])]   # amendment J1: SP3 fixed-width fields (a few lines had merged fields)
+                    try:
+                        xyz = [float(line[4:18]), float(line[18:32]), float(line[32:46])]   # amendment J1: SP3 fixed-width fields
+                    except ValueError:   # amendment K1: an unparseable position line invalidates its arc (arc sanity rule)
+                        arc = None; break
                     if abs(xyz[0]) < 1e5:
                         arc[round(t * 86400)] = xyz   # exact epoch (bug fix: no rounding to the minute)
             # plan v9 arc sanity rule (pre-specified): keep an arc only if every epoch is 150-1500 km above a 6378.137 km
             # sphere and every step of <= 120 s implies a speed of 6.5-8.5 km/s; otherwise drop the whole arc
-            if arc:
+            if arc:   # None when an unparseable line invalidated the arc (K1)
                 kk = np.array(sorted(arc)); X = np.array([arc[x] for x in kk]); r = np.linalg.norm(X, axis=1) - 6378.137
                 dts = np.diff(kk); v = np.linalg.norm(np.diff(X, axis=0), axis=1) / np.maximum(dts, 1)
                 ok = (r.min() > 150) and (r.max() < 1500) and np.all((dts > 120) | ((v > 6.5) & (v < 8.5)))
