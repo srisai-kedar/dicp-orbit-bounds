@@ -97,13 +97,12 @@ H.~Peng and X.~Bai, ``Improving orbit prediction accuracy through supervised
 
 \bibitem{valladoseago2009}
 D.~A. Vallado and J.~H. Seago, ``Covariance realism,'' in \emph{Proc. AAS/AIAA
-  Astrodynamics Specialist Conf.}, 2009, aAS 09-304.
+  Astrodynamics Specialist Conf.}, 2009, {AAS} 09-304.
 
 \bibitem{poore2016}
 A.~B. Poore, J.~M. Aristoff, J.~T. Horwood \emph{et~al.}, ``Covariance and
-  uncertainty realism in space surveillance and tracking,'' Working Group on
-  Covariance Realism, Air Force Space Command Astrodynamics Innovation
-  Committee, Tech. Rep., 2016, dTIC AD1020892.
+  uncertainty realism in space surveillance and tracking,'' AFSPC Astrodynamics
+  Innovation Committee, Tech. Rep., 2016, {DTIC} AD1020892.
 
 \bibitem{lei2018}
 J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman,
@@ -149,8 +148,7 @@ Z.~Guo, Q.~Shi, X.~Xu, S.~Shan, L.~Qin, L.~Ge, R.~Zhang, Y.~Dai, H.~Zhu, and
   arXiv:2506.13034, 2025.
 
 \bibitem{spacetrackmirror}
-J.~Simon, ``Space-track tle history (hugging face dataset
-  juliensimon/space-track-tle-history, cc-by-4.0),''
+J.~Simon, ``Space-track {TLE} history, {Hugging Face} dataset, {CC-BY-4.0},''
   \url{https://huggingface.co/datasets/juliensimon/space-track-tle-history},
   2026.
 
