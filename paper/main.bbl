@@ -73,29 +73,31 @@ I.~Gibbs and E.~J. Cand{\`e}s, ``Adaptive conformal inference under
   distribution shift,'' in \emph{Proc. NeurIPS}, 2021.
 
 \bibitem{zaffran2022}
-M.~Zaffran, O.~F{\'e}ron, Y.~Goude, J.~Josse, and A.~Dieuleveut, ``Adaptive
-  conformal predictions for time series,'' in \emph{Proc. ICML}, 2022.
+M.~Zaffran \emph{et~al.}, ``Adaptive conformal predictions for time series,''
+  in \emph{Proc. ICML}, 2022.
 
 \bibitem{angelopoulos2023}
 A.~N. Angelopoulos, E.~J. Cand{\`e}s, and R.~J. Tibshirani, ``Conformal {PID}
   control for time series prediction,'' in \emph{Proc. NeurIPS}, 2023.
 
-\bibitem{levit2011}
-C.~Levit and W.~Marshall, ``Improved orbit predictions using two-line
-  elements,'' \emph{Adv. Space Res.}, vol.~47, no.~7, pp. 1107--1115, 2011.
+\bibitem{lacasta2024}
+M.~I. {Hallgarten La Casta} and D.~Amato, ``Debiasing of two-line element sets
+  for batch least squares pseudo-orbit determination in {MEO} and {GEO},''
+  \emph{arXiv:2412.15793}, 2024.
 
 \bibitem{peng2018}
 H.~Peng and X.~Bai, ``Improving orbit prediction accuracy through supervised
   machine learning,'' \emph{Adv. Space Res.}, 2018, arXiv:1801.04856.
 
-\bibitem{valladoseago2009}
-D.~A. Vallado and J.~H. Seago, ``Covariance realism,'' in \emph{Proc. AAS/AIAA
-  Astrodynamics Specialist Conf.}, 2009, {AAS} 09-304.
-
 \bibitem{poore2016}
 A.~B. Poore \emph{et~al.}, ``Covariance and uncertainty realism in space
   surveillance and tracking,'' AFSPC Astrodynamics Innovation Committee, Tech.
   Rep., 2016, {DTIC} AD1020892.
+
+\bibitem{cano2023}
+A.~Cano \emph{et~al.}, ``Covariance determination for improving uncertainty
+  realism in orbit determination and propagation,'' \emph{Adv. Space Res.},
+  vol.~72, no.~7, pp. 2759--2777, 2023.
 
 \bibitem{lei2018}
 J.~Lei \emph{et~al.}, ``Distribution-free predictive inference for
@@ -107,22 +109,22 @@ Y.~Romano, E.~Patterson, and E.~J. Cand{\`e}s, ``Conformalized quantile
   regression,'' in \emph{Proc. NeurIPS}, 2019.
 
 \bibitem{barber2023}
-R.~F. Barber, E.~J. Cand{\`e}s, A.~Ramdas, and R.~J. Tibshirani, ``Conformal
-  prediction beyond exchangeability,'' \emph{Ann. Statist.}, vol.~51, no.~2,
-  pp. 816--845, 2023.
+R.~F. Barber \emph{et~al.}, ``Conformal prediction beyond exchangeability,''
+  \emph{Ann. Statist.}, vol.~51, no.~2, pp. 816--845, 2023.
 
 \bibitem{weisman2026}
 O.~Weisman, N.~Shlezinger, and B.~Laufer-Goldshtein, ``Conformalized {Kalman}
   filters for state estimation with trustworthy confidence regions,''
   arXiv:2609.27506, 2026.
 
-\bibitem{vallado2014}
-D.~A. Vallado and D.~Finkleman, ``A critical assessment of satellite drag and
-  atmospheric density modeling,'' \emph{Acta Astronautica}, 2014.
-
 \bibitem{emmert2015}
 J.~T. Emmert, ``Thermospheric mass density: A review,'' \emph{Adv. Space Res.},
   vol.~56, no.~5, pp. 773--824, 2015.
+
+\bibitem{bruinsma2021}
+S.~Bruinsma \emph{et~al.}, ``Thermosphere modeling capabilities assessment:
+  Geomagnetic storms,'' \emph{J. Space Weather Space Clim.}, vol.~11, p.~12,
+  2021.
 
 \bibitem{emmert2021msis}
 J.~T. Emmert \emph{et~al.}, ``{NRLMSIS} 2.0: A whole-atmosphere empirical model
@@ -146,9 +148,9 @@ D.~A. Vallado, \emph{Fundamentals of Astrodynamics and Applications},
   accessed Dec. 2026.
 
 \bibitem{suesser2022}
-B.~Suesser-Rechberger, S.~Krauss, S.~Strasser, and T.~Mayer-G{\"u}rr,
-  ``Improved precise kinematic {LEO} orbits based on the raw observation
-  approach,'' \emph{Adv. Space Res.}, vol.~69, no.~10, pp. 3559--3570, 2022.
+B.~Suesser-Rechberger \emph{et~al.}, ``Improved precise kinematic {LEO} orbits
+  based on the raw observation approach,'' \emph{Adv. Space Res.}, vol.~69,
+  no.~10, pp. 3559--3570, 2022.
 
 \bibitem{cdaac}
 {UCAR COSMIC Program}, ``{COSMIC} data analysis and archive center ({CDAAC})
