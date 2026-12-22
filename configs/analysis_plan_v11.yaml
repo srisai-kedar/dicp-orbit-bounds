@@ -1,0 +1,28 @@
+# Plan v11: pre-registered test 10. Written and pushed 2026-12-22 before any orbit or TLE of the spacecraft-years below
+# was downloaded or read (only file-existence checks on the CDAAC server were made).
+# Basis (post hoc, seen data, results/rev/rev_report.txt): on tests 1-9 a FIXED storm inflation factor learned once on
+# the calibration window ("+sgF") matched the rolling storm guard ("+sg") pooled (storm coverage 0.899 vs 0.895, total
+# volume 0.98x) and beat it in 2024 (0.886 vs 0.874, total volume 0.70x). Test 10 checks this on untouched data.
+plan: v11
+date_locked: 2026-12-22
+test: 10
+spacecraft_years:   # none used by any earlier test or by development
+  TerraSAR-X (31698): [2017, 2019, 2023, 2025]     # CDAAC tsx/postProc
+  TanDEM-X (36605): [2017, 2019, 2023, 2025]       # CDAAC tdx/postProc
+  MetOp-B (38771): [2025]                          # CDAAC metopb/postProc
+  MetOp-C (43689): [2019, 2021, 2023, 2025]        # CDAAC metopc/postProc (mission never used before)
+  COSMIC-2 FORMOSAT 7-1..6: [2026]                 # CDAAC cosmic2/nrt, mapped by the plan-v9 rule
+split: per year, plans v3-v9 default (DEV Jan-Mar, CAL Apr-May, TEST Jun 1-Dec 24); run_v2.py --hist-year Y --protocol dev_P --time-only
+data rules: plan-v9 arc sanity rule and K1; truth QC D1; maneuver rule as before; a spacecraft-year enters with >= 300 test
+  forecasts; TLEs from the public mirror (tle_YYYY.parquet, previous December included), extracted by hist/extract_v10y.py.
+methods:
+  primary pair:   new = "KpLookup+bal|rolling+sgF"  vs  reference = "KpLookup+bal|rolling+sg"
+  secondary pair: new = "DecLookup+bal|rolling+sgF" vs  reference = "DecLookup+bal|rolling+sg"
+  also run (descriptive): KpLookup+bal|rolling, DecLookup+bal|rolling, Lookup+bal|static+sg, KpLookup+bal|aci, DICP+bal|r500hdk+sg
+endpoints (deployable alpha = 0.10 boxes; clusters = spacecraft x year; bootstrap 2000 draws, seed 2027):
+  H1: new storm-window (Kp_win >= 5) coverage >= 0.88 and overall coverage >= 0.88.
+  H2: new storm coverage >= reference storm coverage - 0.005.
+  H3: total geometric-mean volume ratio new / reference: 95% upper bound < 1, and one-sided cluster sign-flip p < 0.05
+      (10^4 flips, seed 2027) after Holm over the two pairs.
+  claim: "the fixed inflation is confirmed" only if H1, H2 and H3 hold for the primary pair. Every outcome is reported.
+  secondary: storm-volume ratio, Kp_win >= 7 coverage, quiet volume ratio, per-mission results, the same without D1.

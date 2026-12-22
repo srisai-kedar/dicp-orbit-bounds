@@ -1,0 +1,26 @@
+
+== pooled tests 1-9: n=1622277 storm=200308   (volume = geometric mean relative to guarded Kp-lookup)
+  KpLookup+bal|rolling         cov 0.897  storm 0.867  kp7 0.787  quiet 0.901  vol all x0.701  storm x0.753  quiet x0.694
+  KpLookup+bal|rolling+sg      cov 0.924  storm 0.895  kp7 0.821  quiet 0.928  vol all x1.000  storm x1.000  quiet x1.000
+  DecLookup+bal|rolling+sg     cov 0.924  storm 0.896  kp7 0.813  quiet 0.928  vol all x0.885  storm x0.902  quiet x0.883
+  Lookup+bal|static+sg         cov 0.926  storm 0.902  kp7 0.823  quiet 0.929  vol all x0.971  storm x1.007  quiet x0.966
+  KpLookup+bal|aci             cov 0.895  storm 0.867  kp7 0.799  quiet 0.899  vol all x0.756  storm x0.890  quiet x0.739
+  KpLookup+bal|agaci           cov 0.896  storm 0.870  kp7 0.794  quiet 0.900  vol all x0.720  storm x0.800  quiet x0.710
+  KpLookup+bal|pid             cov 0.898  storm 0.871  kp7 0.797  quiet 0.902  vol all x0.740  storm x0.841  quiet x0.727
+  KpLookup+bal|rolling+sgF     cov 0.924  storm 0.899  kp7 0.833  quiet 0.928  vol all x0.982  storm x1.048  quiet x0.973
+  DecLookup+bal|rolling+sgF    cov 0.924  storm 0.898  kp7 0.824  quiet 0.927  vol all x0.887  storm x0.954  quiet x0.878
+  MLVar+bal|rolling            cov 0.896  storm 0.872  kp7 0.792  quiet 0.899  vol all x0.659  storm x0.826  quiet x0.639
+  MLVar+bal|rolling+sg         cov 0.921  storm 0.897  kp7 0.827  quiet 0.924  vol all x0.922  storm x1.115  quiet x0.898
+
+== test 9 (2024): n=102364 storm=16831   (volume = geometric mean relative to guarded Kp-lookup)
+  KpLookup+bal|rolling         cov 0.897  storm 0.823  kp7 0.738  quiet 0.912  vol all x0.324  storm x0.489  quiet x0.298
+  KpLookup+bal|rolling+sg      cov 0.950  storm 0.874  kp7 0.789  quiet 0.965  vol all x1.000  storm x1.000  quiet x1.000
+  DecLookup+bal|rolling+sg     cov 0.950  storm 0.875  kp7 0.787  quiet 0.965  vol all x0.978  storm x0.957  quiet x0.982
+  Lookup+bal|static+sg         cov 0.951  storm 0.880  kp7 0.802  quiet 0.966  vol all x0.979  storm x0.997  quiet x0.975
+  KpLookup+bal|aci             cov 0.891  storm 0.834  kp7 0.744  quiet 0.902  vol all x0.370  storm x0.800  quiet x0.317
+  KpLookup+bal|agaci           cov 0.897  storm 0.832  kp7 0.741  quiet 0.910  vol all x0.369  storm x0.589  quiet x0.336
+  KpLookup+bal|pid             cov 0.898  storm 0.828  kp7 0.743  quiet 0.912  vol all x0.361  storm x0.570  quiet x0.329
+  KpLookup+bal|rolling+sgF     cov 0.948  storm 0.886  kp7 0.810  quiet 0.960  vol all x0.695  storm x1.013  quiet x0.645
+  DecLookup+bal|rolling+sgF    cov 0.949  storm 0.888  kp7 0.812  quiet 0.962  vol all x0.716  storm x1.033  quiet x0.666
+  MLVar+bal|rolling            cov 0.899  storm 0.832  kp7 0.731  quiet 0.912  vol all x0.331  storm x0.550  quiet x0.300
+  MLVar+bal|rolling+sg         cov 0.948  storm 0.877  kp7 0.789  quiet 0.962  vol all x0.945  storm x1.201  quiet x0.902

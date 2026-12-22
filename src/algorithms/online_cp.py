@@ -212,9 +212,9 @@ def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, 
         if len(s) > tracker.window:
             s = np.random.default_rng(0).choice(s, tracker.window, replace=False)
         tracker.seed(g, s)
-    if mode == "mult":   # 2026-12-22 candidate (development on seen data): guard on the ratio score/q0 instead of the score
+    if mode in ("mult", "fixed"):   # 2026-12-22: ratio guard; "fixed" = inflation factor from calibration storms only, never updated
         return _run_online_sg_mult(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm,
-                                   cal_storm, test_ckeys, cal_ckeys, min_storm, window_storm, trig)
+                                   cal_storm, test_ckeys, cal_ckeys, min_storm, window_storm, trig, fixed=(mode == "fixed"))
     sbuf, sall = {}, deque(maxlen=window_storm)
     if extra is not None:   # earlier (DEV) storm scores first, so CAL and test scores are the most recent
         for s_, c_ in zip(*extra):
@@ -247,7 +247,7 @@ def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, 
 
 
 def _run_online_sg_mult(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm, cal_storm,
-                        test_ckeys, cal_ckeys, min_storm, window_storm, trig):
+                        test_ckeys, cal_ckeys, min_storm, window_storm, trig, fixed=False):
     """Multiplicative storm guard (candidate, 2026-12-22): keeps past storm-window ratios m = score / q0, where q0 is the
     base threshold in force when that forecast was issued, per coarse group, and issues q = q0 * max(1, CQ(m)).
     If m of a new storm window is exchangeable with the buffer, storm coverage >= 1 - alpha. trig (optional bool array):
@@ -272,7 +272,7 @@ def _run_online_sg_mult(tracker, test_scores, test_keys, t_pred, t_label, cal_sc
         while i_l < n and t_label[order_lab[i_l]] <= tp:
             j = order_lab[i_l]
             tracker.observe(test_keys[j], test_scores[j], q_out[j])
-            if test_storm[j]:
+            if test_storm[j] and not fixed:
                 m_ = float(test_scores[j]) / max(q0_out[j], 1e-12)
                 sbuf.setdefault(test_ckeys[j], deque(maxlen=window_storm)).append(m_); sall.append(m_)
             i_l += 1
