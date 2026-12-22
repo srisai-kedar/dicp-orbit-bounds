@@ -4,8 +4,8 @@ set -e
 cd /home/claude/dicp
 export INTERP_LOCAL_GAP=1
 R=/home/claude/raw_v10; G=/home/claude/gold_v10; rm -rf $G; mkdir -p $G data/processed_v10
-python3 -I tools/gp_to_elements.py /home/claude/v10_tle data/raw/elements_v10.csv.gz
-sha256sum /home/claude/v10_tle/gp_history_*.json data/raw/elements_v10.csv.gz > confirmatory/v10_inputs_sha256.txt
+# amendment L1: elements from the public mirror (hist/extract_v10y.py on tle_2023/2024/2025.parquet), 2023-12-01..2025-01-10
+sha256sum data/raw/elements_v10.csv.gz > confirmatory/v10_inputs_sha256.txt
 python3 -I tools/map_noaa.py data/raw/elements_v10.csv.gz data/raw/satcat.csv $R/spire $G "^LEMUR-2" 2024 SP- confirmatory/v10_map_spire.json
 python3 -I tools/map_noaa.py data/raw/elements_v10.csv.gz data/raw/satcat.csv $R/cosmic2 $G "^FORMOSAT 7-[1-6]$" 2024 C2- confirmatory/v10_map_cosmic2.json
 # single-spacecraft missions: NORAD ids fixed in plan v10
