@@ -57,3 +57,11 @@ addendum_M1:   # 2026-12-22, written after the orbit download for 2024 had start
   S3: "in test 9, per spacecraft with >= 300 storm forecasts, Spearman correlation between sd(log|adot_hat|) over the
     test forecasts with tau < 1.5 d and log(P1 / KpLookup+bal|rolling+sg storm geometric volume) is negative
     (one-sided p < 0.05, permutation, 10^4 draws, seed 2027). Secondary; reported whatever the outcome."
+amendment_L1:  # 2026-12-22, before any 2024 TLE was downloaded or read. Data source only; methods, comparators, endpoints
+               # and split unchanged.
+  change: "TLE source: the public Space-Track mirror used by tests 2-8 (Hugging Face juliensimon/space-track-tle-history,
+    data/tle_2024.parquet, 979,014,651 bytes, plus the already-held tle_2023 and tle_2025 files for 2023-12-01..2025-01-10),
+    restricted to the NORAD ids in confirmatory/v10_norad_ids.csv, instead of a Space-Track gp_history query (the user has
+    no Space-Track account)."
+  correction: "plan v10's header says the mirror has no 2024 file. On 2026-12-22 the mirror lists data/tle_2024.parquet;
+    our local copy (downloaded for tests 2-8) lacked it, which is why 2024 was skipped in tests 5-7."
