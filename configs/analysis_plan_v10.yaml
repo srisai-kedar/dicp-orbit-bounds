@@ -48,3 +48,12 @@ claims:
   "P1 is confirmed" only if H1 and H2 both hold for P1; same for P2. Both, one or neither may be confirmed; every
   outcome is reported. No further amendment may change methods, comparators, endpoints or the split after data are read;
   any data-handling amendment is logged as L1, L2, ... with its timing.
+addendum_M1:   # 2026-12-22, written after the orbit download for 2024 had started but before any 2024 TLE existed in this
+               # workspace (the TLEs must be fetched from Space-Track by the user), so no test-9 forecast or score could
+               # have been computed. Adds one secondary hypothesis; changes nothing above.
+  basis: "exploratory meta-regression of the unified re-analysis (tests 1-8, seen data): across 15 missions the guarded
+    decay-rate lookup's storm volume ratio vs guarded Kp-lookup falls as the spread of the log decay-rate estimate rises
+    (Spearman -0.72, p = 0.003; /home/claude/metareg.py, committed as evaluation/metareg.py)"
+  S3: "in test 9, per spacecraft with >= 300 storm forecasts, Spearman correlation between sd(log|adot_hat|) over the
+    test forecasts with tau < 1.5 d and log(P1 / KpLookup+bal|rolling+sg storm geometric volume) is negative
+    (one-sided p < 0.05, permutation, 10^4 draws, seed 2027). Secondary; reported whatever the outcome."
