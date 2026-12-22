@@ -1,0 +1,3 @@
+310b85cebfa3d24f652a375b82bb7bdd51041abc3fa6d102a3ac41d76bcc191e  data/raw/elements_v11.csv.gz
+83dd44f03562093d71b4cce9f48ae8840dce956403d4d511bdeff67275dc36cc  data/processed_v11/gold_v11.csv.gz
+3297d60565b23544aba60b5101846475ca759e62569994d9b97762e603056aa5  data/processed_v11/gold_v11_qc.csv.gz

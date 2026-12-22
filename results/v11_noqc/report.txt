@@ -1,0 +1,22 @@
+test 10: 54022 forecasts, 7981 storm, 12 spacecraft-years, {'COSMIC-2': 26055, 'MetOp-B': 10479, 'TerraSAR-X': 9123, 'TanDEM-X': 8365}
+
+== coverage overall / storm / Kp>=7 / quiet
+  KpLookup+bal|rolling+sgF     0.912 / 0.878 / 0.903 / 0.917
+  KpLookup+bal|rolling+sg      0.918 / 0.888 / 0.903 / 0.923
+  DecLookup+bal|rolling+sgF    0.917 / 0.897 / 0.910 / 0.920
+  DecLookup+bal|rolling+sg     0.922 / 0.902 / 0.911 / 0.925
+  KpLookup+bal|rolling         0.895 / 0.863 / 0.897 / 0.901
+  DecLookup+bal|rolling        0.898 / 0.881 / 0.903 / 0.900
+  Lookup+bal|static+sg         0.917 / 0.894 / 0.921 / 0.921
+  KpLookup+bal|aci             0.897 / 0.866 / 0.872 / 0.902
+  DICP+bal|r500hdk+sg          0.927 / 0.894 / 0.903 / 0.933
+
+== H1-H3 (H3: total geometric volume new/reference, spacecraft-year clusters)
+  KpLookup+bal|rolling+sgF vs KpLookup+bal|rolling+sg: H1 fail (storm 0.878); H2 fail (ref storm 0.888); H3 ratio 0.878 [0.745, 1.027] p=0.1789 Holm 0.3578 fail; storm vol x0.727, quiet x0.907  -> NOT CONFIRMED
+  DecLookup+bal|rolling+sgF vs DecLookup+bal|rolling+sg: H1 pass (storm 0.897); H2 fail (ref storm 0.902); H3 ratio 0.868 [0.727, 1.027] p=0.2238 Holm 0.3578 fail; storm vol x0.758, quiet x0.889  -> NOT CONFIRMED
+
+== per mission: storm coverage new/ref and total volume ratio (primary pair)
+  COSMIC-2    n  26055 storm  3209  cov 0.871/0.876  vol x0.915
+  MetOp-B     n  10479 storm  1902  cov 0.853/0.886  vol x0.572
+  TanDEM-X    n   8365 storm  1393  cov 0.894/0.897  vol x1.054
+  TerraSAR-X  n   9123 storm  1477  cov 0.909/0.909  vol x1.081

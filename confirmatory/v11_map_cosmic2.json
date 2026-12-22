@@ -1,0 +1,37 @@
+{
+ "2026|C2-001": {
+  "norad": 44349,
+  "km": 0.34,
+  "second_km": 7119.4,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|C2-002": {
+  "norad": 44351,
+  "km": 0.33,
+  "second_km": 8024.6,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|C2-004": {
+  "norad": 44350,
+  "km": 0.34,
+  "second_km": 7119.7,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|C2-005": {
+  "norad": 44358,
+  "km": 0.25,
+  "second_km": 4111.7,
+  "mapped": true,
+  "reason": ""
+ },
+ "2026|C2-006": {
+  "norad": 44353,
+  "km": 1.01,
+  "second_km": 5215.3,
+  "mapped": true,
+  "reason": ""
+ }
+}
