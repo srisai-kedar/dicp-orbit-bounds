@@ -9,7 +9,7 @@ Outputs: summary.csv (per seed x alpha x method), per_unit.csv (per object x see
 """
 from __future__ import annotations
 
-import argparse
+import argparse, os
 import copy
 import json
 import sys
@@ -228,9 +228,11 @@ def main():
                                   "lv_storm": np.where(storm, r["log_volume"], np.nan)})
                 u = u.groupby("u").mean().reset_index(); u["seed"], u["alpha"], u["method"] = seed, alpha, m.name
                 U.append(u)
-                if samp is not None and alpha == 0.10:
+                if samp is not None and alpha == float(os.environ.get("DUMP_ALPHA", "0.10")):   # 2026-12-23: DUMP_ALPHA picks the dumped alpha (default unchanged)
                     samp[f"wS|{m.name}"] = w[:, 1].astype("float32"); samp[f"c|{m.name}"] = cov
                     samp[f"lv|{m.name}"] = r["log_volume"].astype("float32")
+                    if os.environ.get("DUMP_HALF"):   # 2026-12-23: optional half-widths of all three axes (screening study)
+                        for k_, ax_ in enumerate("RSW"): samp[f"h{ax_}|{m.name}"] = r["half"][:, k_].astype("float32")
                     # multiplier the box needs to just cover this sample (for matched-miss-rate comparisons)
                     ee = np.abs(test[["e_R", "e_S", "e_W"]].to_numpy())
                     samp[f"m|{m.name}"] = (r["mult"] if "mult" in r else (ee / r["half"]).max(1)).astype("float32")

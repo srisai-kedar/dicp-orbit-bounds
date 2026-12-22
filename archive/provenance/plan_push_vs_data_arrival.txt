@@ -1,0 +1,12 @@
+plan | first GitHub push (IST, from GitHub activity log) | first input files on the analysis machine (file modification times, IST)
+v2 (test 1) | 2026-12-07 21:20:47 | orbits gold_conf 2026-12-07 19:18:28; elements conf_elements 21:34:45
+v3 (tests 2) | 2026-12-08 14:11:12 | orbits gold_hist 14:11:14; elements_hist 14:12:19
+v4 (test 3) | 2026-12-08 20:50:26 | orbits gold_v4 20:50:29; elements_v4 20:51:10
+v5 (test 4) | 2026-12-08 23:08:21 | orbits gold_v5 23:08:23; elements_v5 23:11:35
+v6 (test 5) | 2026-12-09 00:53:30 | elements_c2 00:58:01; orbits gold_c2n 01:41:20
+v7 (test 6) | 2026-12-10 11:53:17 | orbits gold_v7 11:53:37; elements_v7 11:59:27
+v8 (test 7) | 2026-12-10 21:07:02 | orbits spire_raw 21:07:14; elements_v8 21:09:25
+v9 (test 8) | 2026-12-17 22:06:31 | orbits raw_v9 22:06:46; elements_v9 22:07:42
+v10 (test 9) | 2026-12-22 12:36:14 | orbit download script raw_v10 12:36:58; elements_v10 14:40:44
+v11 (test 10) | 2026-12-22 18:53:20 | orbits raw_v11 18:53:35; elements_v11 19:06:53
+File modification times are the analysis machine's own records and are not independent evidence.

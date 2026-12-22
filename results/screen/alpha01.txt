@@ -1,0 +1,64 @@
+storms (Kp>=5 runs, merged within 24 h) 2024-04..12: 27
+  2024-04-16 18:00 .. 04-17 00:00  max Kp 5.30
+  2024-04-19 12:00 .. 04-19 21:00  max Kp 7.00
+  2024-04-26 15:00 .. 04-26 18:00  max Kp 5.00
+  2024-05-02 12:00 .. 05-02 21:00  max Kp 6.70
+  2024-05-06 00:00 .. 05-06 03:00  max Kp 5.30
+  2024-05-10 15:00 .. 05-13 06:00  max Kp 9.00
+  2024-05-16 06:00 .. 05-16 12:00  max Kp 6.00
+  2024-05-17 15:00 .. 05-18 00:00  max Kp 6.00
+  2024-06-07 12:00 .. 06-07 18:00  max Kp 6.30
+  2024-06-28 09:00 .. 06-28 21:00  max Kp 7.70
+  2024-07-26 03:00 .. 07-26 06:00  max Kp 5.00
+  2024-07-30 03:00 .. 07-30 06:00  max Kp 5.30
+  2024-08-01 00:00 .. 08-01 03:00  max Kp 5.30
+  2024-08-04 12:00 .. 08-04 18:00  max Kp 7.00
+  2024-08-11 12:00 .. 08-13 00:00  max Kp 8.00
+  2024-08-17 15:00 .. 08-18 00:00  max Kp 6.30
+  2024-08-28 00:00 .. 08-28 09:00  max Kp 5.70
+  2024-09-12 06:00 .. 09-14 00:00  max Kp 7.00
+  2024-09-17 00:00 .. 09-17 15:00  max Kp 7.30
+  2024-10-07 00:00 .. 10-08 09:00  max Kp 7.00
+  2024-10-10 15:00 .. 10-11 15:00  max Kp 8.70
+  2024-10-19 00:00 .. 10-19 03:00  max Kp 5.00
+  2024-11-09 12:00 .. 11-09 15:00  max Kp 5.00
+  2024-11-10 18:00 .. 11-10 21:00  max Kp 5.70
+  2024-12-17 03:00 .. 12-17 09:00  max Kp 5.30
+  2025-01-01 03:00 .. 01-01 21:00  max Kp 8.00
+  2025-01-04 06:00 .. 01-04 21:00  max Kp 5.30
+
+99% boxes, test 9 (2024-05-01..12-24): 102364 forecasts, 16831 storm-window, 24 spacecraft
+  overall coverage / storm / Kp_win>=7:
+    KpLookup+bal|rolling         0.9862  0.9667  0.9375
+    DecLookup+bal|rolling        0.9866  0.9676  0.9391
+    KpLookup+bal|rolling+sg      0.9942  0.9813  0.9649
+    DecLookup+bal|rolling+sg     0.9941  0.9813  0.9640
+    KpLookup+bal|rolling+sgF     0.9963  0.9916  0.9816
+    DecLookup+bal|rolling+sgF    0.9962  0.9914  0.9817
+  storm-window volume, guarded / unguarded (geometric mean):
+    KpLookup+bal|rolling+sg      storm x3.78  quiet x6.88
+    KpLookup+bal|rolling+sgF     storm x9.91  quiet x7.97
+    DecLookup+bal|rolling+sg     storm x3.81  quiet x6.65
+    DecLookup+bal|rolling+sgF    storm x10.59  quiet x7.51
+  tau < 12 h: storm n = 3174, separate storms 22, spacecraft 24, forecasts needed for a finite 99% quantile 99
+    KpLookup+bal|rolling         storm coverage 0.9521
+    DecLookup+bal|rolling        storm coverage 0.9502
+    KpLookup+bal|rolling+sg      storm coverage 0.9783
+    DecLookup+bal|rolling+sg     storm coverage 0.9773
+    KpLookup+bal|rolling+sgF     storm coverage 0.9890
+    DecLookup+bal|rolling+sgF    storm coverage 0.9890
+  12 h - 2 d: storm n = 4872, separate storms 22, spacecraft 24, forecasts needed for a finite 99% quantile 99
+    KpLookup+bal|rolling         storm coverage 0.9563
+    DecLookup+bal|rolling        storm coverage 0.9577
+    KpLookup+bal|rolling+sg      storm coverage 0.9778
+    DecLookup+bal|rolling+sg     storm coverage 0.9780
+    KpLookup+bal|rolling+sgF     storm coverage 0.9883
+    DecLookup+bal|rolling+sgF    storm coverage 0.9875
+  > 2 d: storm n = 8785, separate storms 22, spacecraft 24, forecasts needed for a finite 99% quantile 99
+    KpLookup+bal|rolling         storm coverage 0.9778
+    DecLookup+bal|rolling        storm coverage 0.9794
+    KpLookup+bal|rolling+sg      storm coverage 0.9844
+    DecLookup+bal|rolling+sg     storm coverage 0.9845
+    KpLookup+bal|rolling+sgF     storm coverage 0.9944
+    DecLookup+bal|rolling+sgF    storm coverage 0.9945
+  all storm-window forecasts touch 22 storms; forecasts per storm: 0, 0, 0, 596, 862, 1765, 709, 832, 927, 825, 693, 678, 682, 695, 1171, 629, 655, 1274, 1147, 1011, 1031, 633, 627, 628, 751, 0, 0

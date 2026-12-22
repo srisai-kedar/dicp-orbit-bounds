@@ -1,0 +1,5 @@
+KpLookup+bal|rolling     NORAD 44351     n=   56 sats= 1  unguarded 0.625  guarded 0.714
+KpLookup+bal|rolling     all spacecraft  n=  525 sats=20  unguarded 0.667  guarded 0.722
+DecLookup+bal|rolling    NORAD 44351     n=   56 sats= 1  unguarded 0.643  guarded 0.732
+DecLookup+bal|rolling    all spacecraft  n=  525 sats=20  unguarded 0.680  guarded 0.733
+all spacecraft, label times 10 May 12:00-13 May 12:00, 0.5-3 d; storm-window share 0.943

@@ -1,0 +1,10 @@
+t1         registered   301228  kept-build   302534 (+0.4%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t2/3 hist  registered   223693  kept-build   224074 (+0.2%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t3 v4      registered   293823  kept-build   295317 (+0.5%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t4         registered   782273  kept-build   786496 (+0.5%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t5         registered   192166  kept-build   194447 (+1.2%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t6         registered   221995  kept-build   223162 (+0.5%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t7         registered   461769  kept-build   463035 (+0.3%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t8         registered    79285  kept-build    79418 (+0.2%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t9         registered   176501  kept-build   180367 (+2.2%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
+t10        registered    99002  kept-build    99223 (+0.2%)  registered rows missing in kept build 0  identical errors (unique keys) 100.000%
