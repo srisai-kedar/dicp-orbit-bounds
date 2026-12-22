@@ -1,0 +1,38 @@
+
+DecLookup+bal|rolling [pooled 1-9] current guard: storm 0.896 kp7 0.813 quiet 0.928
+   sgM    storm 0.896 kp7 0.816 quiet 0.926  all-window volume x0.980  storm volume x1.003  fails rule
+   sgT4   storm 0.884 kp7 0.802 quiet 0.908  all-window volume x0.783  storm volume x0.888  fails rule
+   sgMT4  storm 0.884 kp7 0.805 quiet 0.907  all-window volume x0.780  storm volume x0.888  fails rule
+
+DecLookup+bal|rolling [test 9] current guard: storm 0.875 kp7 0.787 quiet 0.965
+   sgM    storm 0.881 kp7 0.797 quiet 0.964  all-window volume x0.992  storm volume x1.092  fails rule
+   sgT4   storm 0.854 kp7 0.766 quiet 0.928  all-window volume x0.442  storm volume x0.712  fails rule
+   sgMT4  storm 0.858 kp7 0.774 quiet 0.928  all-window volume x0.459  storm volume x0.743  fails rule
+
+KpLookup+bal|rolling [pooled 1-9] current guard: storm 0.895 kp7 0.821 quiet 0.928
+   sgM    storm 0.894 kp7 0.824 quiet 0.925  all-window volume x0.969  storm volume x0.997  fails rule
+   sgT4   storm 0.883 kp7 0.811 quiet 0.908  all-window volume x0.769  storm volume x0.886  fails rule
+   sgMT4  storm 0.883 kp7 0.814 quiet 0.907  all-window volume x0.764  storm volume x0.884  fails rule
+
+KpLookup+bal|rolling [test 9] current guard: storm 0.874 kp7 0.789 quiet 0.965
+   sgM    storm 0.880 kp7 0.796 quiet 0.963  all-window volume x0.966  storm volume x1.071  fails rule
+   sgT4   storm 0.853 kp7 0.769 quiet 0.926  all-window volume x0.441  storm volume x0.723  fails rule
+   sgMT4  storm 0.856 kp7 0.775 quiet 0.926  all-window volume x0.455  storm volume x0.748  fails rule
+
+DICP+bal|r500hdk [pooled 1-9] current guard: storm 0.913 kp7 0.859 quiet 0.934
+   sgM    storm 0.896 kp7 0.833 quiet 0.919  all-window volume x0.773  storm volume x0.805  fails rule  storm vol vs guarded Kp-lookup 0.830
+
+DICP+bal|r500hdk [test 9] current guard: storm 0.917 kp7 0.870 quiet 0.961
+   sgM    storm 0.891 kp7 0.822 quiet 0.941  all-window volume x0.441  storm volume x0.417  fails rule  storm vol vs guarded Kp-lookup 1.489
+
+KpLookup+bal|r500hdk [pooled 1-9] current guard: storm 0.908 kp7 0.844 quiet 0.934
+   sgM    storm 0.897 kp7 0.836 quiet 0.921  all-window volume x0.812  storm volume x0.899  fails rule
+
+KpLookup+bal|r500hdk [test 9] current guard: storm 0.896 kp7 0.825 quiet 0.969
+   sgM    storm 0.886 kp7 0.811 quiet 0.949  all-window volume x0.539  storm volume x0.859  fails rule
+
+Lookup+bal|static [pooled 1-9] current guard: storm 0.902 kp7 0.823 quiet 0.929
+   sgM    storm 0.901 kp7 0.823 quiet 0.929  all-window volume x0.999  storm volume x0.999  fails rule
+
+Lookup+bal|static [test 9] current guard: storm 0.880 kp7 0.802 quiet 0.966
+   sgM    storm 0.880 kp7 0.802 quiet 0.966  all-window volume x1.000  storm volume x1.000  fails rule
