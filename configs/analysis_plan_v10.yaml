@@ -1,0 +1,50 @@
+# Plan v10: pre-registered test 9 on calendar year 2024 (the year of the May 2024 "Gannon" and October 2024 storms),
+# which no earlier test used for any of the spacecraft below (2024 was skipped in tests 5-7 because the public TLE mirror
+# has no 2024 file). Written and pushed on 2026-12-22, before any 2024 TLE or 2024 orbit of these spacecraft was read.
+# Basis: the post hoc unified re-analysis of tests 1-8 (evaluation/unified.py, results/uni/report.txt, 2026-12-22),
+# which used only data already seen. It suggested that a guarded decay-rate-stratified lookup is the most consistent
+# method across missions (random-effects summary vs guarded Kp-lookup 0.93, tau 0.04), while DI-CP v7 has larger but
+# mission-dependent gains. Both are frozen here as co-primary methods; nothing else in the method code changes.
+plan: v10
+date_locked: 2026-12-22
+test: 9
+year: 2024
+split:   # chosen so that the May 2024 storm falls in the test window
+  DEV: epochs from 2024-01-01 with label time before 2024-03-01
+  CAL: epochs from 2024-03-01 with label time before 2024-05-01
+  TEST: forecast epochs 2024-05-01 .. 2024-12-24 (code: run_v2.py --hist-year 2024 --hist-bounds 03,05)
+spacecraft:
+  Spire LEMUR-2: {orbits: spire/noaa/nrt (CDAAC NRT), mapping: plan v8 rule (tools/map_spire.py, nearest SGP4 < 50 km)}
+  COSMIC-2 / FORMOSAT-7 FM1-FM6: {orbits: cosmic2/nrt (CDAAC NRT), mapping: plan v9 rule (tools/map_noaa.py), name regex "^FORMOSAT 7-[1-6]$"}
+  TerraSAR-X: {orbits: tsx/postProc, norad: 31698}
+  TanDEM-X: {orbits: tdx/postProc, norad: 36605}
+  MetOp-B: {orbits: metopb/postProc, norad: 38771}
+  PAZ: {orbits: paz/postProc, norad: 43215}
+  KOMPSAT-5: {orbits: kompsat5/postProc, norad: 39227}
+  rules: days without orbit files are skipped; the plan-v9 arc sanity rule and amendment K1 apply; truth QC D1 (100 km)
+    and the maneuver rule of earlier tests apply; a spacecraft enters only with >= 300 test forecasts.
+tles: Space-Track gp_history, EPOCH 2023-12-01 -- 2025-01-10, for the NORAD ids in confirmatory/v10_norad_ids.csv
+  (all SATCAT payloads named LEMUR-2* alive in 2024, the six FORMOSAT 7 spacecraft, and the five named above).
+methods:
+  P1 (co-primary, simplified): "DecLookup+bal|rolling+sg"   # decay-rate tertile lookup, rolling recalibration, storm guard
+  P2 (co-primary, frozen DI-CP v7): "DICP+bal|r500hdk+sg"
+  comparators (guarded): ["KpLookup+bal|rolling+sg", "Lookup+bal|static+sg", "KpLookup+bal|r500hdk+sg"]
+  secondary: ["DICP-nokp+bal|r500hdk+sg", "DecLookup+bal|r500hdk+sg"]
+  unguarded (guard evaluation only): ["DICP+bal|r500hdk", "KpLookup+bal|rolling", "Lookup+bal|static", "KpLookup+bal|r500hdk", "DecLookup+bal|rolling"]
+  alpha: 0.10; seed 0; run: experiments/run_v2.py --hist-year 2024 --hist-bounds 03,05 --protocol dev_P --time-only
+endpoints:   # all on DEPLOYABLE boxes (each method's own calibrated alpha=0.10 region; no test-set rescaling)
+  H1 (coverage, each primary): pooled coverage >= 0.88 and storm-window (Kp_win >= 5) coverage >= 0.88.
+  H2 (efficiency, primary endpoint): storm-window geometric-mean box volume ratio, primary / comparator, upper bound of
+    the 95% satellite-cluster bootstrap interval (2000 draws, seed 2027) < 1.
+    Family (Holm, one-sided cluster sign-flip p-values on per-satellite mean log-volume differences, 10^4 flips, seed 2027):
+      P1 vs KpLookup+bal|rolling+sg; P1 vs Lookup+bal|static+sg;
+      P2 vs KpLookup+bal|rolling+sg; P2 vs Lookup+bal|static+sg; P2 vs KpLookup+bal|r500hdk+sg.
+    A primary method's H2 holds if all its comparisons have upper bound < 1 and Holm-adjusted p < 0.05.
+  S1 (secondary): expected false alerts (SATCAT shell density x volume, arithmetic) ratios with intervals; worst-month
+    storm coverage; Kp_win >= 7 coverage; coverage during 2024-05-10 .. 2024-05-14 and 2024-10-10 .. 2024-10-13;
+    per-mission ratios; storm-guard cost (quiet and storm volume, guarded / unguarded); matched-miss (shape) ratios.
+  S2: the same without truth QC D1.
+claims:
+  "P1 is confirmed" only if H1 and H2 both hold for P1; same for P2. Both, one or neither may be confirmed; every
+  outcome is reported. No further amendment may change methods, comparators, endpoints or the split after data are read;
+  any data-handling amendment is logged as L1, L2, ... with its timing.

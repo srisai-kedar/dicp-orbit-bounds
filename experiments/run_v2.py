@@ -72,6 +72,10 @@ def method_set(kind, cfg):
                 V2Method("KpLookup+bal|rolling+sg", LookupScale(True), "h", "rolling", balance=True, storm_guard=True),
                 V2Method("Lookup+bal|static+sg", LookupScale(False), "h", "static", balance=True, storm_guard=True),
                 V2Method("KpLookup+bal|r500hdk+sg", LookupScale(True), "hdk", "rolling500", balance=True, storm_guard=True)]
+    if kind == "uni":   # post hoc unified re-analysis (2026-12-22): frozen DI-CP v7 and simplified variants on all datasets
+        return [V2Method("DICP-nokp+bal|r500hdk+sg", DragScale(cfg, use_kp=False), "hdk", "rolling500", balance=True, storm_guard=True),
+                V2Method("DecLookup+bal|rolling+sg", LookupScale(False, decay=True), "h", "rolling", balance=True, storm_guard=True),
+                V2Method("DecLookup+bal|r500hdk+sg", LookupScale(False, decay=True), "hdk", "rolling500", balance=True, storm_guard=True)]
     if kind == "msis":   # post hoc (2026-12-11): NRLMSIS density-stratified lookup, physics-density comparator
         from src.algorithms.v2 import MSISLookupScale
         return [V2Method("MSISLookup+bal|rolling+sg", MSISLookupScale(), "h", "rolling", balance=True, storm_guard=True),
@@ -114,6 +118,8 @@ def main():
                     "CAL), --test-data = confirmatory rows; test = t_k in [2025-04-15, last label - 7 d) (per gold satellite for gold)")
     ap.add_argument("--test-data"); ap.add_argument("--gold", action="store_true")
     ap.add_argument("--hist-year", type=int, help="plan v3: per-year DEV Jan-Mar, CAL Apr-May, TEST Jun 1-Dec 24")
+    ap.add_argument("--hist-bounds", default="04,06", help="plan v10: months MM,MM where DEV ends and CAL ends (TEST starts); "
+                    "default 04,06 = plans v3-v9; plan v10 uses 03,05 (DEV Jan-Feb, CAL Mar-Apr, TEST May 1-Dec 24)")
     ap.add_argument("--holdout-sat", help="gold --conf: fit DEV/CAL on the other satellites, test only on this one")
     ap.add_argument("--dump-samples", action="store_true", help="write per-sample scores for cluster statistics")
     a = ap.parse_args()
@@ -170,15 +176,16 @@ def main():
             test = df[df.norad.isin(test_o) & (df.t_k >= jd(t0)) & (df.t_k < jd(t1))].reset_index(drop=True)
         if a.hist_year:
             Y = a.hist_year
-            dev = df[(df.t_k >= jd(f"{Y}-01-01")) & (lab < jd(f"{Y}-04-01"))]
-            cal = df[(df.t_k >= jd(f"{Y}-04-01")) & (lab < jd(f"{Y}-06-01"))]
-            test = df[(df.t_k >= jd(f"{Y}-06-01")) & (df.t_k < jd(f"{Y}-12-24"))].reset_index(drop=True)
+            b1, b2 = a.hist_bounds.split(",")
+            dev = df[(df.t_k >= jd(f"{Y}-01-01")) & (lab < jd(f"{Y}-{b1}-01"))]
+            cal = df[(df.t_k >= jd(f"{Y}-{b1}-01")) & (lab < jd(f"{Y}-{b2}-01"))]
+            test = df[(df.t_k >= jd(f"{Y}-{b2}-01")) & (df.t_k < jd(f"{Y}-12-24"))].reset_index(drop=True)
         storm = test.kp_win.to_numpy() >= 5.0
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap") else \
-            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()
