@@ -1,0 +1,19 @@
+\begin{table*}[t]\centering
+\caption{Unified re-analysis of tests 1--8 (post hoc; one frozen method set and one evaluation rule; deployable $\alpha=0.10$ boxes, no test-set rescaling). Storm: windows with $K_p\ge5$. Volume: storm-window geometric-mean box volume relative to the guarded Kp-lookup, with 95\% satellite$\times$year cluster-bootstrap interval ($<1$ favours the method). Original verdict: the pre-registered outcome of each test as locked at the time (different method versions and rules; Table~\ref{tab:chron}).}\label{tab:uni}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrll@{}}\toprule
+ & Original & Storm & \multicolumn{3}{c}{Storm coverage (\%)} & \multicolumn{2}{c}{Storm volume / guarded Kp-lookup}\\\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Test & verdict & forecasts & Kp-lookup & Decay lookup & DI-CP & Decay lookup & DI-CP v7\\\midrule
+1: 2025--26, 12 sats & H1 \checkmark\ H2 \checkmark & 57\,150 & 91.1 & 91.1 & 92.0 & 0.93 [0.90, 0.95] & 0.93 [0.84, 1.01]\\
+2: 2003--17, 6 sats & H1 $\times$ H2 $\times$ & 19\,238 & 87.7 & 87.9 & 91.1 & 0.85 [0.76, 0.94] & 1.06 [0.79, 1.48]\\
+3: 2006--16, 6 sats & H1 \checkmark\ H2 \checkmark$^a$ & 11\,773 & 89.1 & 89.7 & 91.7 & 0.60 [0.35, 0.90] & 0.60 [0.29, 1.21]\\
+4: 2018--23, 10 sats & H1 \checkmark\ H2 $\times$ & 30\,691 & 89.4 & 89.5 & 91.2 & 0.97 [0.92, 1.03] & 1.08 [1.00, 1.17]\\
+5: 2021--25, COSMIC-2 & H1 $\times$ H2 \checkmark$^b$ & 15\,254 & 87.8 & 87.9 & 89.3 & 0.95 [0.89, 1.03] & 0.81 [0.68, 1.01]\\
+6: 2016--25, KOMPSAT-5, PAZ & H1 \checkmark\ H2 \checkmark & 12\,502 & 88.2 & 89.3 & 88.9 & 0.79 [0.58, 1.01] & 0.78 [0.53, 1.04]\\
+7: 2022--26, 59 Spire & H1 \checkmark\ H2 $\times$ & 31\,890 & 90.1 & 89.9 & 91.4 & 0.90 [0.86, 0.96] & 1.06 [0.94, 1.20]\\
+8: 2011--26, 5 sats & H1 \checkmark\ H2 \checkmark & 4\,979 & 92.4 & 93.2 & 92.9 & 1.26 [0.76, 1.70] & 0.44 [0.38, 0.64]\\
+\midrule
+Pooled, 270 clusters & -- & 183\,477 & 89.7 & 89.8 & 91.2 & 0.90 [0.86, 0.93] & 0.92 [0.85, 1.00]\\
+\bottomrule\end{tabular}\\[1pt]
+\parbox{\textwidth}{\scriptsize $^a$After amendment D1. $^b$After amendment F1. All three methods carry the storm guard (Sec.~\ref{sec:guard}).}
+\end{table*}

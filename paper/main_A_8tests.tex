@@ -1,0 +1,220 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\input{numbers.tex}
+\input{numbers_conf.tex}
+\input{numbers_robust.tex}
+\input{numbers_silver.tex}
+\input{numbers_post.tex}
+\input{numbers_hist.tex}
+\input{numbers_v7.tex}
+\input{numbers_v8.tex}
+\input{numbers_v9.tex}
+
+
+\begin{document}
+
+\title{Storm-Guarded Conformal Prediction Regions for TLE/SGP4 Forecasts: Eight Pre-Registered Tests of Drag Normalization}
+
+\author{\IEEEauthorblockN{Srisai Kedar Kondavalasa}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\ Symbiosis Institute of Technology, Hyderabad Campus\\ Symbiosis International (Deemed University), Pune, India\\ srisaikedar@gmail.com}
+\and
+\IEEEauthorblockN{Aashrita Das}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\ Symbiosis Institute of Technology, Hyderabad Campus\\ Symbiosis International (Deemed University), Pune, India\\ aashritadas1@gmail.com}
+\and
+\IEEEauthorblockN{Mallellu Sai Prashanth\textsuperscript{*}}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\ Symbiosis Institute of Technology, Hyderabad Campus\\ Symbiosis International (Deemed University), Pune, India\\ saiprashanth08@ieee.org}
+\and
+\IEEEauthorblockN{Rajanikanth Aluvalu}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\ Symbiosis Institute of Technology, Hyderabad Campus\\ Symbiosis International (Deemed University), Pune, India\\ rajanikanth.aluvalu@ieee.org}}
+
+\maketitle
+
+\begin{abstract}
+Two-line elements (TLEs) carry no covariance, and empirical error regions under-cover exactly when geomagnetic storms make drag hardest to predict. We study SGP4 prediction regions whose errors are normalized by each object's drag-induced decay rate and calibrated by Mondrian conformal prediction (DI-CP), in eight tests on precise-orbit truth, each committed before its data were read. In the first five tests storm-window coverage often fell short of 88\%, and on COSMIC-2 no method reached it. A storm guard that raises each threshold to the conformal quantile of past storm-window scores restored it in three pre-registered tests on spacecraft never used before: storm coverage 88.9\% on two radar satellites (KOMPSAT-5, PAZ), 91.4\% on 59 Spire cubesats and 92.9\% on five radio-occultation and science spacecraft. Drag normalization's volume gain is mission-dependent. With the guard, DI-CP needed 0.73--0.76$\times$ the storm screening volume of three lookup baselines on the radar satellites and 0.37--0.41$\times$ in the third test (all upper bounds below 1), but that third pass came from two PlanetiQ satellites (1.16--1.18$\times$ on the other missions); on the cubesats the pooled gain (0.90--0.95$\times$) missed the criterion and a heavy tail of large regions raised expected false alerts. The gain comes from the decay rate, not the $K_p$ term.
+\end{abstract}
+
+\begin{IEEEkeywords}
+space situational awareness, two-line elements, SGP4, conformal prediction, geomagnetic storms, pre-registration
+\end{IEEEkeywords}
+
+\section{Introduction}
+Collision screening, sensor tasking and re-entry monitoring for most LEO objects still run on TLEs propagated
+with SGP4~\cite{hoots1980,vallado2006}. TLEs ship without covariance; operators either assume a static error
+table~\cite{flohrer2008} or fit a learned error model~\cite{moody2026,ma2025,escribano2025}. During the 10--11 May 2024
+Gannon storm, forecast position errors grew to several kilometres within a day~\cite{parker2024}, and a minor storm in February 2022 raised densities enough to bring down 38 newly launched Starlink satellites~\cite{fang2022}. The error
+distribution shifts precisely when conjunction workload rises. A region calibrated on quiet days under-covers in storms, when drag is least known; one that is too wide floods operators with false alerts.
+
+Conformal prediction~\cite{vovk2022,angelopoulosbates2023} gives finite-sample coverage under exchangeability, which storms
+violate. Online variants (ACI~\cite{gibbs2021}, AgACI~\cite{zaffran2022}, conformal PID~\cite{angelopoulos2023}) track shift but need timely labels, which arrive up to 7 days late here.
+
+\textbf{Question and contributions.} We ask a narrow question: does normalizing TLE errors by a physical drag
+model produce smaller conjunction-screening volumes, at the same miss rate, than strong empirical lookup baselines? We compare boxes at a \emph{matched miss rate}: each method's box is scaled so that 10\% of storm-window truths fall outside it, so a smaller volume means fewer false alerts for the same misses. Contributions: (i) DI-CP, a drag-normalized Mondrian conformal region (Sec.~\ref{sec:method}); (ii) eight tests, each frozen and time-stamped before its data were read (\cite{prereg2026}; Sec.~\ref{sec:protocol}), on 30 payloads and 59 cubesats from 2003 to 2026, plus a silver-truth test on 581 catalogue objects including re-entered ones; (iii) a storm guard that restored storm coverage in the three tests on new spacecraft (Secs.~\ref{sec:k5}--\ref{sec:t8}); and (iv) evidence that the volume gain is mission-dependent: it held on two radar and two PlanetiQ satellites (and on COSMIC-2, where coverage failed), not on 59 cubesats, GeoOptics or C/NOFS. Every outcome is reported, positive or not.
+
+\section{Related Work}
+\textit{TLE error characterization.} Flohrer et al.~\cite{flohrer2008} tabulate RSW error standard deviations by orbit class; Levit and
+Marshall~\cite{levit2011} fit numerical orbits to TLE histories. Learned error models include
+Moody et al.~\cite{moody2026}, Ma et al.~\cite{ma2025}, supervised corrections~\cite{peng2018} and a statistically
+consistent synthetic covariance built from TLE time series~\cite{escribano2025}. None, to our knowledge, gives a finite-sample coverage statement or tests storm-time coverage on untouched data.
+
+\textit{Covariance realism.} Operators size Gaussian covariances from orbit determination until propagated errors pass $\chi^2$ tests~\cite{valladoseago2009,poore2016}; TLEs carry no covariance and conjunction-message covariances are not public for most objects, which is the gap we target.
+\textit{Conformal prediction under shift.} Split and quantile conformal methods~\cite{lei2018,romano2019} assume exchangeability;
+Barber et al.~\cite{barber2023} bound the loss of weighted conformal prediction by total-variation distances
+(their Thm.~2); their weighted-quantile method is our NexCP baseline. Weisman et al.~\cite{weisman2026} conformalize Kalman filters. We differ by reducing
+shift \emph{before} calibration through a physics normalizer; we do not claim a new guarantee.
+
+\textit{Thermospheric density uncertainty.} Empirical density models have errors of order ten percent in quiet times and larger
+during storms~\cite{vallado2014,emmert2015}, and Starlink re-entries show decay speeding up with geomagnetic activity~\cite{oliveira2025}, which motivates the fractional drag-error prior in Eq.~\eqref{eq:z}.
+
+\section{Method}\label{sec:method}
+\subsection{Setting and drag-perturbation normalizer}
+For a TLE issued at $t_k$, SGP4 forecasts the position at $t_k+\tau$, $\tau\in(0,7]$\,d. The error
+$e=(e_R,e_S,e_W)$ lies in the radial, along-track and cross-track frame of the reference state. Labels arrive at
+$t_k+\tau$. Let $\dot a=-B\rho\sqrt{\mu a}$ be the drag-induced semi-major-axis decay~\cite{vallado2022}. If the TLE's
+decay rate is off by a fraction $\epsilon$, the forecast accumulates $\delta a=\epsilon|\dot a|\tau$, a mean-motion error $\delta n=-\tfrac32(n/a)\delta a$ and an along-track error $a\!\int\!\delta n\,dt=\tfrac34 n\epsilon|\dot a|\tau^2$. With
+$\epsilon(K_p)=\epsilon_0[1+\beta\max(K_p-3,0)]$, fixed priors $\epsilon_0=0.15$, $\beta=0.30$ (not tuned), the per-axis scales are
+\begin{align}
+z_S&=s_{0S}+s_{1S}\tau+\tfrac34 n\,\epsilon(K_p)\,|\hat{\dot a}|\,\tau^2,\nonumber\\
+z_R&=s_{0R}+s_{1R}\tau+\epsilon(K_p)\,|\hat{\dot a}|\,\tau,\qquad z_W=s_{0W}+s_{1W}\tau,\label{eq:z}
+\end{align}
+where $\hat{\dot a}$ is a least-squares linear fit to the semi-major axes of the previous 3 days of TLEs (no look-ahead) and $s_0,s_1$ are floors fitted on development objects only. The $K_p$ factor is a fixed prior; ablations show it has no effect (Sec.~\ref{sec:results}), and it stays only because the method was frozen with it. The conformity score is $r=\max_c|e_c|/z_c$ and the region is the box $\pm q\,z$.
+Eq.~\eqref{eq:z} is a modeling device, not a theorem: if $e=\mathrm{diag}(z)\eta$ with $\eta$ independent of the regime then $r$ has
+the same law in every regime and split-conformal boxes are valid in each; real errors only approximate this, which is why
+we test coverage by regime rather than assume it.
+
+\subsection{Axis balancing and calibration}
+A max-score box is efficient only if the three normalized errors are comparably large; in development the along-track axis dominated and inflated the other two. \emph{Axis balancing} rescales each axis, per cell of (horizon $\times$ altitude $\times$ tertile of $|\hat{\dot a}|$) with at least 300 development samples, so that every axis has the same 90th percentile of its normalized error. \emph{Calibration} is Mondrian split-conformal over horizon ($0$--$1$, $1$--$3$, $3$--$7$\,d) $\times$ altitude ($<$450, 450--600, $>$600\,km), with fallback to horizon-only groups below 200 scores. The frozen primary uses static calibration; a rolling buffer ($W=2000$ labelled scores) is a pre-registered secondary arm. Fig.~\ref{fig:pipe} summarizes the pipeline.
+\emph{Storm guard} (DI-CP v7, tests 6--7). Forecasts issued on quiet days whose window later contains a storm are calibrated on quiet scores, because issue-time $K_p$ cannot see the storm. The guard raises each threshold, where needed, to the conformal quantile of past storm-window ($K_p\ge5$) scores of the same horizon$\times$altitude group, seeded from the calibration period and updated as labels arrive (at least 30 scores, else pooled). Storm status is used only after a label is known, so the rule is causal; it widens quiet-time boxes and leaves storm-window shapes nearly unchanged.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm and 4mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=2pt, fill=gray!8}, >={Stealth[length=2mm]}]
+\node[box] (tle) {TLE history\\(per object)};
+\node[box, right=of tle] (sgp) {SGP4\\forecast $\hat r(t_k{+}\tau)$};
+\node[box, below=of tle] (adot) {decay fit\\$\hat{\dot a}$ (past 3\,d)};
+\node[box, below=of sgp] (kp) {$K_p(t_k)$, $\epsilon(K_p)$\\(fixed prior)};
+\node[box, right=of sgp, xshift=2mm] (z) {normalizer\\$z(\tau,\hat{\dot a},K_p)$\\Eq.~\eqref{eq:z}};
+\node[box, below=of z] (buf) {axis balancing +\\Mondrian split CP\\(static), quantile $q$};
+\node[box, right=of z] (out) {box\\$\hat r\pm q\,z$\\(RSW)};
+\node[box, below=of out] (lab) {calibration\\labels};
+\draw[->] (tle)--(sgp); \draw[->] (tle)--(adot); \draw[->] (adot.east) -- ++(2mm,0) |- ([yshift=-1.5mm]sgp.south) -| ([xshift=-3.5mm]z.south); \draw[->] (kp.north east)--([yshift=-2.5mm]z.west);
+\draw[->] (sgp)--(z); \draw[->] (z)--(out); \draw[->] (buf)--(z); \draw[->] (lab)--(buf);
+\end{tikzpicture}
+\caption{DI-CP v2 pipeline (frozen primary). Floors and axis-balancing scales are fitted on development data; the quantile $q$ comes from a separate calibration period. Only TLEs issued up to $t_k$ enter the forecast-time inputs.}
+\label{fig:pipe}
+\end{figure}
+
+\section{Protocol}\label{sec:protocol}
+\subsection{Data and truth}
+\textit{Development} (all data to 31 March 2025): SpaceTrack-TimeSeries element sets~\cite{guo2025} for 447 objects and TU Graz
+orbits of the gold satellites. \textit{Confirmatory} (15 April 2025 onward): Space-Track element histories as mirrored in a public
+CC-BY-4.0 dataset~\cite{spacetrackmirror} (which keeps objects that later re-entered), rebuilt as TLEs with \texttt{sgp4init}, and
+untouched TU Graz reduced-dynamic orbits~\cite{tugraz_orbits,suesser2022} of Swarm\,A/B/C, GRACE-FO\,1/2, Sentinel-1A/1C, -2A/2B/2C and -3A/3B
+(Sentinel orbit products end between March and April 2026, the others in October 2026). \emph{Gold} truth is the precise orbit; \emph{silver} truth is the SGP4 state of
+a later TLE of the same object, which shares SGP4's modeling errors. $K_p$ and F10.7 come from CelesTrak~\cite{celestrak_sw}; a window is a
+storm window if its maximum realized $K_p\ge5$ (used only to stratify evaluation). Prediction epochs end seven days before the last label, so that every horizon is observable. As in development, forecast windows that cross a maneuver (a mean-motion jump detected from later TLEs) are removed for all methods; this look-ahead filter makes coverage optimistic for maneuvering objects.
+
+\textit{Object selection} was a script frozen before the data were opened: from the CelesTrak SATCAT, payloads, rocket bodies and debris launched before
+1 March 2025, in near-circular LEO ($14.0$--$16.4$ rev/day, $e<0.01$, altitude $<$900\,km), excluding constellation names, and
+\emph{keeping objects that re-entered during the test window} (\Nreentered{} of 600 sampled objects), sampled per altitude band. This removes the
+survivorship bias of our development set.
+
+\subsection{Pre-registration and development record}
+Each test's plan (v2--v9) was committed to a public repository before its data were read, with input checksums recorded on arrival; plan v2 is archived with a DOI~\cite{prereg2026}, and plans v2--v7, the selection records and the commit history (whose push times date each plan) in a later version of that record~\cite{plans2026}; plans v8--v9 (tests 7--8) are in the repository. Table~\ref{tab:amend} lists every deviation with its timing and its direction of effect. Most steps taken after results were seen favored DI-CP, and a first plan (v1) failed its own tests; we report this because it bears on how much to trust the method.
+
+\begin{table}[t]\centering\caption{Plans, amendments and their effect on DI-CP.}\label{tab:amend}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}\toprule
+Step & Timing & Effect on DI-CP\\\midrule
+Endpoint chosen in development & before plan v2 lock & favorable\\
+A2 method revised (plan v1) & after partial test results & favorable\\
+A3 CQR bug fix (comparator) & during test run & none for DI-CP\\
+B1 build fixes; C1 leap seconds & before results & none\\
+B2 silver methods; B3 learned comp. & after gold results & none (scope)\\
+D1 reference-orbit check (test 3) & after results & favorable\\
+H1 ``5 of 6 years'' rule (plan v5) & before data & favorable (test 4)\\
+F1 interpolator fix (test 5) & after 2021--23 results & favorable\\
+Storm guard (plan v7) & on seen data, pre-test 6 & coverage up\\
+J1, K1 SP3 parsing (tests 7, 8) & before results & none\\
+Capped arm (plan v9) & on seen data, pre-test 8 & secondary arm\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Comparators, endpoints, tests}
+Comparators: a Flohrer-style lookup of per-horizon, per-altitude RMS errors with and without a $K_p$ split, with and without axis balancing,
+under static, rolling, NexCP (exponential forgetting)~\cite{barber2023}, ACI~\cite{gibbs2021}, AgACI~\cite{zaffran2022} and
+conformal PID~\cite{angelopoulos2023} calibration; the two strongest on development data, \emph{Kp-lookup, balanced, rolling} and
+\emph{Lookup, balanced, static}, are the primary comparators. \textbf{Validity:} coverage $\ge$88\% and worst
+(horizon, altitude, regime) group $\ge$80\% at $\alpha=0.10$. \textbf{H2 (primary):} gold truth, storm windows, 3-D screening volume
+$\exp(\overline{\ln V})$ of the box rescaled so that exactly 10\% of windows are missed, DI-CP relative to each primary comparator;
+claimed if the 95\% ISO-week-cluster bootstrap interval lies below 1 for both, with Holm correction over the two one-sided
+bootstrap $p$-values. The rescaling factor is the 90th percentile of the required multiplier over the test storm windows themselves, so the metric compares shapes at equal miss rate (an oracle re-scaling), not deployable regions. With secondaries uniformly distributed in space, the ratio of \emph{arithmetic} mean volumes is the ratio of false-alert rates; the pre-registered metric uses the geometric mean, and we also report the arithmetic ratio post hoc.
+\textbf{H3:} gold truth, storm windows, along-track Winkler score~\cite{winkler1972,gneiting2007}, paired differences averaged per ISO week
+(all satellites in a week share one space-weather state, so a week is one independent unit), two-sided sign-flip test with $10^{5}$ draws~\cite{phipson2010}, Holm correction~\cite{holm1979} over all \GNfamily{} valid panel members (which include DI-CP's own ablations; a baseline-only family of \GNfamilyB{} is also reported). Only if gold storm coverage is at least 88\% may the
+word ``storm-robust'' be used.
+
+\section{Results}\label{sec:results}
+\subsection{Test 1: gold truth, 2025--26 (primary)}
+The test set has \GNtest{} forecasts of \GNsat{} satellites, \GStormN{} of them in storm windows over \GWeeks{} storm weeks. DI-CP v2 was valid: coverage \GCov\%, worst group \GWorst\%, storm windows \GStormCov\%, and \GCovFive\%/\GCovOne\% at the 95\%/99\% targets. Storm coverage is just below our bar, so \textbf{we do not call it storm-robust}.
+\textbf{H2 held}: at a matched 10\% miss rate in storm windows DI-CP needed \GVolKp$\times$ the volume of Kp-lookup-balanced-rolling (95\% CI \GVolKpLo--\GVolKpHi, Holm $p=\GVolKpP$) and \GVolLk$\times$ that of Lookup-balanced-static (\GVolLkLo--\GVolLkHi). \textbf{H3 held}: storm along-track Winkler scores were \GGainKp\% and \GGainLk\% lower (Holm $p\le\GWinLkP$), and 13.5--15.4\% lower than the online-conformal baselines, so online calibration did not close the gap. But DI-CP's worst-group coverage (86.0\%) was below every baseline's (88.8--90.8\%), so part of its smaller volume is bought with less uniform coverage.
+
+\subsection{What drives the gain}
+Pooled over test 1, the gain was confined to the five low-altitude satellites (Sec.~\ref{sec:alt}); the Sentinels showed none. Removing the drag term raised the screening volume by \GNoDragUp\% and DI-CP's storm along-track score was \GGainNoDrag\% lower than the variant's;
+removing the $K_p$ term changed the volume by 1\% and slightly improved the score, so we treat the $K_p$ prior as unsupported. Without axis balancing the box needs 1.96$\times$ the volume. A lookup stratified by decay rate recovered about 40\% of the gain, so much of it comes
+from using each object's decay rate.
+
+\subsection{Silver truth (TLE-derived)}
+With a later TLE as truth (\SNtest{} forecasts per seed, \SSeeds{} seeds, amendment B2) DI-CP v2 was valid on \SNvalid{} of \SSeeds{} seeds (storm coverage \SStormMean\%) and needed \SVolKp$\times$ and \SVolLk$\times$ the storm volume of the two comparators; silver truth shares SGP4's errors and DI-CP's decay estimate, so this is not independent of the gold result.
+
+
+\subsection{Test 2: out-of-time replication, 2003--17 (plan v3)}\label{sec:hist}
+The method was frozen and only the data changed: TU Graz orbits of CHAMP, GRACE-1/2, TerraSAR-X, TanDEM-X and MetOp-B for 2003--05, 2009, 2012, 2015 and 2017, per-year DEV (January--March), CAL (April--May) and TEST (June--December) windows, and a bootstrap over trajectory-group$\times$year clusters. The volume ratios matched test 1 (0.86, 0.85) but \textbf{H2 was not met} (upper bound 1.02) and \textbf{H1 failed}: the worst group fell to 71.5\% in 2003, when the Halloween storms followed a quiet calibration period.
+
+\subsection{Test 3: DI-CP v4 on untouched years, 2006--16 (plan v4)}\label{sec:v4}
+A mechanical rule committed before opening further data chose, on the data already analyzed, a rolling buffer of 500 scores per horizon$\times$altitude group (``DI-CP v4''). Plan v4 added a Kp-lookup with the same calibration as a third comparator and used the unused years 2006--08, 2010--11, 2013--14 and 2016. The pre-specified run \emph{failed} against Lookup (1.11, 0.75--2.17) and H3: the reference files labeled MetOp-B for July--December 2013 follow MetOp-A, and 16 TerraSAR-X epochs in 2010--11 are over 100\,km off. \textbf{Amendment D1}, adopted after seeing this, keeps a forecast only if all TLE epochs on its label day agree with the reference orbit within 100\,km (96.0\% kept). With D1 every criterion passed, partly because one corrupt TerraSAR-X TLE (12 March 2011, about 13\,000\,km off) inflated the lookups' RMS tables; without 2011 the ratios are 0.76, 0.82 and 0.73 (Table~\ref{tab:all}).
+
+\subsection{Test 4: clean data, 2018--23 (plan v5)}\label{sec:v5}
+DI-CP v4 ran unchanged, with D1 in the plan, on ten satellites with untouched TU Graz orbits for 2018--23 (Swarm A/B/C, GRACE-FO 1/2, Sentinel-1A/1B/3A/3B, MetOp-B; 426\,123 forecasts, 30\,691 in storm windows; D1 removed 0.5\%). H1 held under plan v5's rule (worst group $\ge$80\% in five of six years; it would fail test 2's every-year rule, lowest year 74.1\%). \textbf{H2 did not}: 0.99$\times$ (0.87--1.13) and 0.98$\times$ (0.84--1.18) the storm volume of the two comparators, and H3 was not significant. The satellites split cleanly: 0.78--0.84$\times$ Kp-lookup's volume for all five Swarm and GRACE-FO satellites, 1.19--1.40$\times$ for all five Sentinel and MetOp-B satellites.
+
+\subsection{Where drag normalization helps (exploratory)}\label{sec:alt}
+After test 1 we saw that the gain was concentrated in low-altitude satellites; tests 2--4 were not designed to test this. Fig.~\ref{fig:alt} shows every satellite in every test. Below 520\,km (Swarm, GRACE, GRACE-FO, CHAMP, TerraSAR-X/TanDEM-X) DI-CP needed less storm volume than Kp-lookup in 18 of 20 satellite-tests; above 690\,km in 5 of 14, with the clear losses all from Sentinel and MetOp-B. Few independent orbits support this, altitude is confounded with mission type, and it was a hypothesis for tests 5--8, not a result.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_altitude.pdf}
+\caption{Per-satellite storm-window screening volume of DI-CP relative to Kp-lookup at a matched 10\% miss rate, against mean altitude, for all eight locked tests (satellites with $\ge$300 storm forecasts; test 3 without 2011; test 5 after F1; tests 6--8 with the storm guard; test 8: the two PlanetiQ satellites). Hollow markers: altitude split post hoc (tests 1--4); filled: pre-registered (tests 5--8).}\label{fig:alt}\end{figure}
+
+\input{tab_all.tex}
+
+\subsection{Test 5: the low-orbit hypothesis on COSMIC-2 (plan v6)}\label{sec:c2}
+A rule committed before any COSMIC-2 data were read chose, on tests 1--4, a storm-coverage fix (rolling recalibration by horizon, altitude, decay-rate tertile and issue-time $K_p$ regime), and plan v6 pre-registered the hypothesis on six COSMIC-2 satellites (CDAAC precise orbits; 537--548\,km; 24$^\circ$) for 2021--23 and 2025: H1 required pooled and storm coverage $\ge$88\% and worst group $\ge$80\% in three of four years; H2 upper bounds below 1 against Kp-lookup, Lookup and a same-calibration Kp-lookup. An interpolator gap test discarded all of 2025; it was fixed after the 2021--23 results had been seen (F1), and 2025 then supplied 41\% of storm forecasts. Before F1, 2021--23 gave 0.95, 0.82 and 0.86; after it, on 107\,514 forecasts (15\,254 in storms), \textbf{H2 held} (0.78, 0.75, 0.74; upper bounds 0.95, 0.82, 0.90), but only 7 of 15 clusters favored DI-CP, all five from 2025 (0.53 vs Kp-lookup) against two of ten from 2021--23 (1.05). \textbf{H1 failed}: storm coverage 84.9\% (no method reached 88\%) and 71.6\% for $K_p\ge7$. The joint hypothesis was not confirmed.
+
+\subsection{Test 6: storm guard on KOMPSAT-5 and PAZ (plan v7)}\label{sec:k5}
+A rule written before two of its three candidates ran chose the storm guard on the data of tests 2, 4 and 5 (Table~\ref{tab:amend}). Plan v7, pushed before any test-6 orbit or TLE was read, pre-registered DI-CP v6 plus the guard on two sun-synchronous radar satellites never used before, KOMPSAT-5 (553\,km) and PAZ (508\,km): CDAAC post-processed orbits for 2016--25 (2024 has no TLE file), D1 and F1, satellite$\times$year clusters, guarded comparators, and H1 valid in six of nine years. Both were among the 581 silver-test objects. On \SixN{} forecasts (\SixNstorm{} in storm windows) \textbf{both criteria held}: coverage \SixCov\%, storm \SixStorm\% (80.3\% for $K_p\ge7$, 71.6\% in test 5), seven of nine years valid; DI-CP needed \SixVolKp$\times$ (\SixVolKpLo--\SixVolKpHi), \SixVolLk$\times$ (\SixVolLkLo--\SixVolLkHi) and \SixVolKpf$\times$ (\SixVolKpfLo--\SixVolKpfHi) the storm volume of the comparators (Holm $p=0.03$; 0.79 for KOMPSAT-5, 0.63 for PAZ), with along-track scores 5.5\% (n.s.), 12.2\% and 8.2\% lower; at the same static calibration, removing the drag term raised volume by 10\%. Post hoc, deployable boxes were 0.70--0.78$\times$ the comparators' (intervals reaching 0.99--1.04), a cluster sign-flip test gives $p=0.003$, 0.06 and 0.01, and expected false alerts were 0.60--0.79$\times$ (upper bounds 0.93--0.98). The criteria still hold without 2025 (pre-registered; upper bounds 0.97--1.00), without D1, and with maneuver windows kept (0.71--0.74); DI-CP needed 0.82$\times$ (0.68--0.96) the volume of a guarded lookup stratified by the NRLMSIS 2.0~\cite{emmert2021msis} density anomaly. The pass is narrow: without 2023 the ratios are 0.94--0.96 (2023 alone 0.33--0.37), and DI-CP needs 1.04$\times$ the volume of an unguarded decay-stratified lookup.
+
+\subsection{Test 7: Spire cubesats (plan v8)}\label{sec:sp}
+Plan v8 froze DI-CP v7 and pre-registered it on Spire LEMUR-2 3U cubesats (different bus, size and drag regime; 439--604\,km, 37--99$^\circ$) with CDAAC near-real-time orbits (overlapping arcs agree to 0.24\,m median) for 2022, 2023, 2025 and 2026. A rule fixed in advance mapped each orbit identifier to the nearest SGP4 object (all 105 identifier-years within 0.1--5.6\,km, next nearest $\ge$22\,km); no Spire object was in the silver set. On \SevN{} forecasts of 59 spacecraft (\SevNstorm{} in storm windows, 93 clusters) \textbf{H1 held}: coverage \SevCov\%, storm \SevStorm\%, 82.9\% for $K_p\ge7$, all four years valid. \textbf{H2 did not} (nor without D1): \SevVolKp$\times$ (\SevVolKpLo--\SevVolKpHi), \SevVolLk$\times$ (\SevVolLkLo--\SevVolLkHi) and \SevVolKpf$\times$ (\SevVolKpfLo--\SevVolKpfHi). The few-cluster check favored DI-CP (per-cluster ratios 0.78--0.83, sign-flip $p<10^{-4}$; 33 of 40 spacecraft below 1), but its boxes have a heavier tail: arithmetic-mean ratios 1.06--1.28, expected false alerts 1.9--2.3$\times$ (intervals reaching below 1), along-track storm scores 23--28\% worse, deployable volumes 0.96--1.06$\times$; the 450--550\,km band, where most Spire data lie, shows no gain (1.03--1.05). Post hoc, keeping maneuver windows gives 0.87--0.88 (upper bounds 0.94--0.98), so the verdict depends on data cleaning, and DI-CP needed 1.08$\times$ (0.96--1.18) the volume of the guarded NRLMSIS lookup. Drag normalization helped the two radar satellites but not the cubesats.
+
+\subsection{Test 8: three more missions and a capped arm (plan v9)}\label{sec:t8}
+Plan v9 froze DI-CP v7, added a secondary arm that clips each object's decay rate at its 90th development percentile (chosen by a written rule on test 6--7 data; on test 7 it cut the arithmetic ratio from 1.28 to 1.01), and pre-registered both on three CDAAC missions not used before: PlanetiQ GNOMES-4/5 (566\,km, 2025--26), GeoOptics CICERO 7/8 (469--483\,km, 2021) and C/NOFS (603\,km, 13$^\circ$, 2011). Test 7's rule mapped seven identifier-years within 0.1--1.9\,km; by rules fixed in advance one unmatched PlanetiQ identifier and one silver-set CICERO were dropped, and one malformed SP3 line voided its arc (K1). On \EigN{} forecasts (\EigNstorm{} in storm windows, \EigNcl{} clusters) \textbf{both criteria held}: coverage \EigCov\%, storm \EigStorm\%, 87.7\% for $K_p\ge7$, all four years valid; DI-CP needed \EigVolKp$\times$ (\EigVolKpLo--\EigVolKpHi), \EigVolLk$\times$ (\EigVolLkLo--\EigVolLkHi) and \EigVolKpf$\times$ (\EigVolKpfLo--\EigVolKpfHi) the storm volume of the guarded comparators (Holm $p\le0.005$), 0.46--0.49 without D1. The capped arm reached the same verdict (0.37--0.41) with 10\% fewer expected false alerts than DI-CP v7 (v7/capped 1.11, 1.00--1.23). The pass rests on one mission: the PlanetiQ pair (4\,626 storm forecasts) gives 0.35--0.38, GeoOptics 1.09--1.24 and C/NOFS 0.97--1.01, and without PlanetiQ the pooled ratio is 1.16--1.18. The pre-registered sign-flip over the six clusters with $\ge$100 storm forecasts is not significant ($p=0.08$--0.09, Holm 0.24); expected false alerts were 0.44--0.69$\times$ (intervals reaching 1.18--1.31) and along-track storm scores 21--26\% lower (Holm $p=0.14$). Unlike tests 6--7, the unguarded decay-stratified lookup did not come close (DI-CP/lookup 0.39), nor did the NRLMSIS lookup (0.36); at the same static calibration, removing the drag term raised volume by 23\%.
+
+\textit{Other comparators (post hoc).} Gradient-boosted variance and CQR models needed more volume or under-covered on unseen satellites. Against median-scale lookups DI-CP needed 0.56, 1.02, 0.89, 0.93, 0.63, 0.87, 0.86 and 0.88$\times$ the storm volume (tests 1--8), so test 3's large gain over the RMS lookups (0.43) is mostly their fragility to one corrupt 2011 TLE.
+
+\section{Limitations}
+(1) \emph{Truth and objects.} Precise-orbit truth covers 30 science, Earth-observation and radio-occultation payloads and 59 cubesats; debris appears only in the silver test, whose truth inherits SGP4 error. (2) \emph{Post hoc steps} (Table~\ref{tab:amend}) mostly favored DI-CP; the storm guard was chosen on data whose results we had seen. (3) \emph{Data defects} were found only because results looked wrong; others may remain. (4) H1 rules differ between plans, and no calibration here has a guarantee under storm shift. (5) \emph{Screening volume is a proxy}; the false-alert count assumes objects spread uniformly over their shells, and no collision-probability analysis is made. (6) Learned comparators are re-implementations in spirit~\cite{moody2026,escribano2025}, run post hoc. (7) Maneuver windows are removed using later TLEs; keeping them changes test 6 little but moves test 7 to a gain, so the cleaning rule matters. (8) Test 8 has seven clusters, and one mission carries it.
+
+\section{Conclusion}
+Eight tests locked before their data were read give a clear split. Storm-time under-coverage is the common failure of TLE error regions, physics-normalized or not, and a simple storm guard fixed it: in three pre-registered tests on spacecraft never used before, storm coverage was 88.9\%, 91.4\% and 92.9\% (80--88\% for $K_p\ge7$). Drag normalization's volume gain is mission-dependent: it met the pre-registered criterion, narrowly, for two radar satellites (0.73--0.76$\times$ the storm volume of guarded lookups) and strongly for two PlanetiQ satellites (0.35--0.38), not for 59 cubesats, where a heavy tail of large regions offsets a per-spacecraft gain, nor for GeoOptics or C/NOFS, and it is not established across LEO. Its active ingredient is the decay rate (a decay-stratified lookup nearly matches it in tests 6--7, not in test 8); the $K_p$ term adds nothing. For practice we recommend a storm guard on any TLE region, and DI-CP where it is validated for the mission. Collision probability and debris remain open.
+
+\textit{Reproducibility.} Code, the plan, all amendments and input hashes are in a repository and archived at \url{https://doi.org/10.5281/zenodo.25042403}; element sets are from the public mirror~\cite{spacetrackmirror}
+and orbits from~\cite{tugraz_orbits}; both are re-downloadable and checksummed.
+
+\section*{Acknowledgment}
+Generative AI (Claude, Anthropic) assisted with analysis code, data processing and manuscript editing under the authors' direction. The authors reviewed all content and take full responsibility for it.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

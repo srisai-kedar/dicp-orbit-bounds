@@ -27,4 +27,4 @@ for ax, (o, lab) in zip(axs, M):
             ha="right", va="top", fontsize=5.5)
 axs[0].set_yticks(list(np.arange(len(order))[::-1] + 2) + [0.7]); axs[0].set_yticklabels(order + ["Summary (PI below)"])
 fig.supxlabel("Storm-window volume / guarded Kp-lookup (deployable, log scale)", fontsize=7, y=0.01)
-fig.tight_layout(pad=0.3); fig.savefig("paper/fig_forest.pdf"); fig.savefig("/tmp/fig_forest.png", dpi=200)
+fig.tight_layout(pad=0.3); fig.savefig("paper/fig_forest.pdf"); fig.savefig("/tmp/fig_forest.png", dpi=200); fig.savefig("/mnt/user-data/outputs/Fig2_forest_per_mission.png", dpi=600)

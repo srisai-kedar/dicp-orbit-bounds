@@ -82,11 +82,6 @@ M.~Zaffran, O.~F{\'e}ron, Y.~Goude, J.~Josse, and A.~Dieuleveut, ``Adaptive
 A.~N. Angelopoulos, E.~J. Cand{\`e}s, and R.~J. Tibshirani, ``Conformal {PID}
   control for time series prediction,'' in \emph{Proc. NeurIPS}, 2023.
 
-\bibitem{prereg2026}
-S.~K. Kondavalasa, A.~Das, M.~S. Prashanth, and R.~Aluvalu, ``{DI-CP}
-  confirmatory pre-registration (plan v2),'' Zenodo,
-  \url{https://doi.org/10.5281/zenodo.24942139}, 2026.
-
 \bibitem{levit2011}
 C.~Levit and W.~Marshall, ``Improved orbit predictions using two-line
   elements,'' \emph{Adv. Space Res.}, vol.~47, no.~7, pp. 1107--1115, 2011.
@@ -131,6 +126,11 @@ D.~A. Vallado and D.~Finkleman, ``A critical assessment of satellite drag and
 J.~T. Emmert, ``Thermospheric mass density: A review,'' \emph{Adv. Space Res.},
   vol.~56, no.~5, pp. 773--824, 2015.
 
+\bibitem{emmert2021msis}
+J.~T. Emmert \emph{et~al.}, ``{NRLMSIS} 2.0: A whole-atmosphere empirical model
+  of temperature and neutral species densities,'' \emph{Earth Space Sci.},
+  vol.~8, no.~3, p. e2020EA001321, 2021.
+
 \bibitem{oliveira2025}
 D.~M. Oliveira, E.~Zesta, and K.~Garcia-Sage, ``Tracking reentries of
   {Starlink} satellites during the rising phase of solar cycle 25,''
@@ -140,17 +140,6 @@ D.~M. Oliveira, E.~Zesta, and K.~Garcia-Sage, ``Tracking reentries of
 D.~A. Vallado, \emph{Fundamentals of Astrodynamics and Applications},
   5th~ed.\hskip 1em plus 0.5em minus 0.4em\relax Hawthorne, CA: Microcosm
   Press, 2022.
-
-\bibitem{guo2025}
-Z.~Guo, Q.~Shi, X.~Xu, S.~Shan, L.~Qin, L.~Ge, R.~Zhang, Y.~Dai, H.~Zhu, and
-  G.~Jiang, ``{SpaceTrack-TimeSeries}: Time series dataset towards satellite
-  orbit analysis,'' figshare, doi:10.6084/m9.figshare.29067764;
-  arXiv:2506.13034, 2025.
-
-\bibitem{spacetrackmirror}
-J.~Simon, ``Space-track {TLE} history, {Hugging Face} dataset, {CC-BY-4.0},''
-  \url{https://huggingface.co/datasets/juliensimon/space-track-tle-history},
-  2026.
 
 \bibitem{tugraz_orbits}
 {Institute of Geodesy, Graz University of Technology}, ``Satellite orbit
@@ -163,36 +152,28 @@ B.~Suesser-Rechberger, S.~Krauss, S.~Strasser, and T.~Mayer-G{\"u}rr,
   ``Improved precise kinematic {LEO} orbits based on the raw observation
   approach,'' \emph{Adv. Space Res.}, vol.~69, no.~10, pp. 3559--3570, 2022.
 
+\bibitem{cdaac}
+{UCAR COSMIC Program}, ``{COSMIC} data analysis and archive center ({CDAAC})
+  level-1b {LEO} orbit products (leoorb), {GNSS} radio occultation missions,''
+  \url{https://data.cosmic.ucar.edu/gnss-ro/}, accessed Dec. 2026.
+
+\bibitem{spacetrackmirror}
+J.~Simon, ``Space-track {TLE} history, {Hugging Face} dataset, {CC-BY-4.0},''
+  \url{https://huggingface.co/datasets/juliensimon/space-track-tle-history},
+  2026.
+
 \bibitem{celestrak_sw}
 T.~S. Kelso, ``{CelesTrak} space weather data ({SW-All.csv}),''
   \url{https://celestrak.org/SpaceData/}, accessed Dec. 2026.
+
+\bibitem{prereg2026}
+S.~K. Kondavalasa, A.~Das, M.~S. Prashanth, and R.~Aluvalu, ``{DI-CP}
+  confirmatory pre-registration (plan v2),'' Zenodo,
+  \url{https://doi.org/10.5281/zenodo.24942139}, 2026.
 
 \bibitem{plans2026}
 S.~K. Kondavalasa and A.~Das, ``{DI-CP} analysis plans v2--v7 and selection
   records (version v3 of the pre-registration record),'' Zenodo,
   \url{https://doi.org/10.5281/zenodo.25042403}, 2026.
-
-\bibitem{winkler1972}
-R.~L. Winkler, ``A decision-theoretic approach to interval estimation,''
-  \emph{J. Amer. Statist. Assoc.}, vol.~67, no. 337, pp. 187--191, 1972.
-
-\bibitem{gneiting2007}
-T.~Gneiting and A.~E. Raftery, ``Strictly proper scoring rules, prediction, and
-  estimation,'' \emph{J. Amer. Statist. Assoc.}, vol. 102, no. 477, pp.
-  359--378, 2007.
-
-\bibitem{phipson2010}
-B.~Phipson and G.~K. Smyth, ``Permutation p-values should never be zero:
-  Calculating exact p-values when permutations are randomly drawn,''
-  \emph{Stat. Appl. Genet. Mol. Biol.}, vol.~9, no.~1, 2010.
-
-\bibitem{holm1979}
-S.~Holm, ``A simple sequentially rejective multiple test procedure,''
-  \emph{Scand. J. Statist.}, vol.~6, no.~2, pp. 65--70, 1979.
-
-\bibitem{emmert2021msis}
-J.~T. Emmert \emph{et~al.}, ``{NRLMSIS} 2.0: A whole-atmosphere empirical model
-  of temperature and neutral species densities,'' \emph{Earth Space Sci.},
-  vol.~8, no.~3, p. e2020EA001321, 2021.
 
 \end{thebibliography}
