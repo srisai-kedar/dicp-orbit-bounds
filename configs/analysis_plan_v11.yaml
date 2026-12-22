@@ -26,3 +26,9 @@ endpoints (deployable alpha = 0.10 boxes; clusters = spacecraft x year; bootstra
       (10^4 flips, seed 2027) after Holm over the two pairs.
   claim: "the fixed inflation is confirmed" only if H1, H2 and H3 hold for the primary pair. Every outcome is reported.
   secondary: storm-volume ratio, Kp_win >= 7 coverage, quiet volume ratio, per-mission results, the same without D1.
+amendment_N1:   # 2026-12-22, after the orbit download had started and before any test-10 TLE or orbit was read or analysed
+  reason: "the user's laptop, which holds the mirror's tle_YYYY.parquet files, disconnected from the session"
+  change: "test 10 uses the spacecraft-years whose mirror TLEs were already in the workspace from earlier extractions
+    (never analysed for these spacecraft-years): TerraSAR-X and TanDEM-X 2017, 2023, 2025 (hist/elements_hist,
+    el_v10_2023/2024/2025), MetOp-B 2025 (el_v10_2024/2025), COSMIC-2 FM1-6 2026 (hist/elements_c2, TLEs to
+    2026-12-05). TerraSAR-X/TanDEM-X 2019 and MetOp-C are dropped. Methods, endpoints and analysis unchanged."
