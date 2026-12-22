@@ -26,9 +26,9 @@ F.~R. Hoots and R.~L. Roehrich, ``Models for propagation of {NORAD} element
   sets,'' U.S. Air Force Aerospace Defense Command, Spacetrack Report~3, 1980.
 
 \bibitem{vallado2006}
-D.~A. Vallado, P.~Crawford, R.~Hujsak, and T.~S. Kelso, ``Revisiting
-  {Spacetrack Report \#3},'' in \emph{Proc. AIAA/AAS Astrodynamics Specialist
-  Conf.}, 2006, {AIAA} Paper 2006-6753.
+D.~A. Vallado \emph{et~al.}, ``Revisiting {Spacetrack Report \#3},'' in
+  \emph{Proc. AIAA/AAS Astrodynamics Specialist Conf.}, 2006, {AIAA} Paper
+  2006-6753.
 
 \bibitem{flohrer2008}
 T.~Flohrer, H.~Krag, and H.~Klinkrad, ``Assessment and categorization of {TLE}
@@ -42,24 +42,22 @@ A.~Moody, P.~Axelrad, and R.~Russell, ``Machine learning argument of latitude
   arXiv:2602.16764, 2026.
 
 \bibitem{ma2025}
-J.~Ma, P.~Zheng, X.~Liu, Y.~Zhang, A.~A. Nasir, and T.~Y. Al-Naffouri,
-  ``Orbital errors in {LEO} satellite positioning: Modeling, analysis, and
-  {Bayesian} calibration,'' arXiv:2511.06060, 2025.
+J.~Ma \emph{et~al.}, ``Orbital errors in {LEO} satellite positioning: Modeling,
+  analysis, and {Bayesian} calibration,'' arXiv:2511.06060, 2025.
 
 \bibitem{escribano2025}
-G.~Escribano, P.~Rajasekar, Y.~Khatri, M.~Sanjurjo-Rivo, and S.~Setty,
-  ``Statistically consistent synthetic covariance to quantify operational
-  uncertainty,'' in \emph{Proc. 9th European Conf. on Space Debris}, 2025.
+G.~Escribano \emph{et~al.}, ``Statistically consistent synthetic covariance to
+  quantify operational uncertainty,'' in \emph{Proc. 9th European Conf. on
+  Space Debris}, 2025.
 
 \bibitem{parker2024}
 W.~E. Parker and R.~Linares, ``Satellite drag analysis during the {May} 2024
   {Gannon} geomagnetic storm,'' \emph{J. Spacecraft Rockets}, 2024.
 
 \bibitem{fang2022}
-T.-W. Fang, A.~Kubaryk, D.~Goldstein, Z.~Li, T.~Fuller-Rowell, G.~Millward,
-  H.~J. Singer, R.~Steenburgh, S.~Westerman, and E.~Babcock, ``Space weather
-  environment during the {SpaceX} {Starlink} satellite loss in {February}
-  2022,'' \emph{Space Weather}, vol.~20, no.~11, p. e2022SW003193, 2022.
+T.-W. Fang \emph{et~al.}, ``Space weather environment during the {SpaceX}
+  {Starlink} satellite loss in {February} 2022,'' \emph{Space Weather},
+  vol.~20, no.~11, p. e2022SW003193, 2022.
 
 \bibitem{vovk2022}
 V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random
@@ -95,14 +93,14 @@ D.~A. Vallado and J.~H. Seago, ``Covariance realism,'' in \emph{Proc. AAS/AIAA
   Astrodynamics Specialist Conf.}, 2009, {AAS} 09-304.
 
 \bibitem{poore2016}
-A.~B. Poore, J.~M. Aristoff, J.~T. Horwood \emph{et~al.}, ``Covariance and
-  uncertainty realism in space surveillance and tracking,'' AFSPC Astrodynamics
-  Innovation Committee, Tech. Rep., 2016, {DTIC} AD1020892.
+A.~B. Poore \emph{et~al.}, ``Covariance and uncertainty realism in space
+  surveillance and tracking,'' AFSPC Astrodynamics Innovation Committee, Tech.
+  Rep., 2016, {DTIC} AD1020892.
 
 \bibitem{lei2018}
-J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman,
-  ``Distribution-free predictive inference for regression,'' \emph{J. Amer.
-  Statist. Assoc.}, vol. 113, no. 523, pp. 1094--1111, 2018.
+J.~Lei \emph{et~al.}, ``Distribution-free predictive inference for
+  regression,'' \emph{J. Amer. Statist. Assoc.}, vol. 113, no. 523, pp.
+  1094--1111, 2018.
 
 \bibitem{romano2019}
 Y.~Romano, E.~Patterson, and E.~J. Cand{\`e}s, ``Conformalized quantile
@@ -167,13 +165,16 @@ T.~S. Kelso, ``{CelesTrak} space weather data ({SW-All.csv}),''
   \url{https://celestrak.org/SpaceData/}, accessed Dec. 2026.
 
 \bibitem{prereg2026}
-S.~K. Kondavalasa, A.~Das, M.~S. Prashanth, and R.~Aluvalu, ``{DI-CP}
-  confirmatory pre-registration (plan v2),'' Zenodo,
-  \url{https://doi.org/10.5281/zenodo.24942139}, 2026.
+S.~K. Kondavalasa \emph{et~al.}, ``{DI-CP} confirmatory pre-registration (plan
+  v2),'' Zenodo, \url{https://doi.org/10.5281/zenodo.24942139}, 2026.
 
 \bibitem{plans2026}
 S.~K. Kondavalasa and A.~Das, ``{DI-CP} analysis plans v2--v7 and selection
   records (version v3 of the pre-registration record),'' Zenodo,
   \url{https://doi.org/10.5281/zenodo.25042403}, 2026.
+
+\bibitem{holm1979}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,''
+  \emph{Scand. J. Statist.}, vol.~6, no.~2, pp. 65--70, 1979.
 
 \end{thebibliography}

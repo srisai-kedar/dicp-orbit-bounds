@@ -20,8 +20,8 @@ for ax, (o, lab) in zip(axs, M):
     ax.fill([lo, mu, hi, mu], [0.7, 1.05, 0.7, 0.35], color="#D55E00", lw=0)
     ax.plot([plo, phi], [0.0, 0.0], color="#D55E00", lw=0.8)
     ax.axvline(1, color="0.4", lw=0.6, ls="--")
-    ax.set_xscale("log"); ax.set_xlim(0.3, 3.2); ax.set_ylim(-0.6, len(order) + 3.2)
-    ax.set_xticks([0.4, 0.6, 1, 1.6, 2.5]); ax.set_xticklabels(["0.4", "0.6", "1", "1.6", "2.5"]); ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xscale("log"); ax.set_xlim(0.22, 6.2); ax.set_ylim(-0.6, len(order) + 3.2)
+    ax.set_xticks([0.25, 0.5, 1, 2, 5]); ax.set_xticklabels(["0.25", "0.5", "1", "2", "5"]); ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_title(lab, fontsize=7); ax.tick_params(length=2)
     ax.text(0.98, 0.985, f"summary {mu:.2f} [{lo:.2f}, {hi:.2f}]\n$\\tau$={s['tau']:.2f}", transform=ax.transAxes,
             ha="right", va="top", fontsize=5.5)
