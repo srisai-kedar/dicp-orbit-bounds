@@ -76,6 +76,16 @@ def method_set(kind, cfg):
         return [V2Method("DICP-nokp+bal|r500hdk+sg", DragScale(cfg, use_kp=False), "hdk", "rolling500", balance=True, storm_guard=True),
                 V2Method("DecLookup+bal|rolling+sg", LookupScale(False, decay=True), "h", "rolling", balance=True, storm_guard=True),
                 V2Method("DecLookup+bal|r500hdk+sg", LookupScale(False, decay=True), "hdk", "rolling500", balance=True, storm_guard=True)]
+    if kind == "sg2":   # 2026-12-22 guard candidates, developed on seen data (tests 1-9)
+        out = []
+        for nm, sc in [("DecLookup", lambda: LookupScale(False, decay=True)), ("KpLookup", lambda: LookupScale(True))]:
+            out += [V2Method(f"{nm}+bal|rolling+sgM", sc(), "h", "rolling", balance=True, storm_guard=True, sg_mode="mult"),
+                    V2Method(f"{nm}+bal|rolling+sgT4", sc(), "h", "rolling", balance=True, storm_guard=True, sg_trig_kp=4.0),
+                    V2Method(f"{nm}+bal|rolling+sgMT4", sc(), "h", "rolling", balance=True, storm_guard=True, sg_mode="mult", sg_trig_kp=4.0)]
+        out += [V2Method("DICP+bal|r500hdk+sgM", fx(), "hdk", "rolling500", balance=True, storm_guard=True, sg_mode="mult"),
+                V2Method("KpLookup+bal|r500hdk+sgM", LookupScale(True), "hdk", "rolling500", balance=True, storm_guard=True, sg_mode="mult"),
+                V2Method("Lookup+bal|static+sgM", LookupScale(False), "h", "static", balance=True, storm_guard=True, sg_mode="mult")]
+        return out
     if kind == "msis":   # post hoc (2026-12-11): NRLMSIS density-stratified lookup, physics-density comparator
         from src.algorithms.v2 import MSISLookupScale
         return [V2Method("MSISLookup+bal|rolling+sg", MSISLookupScale(), "h", "rolling", balance=True, storm_guard=True),
@@ -184,8 +194,8 @@ def main():
         quiet = test.kp_win.to_numpy() < 4.0
         hband = np.digitize(test.tau.to_numpy(), [1.0, 3.0]); aband = np.digitize(test.alt_km.to_numpy(), [450.0, 600.0])
         names = a.methods.split(",")
-        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni") else \
-            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni") for m in method_set(k, cfg) if m.name in names]
+        ms = method_set(names[0], cfg) if names[0] in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni", "sg2") else \
+            [m for k in ("baselines", "dev", "tune", "post", "learned", "v4", "robust", "sg", "msis", "cap", "uni", "sg2") for m in method_set(k, cfg) if m.name in names]
         samp = None
         if a.dump_samples:
             samp = test[["norad", "t_k", "tau", "kp_win"]].copy()

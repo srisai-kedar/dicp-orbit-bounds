@@ -198,7 +198,7 @@ def run_online(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal
 
 
 def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm, cal_storm,
-                  test_ckeys, cal_ckeys, min_storm=30, window_storm=2000, min_n=50, extra=None):
+                  test_ckeys, cal_ckeys, min_storm=30, window_storm=2000, min_n=50, extra=None, mode="abs", trig=None):
     """Storm guard (plan v7, chosen on already-seen data only): the base tracker's threshold, raised where needed to the
     conformal quantile of past storm-window scores (Kp_win >= 5) of the same coarse group (horizon x altitude band).
     A window's storm status is used only after its label has arrived, so the rule is causal. Groups with fewer than
@@ -212,6 +212,9 @@ def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, 
         if len(s) > tracker.window:
             s = np.random.default_rng(0).choice(s, tracker.window, replace=False)
         tracker.seed(g, s)
+    if mode == "mult":   # 2026-12-22 candidate (development on seen data): guard on the ratio score/q0 instead of the score
+        return _run_online_sg_mult(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm,
+                                   cal_storm, test_ckeys, cal_ckeys, min_storm, window_storm, trig)
     sbuf, sall = {}, deque(maxlen=window_storm)
     if extra is not None:   # earlier (DEV) storm scores first, so CAL and test scores are the most recent
         for s_, c_ in zip(*extra):
@@ -233,9 +236,52 @@ def run_online_sg(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, 
             i_l += 1
         q = tracker.threshold(test_keys[i])
         b = sbuf.get(test_ckeys[i])
-        if b is not None and len(b) >= min_storm:
+        if trig is not None and not trig[i]:
+            pass
+        elif b is not None and len(b) >= min_storm:
             q = max(q, _cq(np.sort(np.fromiter(b, float)), a))
         elif len(sall) >= min_storm:
             q = max(q, _cq(np.sort(np.fromiter(sall, float)), a))
         q_out[i] = q
+    return q_out
+
+
+def _run_online_sg_mult(tracker, test_scores, test_keys, t_pred, t_label, cal_scores, cal_keys, test_storm, cal_storm,
+                        test_ckeys, cal_ckeys, min_storm, window_storm, trig):
+    """Multiplicative storm guard (candidate, 2026-12-22): keeps past storm-window ratios m = score / q0, where q0 is the
+    base threshold in force when that forecast was issued, per coarse group, and issues q = q0 * max(1, CQ(m)).
+    If m of a new storm window is exchangeable with the buffer, storm coverage >= 1 - alpha. trig (optional bool array):
+    the guard is applied only to forecasts with trig True."""
+    n = len(test_scores)
+    q_out = np.empty(n); q0_out = np.empty(n)
+    for g in np.unique(np.r_[cal_keys, test_keys]):
+        s = cal_scores[cal_keys == g]
+        if len(s) < 50:
+            s = cal_scores
+        if len(s) > tracker.window:
+            s = np.random.default_rng(0).choice(s, tracker.window, replace=False)
+        tracker.seed(g, s)
+    sbuf, sall = {}, deque(maxlen=window_storm)
+    for s_, g_, c_ in zip(cal_scores[cal_storm], cal_keys[cal_storm], cal_ckeys[cal_storm]):
+        m_ = float(s_) / max(tracker.threshold(g_), 1e-12)
+        sbuf.setdefault(c_, deque(maxlen=window_storm)).append(m_); sall.append(m_)
+    order_pred = np.argsort(t_pred, kind="stable"); order_lab = np.argsort(t_label, kind="stable")
+    i_l = 0; a = tracker.alpha
+    for i in order_pred:
+        tp = t_pred[i]
+        while i_l < n and t_label[order_lab[i_l]] <= tp:
+            j = order_lab[i_l]
+            tracker.observe(test_keys[j], test_scores[j], q_out[j])
+            if test_storm[j]:
+                m_ = float(test_scores[j]) / max(q0_out[j], 1e-12)
+                sbuf.setdefault(test_ckeys[j], deque(maxlen=window_storm)).append(m_); sall.append(m_)
+            i_l += 1
+        q0 = tracker.threshold(test_keys[i]); q0_out[i] = q0; c = 1.0
+        if trig is None or trig[i]:
+            b = sbuf.get(test_ckeys[i])
+            if b is not None and len(b) >= min_storm:
+                c = max(1.0, _cq(np.sort(np.fromiter(b, float)), a))
+            elif len(sall) >= min_storm:
+                c = max(1.0, _cq(np.sort(np.fromiter(sall, float)), a))
+        q_out[i] = q0 * c
     return q_out

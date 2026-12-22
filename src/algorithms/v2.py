@@ -151,8 +151,9 @@ class V2Method:
     """name, scale model, grouping mode, tracker; optional causal per-object scale."""
 
     def __init__(self, name, scale, groups="h", tracker="rolling", objscale=False, min_group=200,
-                 ks_n0=(30, 10), balance=False, storm_guard=False, sg_dev_seed=False, sg_coarse="h0"):
+                 ks_n0=(30, 10), balance=False, storm_guard=False, sg_dev_seed=False, sg_coarse="h0", sg_mode="abs", sg_trig_kp=None):
         self.name, self.scale, self.groups, self.tracker = name, scale, groups, tracker
+        self.sg_mode, self.sg_trig_kp = sg_mode, sg_trig_kp
         self.storm_guard, self.sg_dev_seed, self.sg_coarse = storm_guard, sg_dev_seed, sg_coarse
         self.balance = balance
         self.objscale, self.min_group, self.ks_n0 = objscale, min_group, ks_n0
@@ -224,7 +225,8 @@ class V2Method:
             q = run_online_sg(TRACKERS[self.tracker](self.alpha), s, k, test.t_k.to_numpy(),
                               (test.t_k + test.tau).to_numpy(), self.cal_s, self.cal_k,
                               test.kp_win.to_numpy() >= 5.0, self.cal_storm, group_keys(test, self.sg_coarse), self.cal_ck,
-                              extra=self.sg_extra)
+                              extra=self.sg_extra, mode=self.sg_mode,
+                              trig=None if self.sg_trig_kp is None else (test.kp_now.fillna(0).to_numpy() >= self.sg_trig_kp))
         else:
             q = run_online(TRACKERS[self.tracker](self.alpha), s, k, test.t_k.to_numpy(),
                            (test.t_k + test.tau).to_numpy(), self.cal_s, self.cal_k)
