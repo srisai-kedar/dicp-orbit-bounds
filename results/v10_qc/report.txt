@@ -1,0 +1,58 @@
+test 9: 102364 forecasts, 16831 storm, 24 spacecraft, missions {'COSMIC-2': 38777, 'Spire': 33455, 'MetOp-B': 14680, 'PAZ': 9300, 'TSX': 3102, 'TDX': 3050}
+storm forecasts per mission {'COSMIC-2': 7143, 'Spire': 4806, 'MetOp-B': 2589, 'PAZ': 1314, 'TSX': 504, 'TDX': 475}
+
+== H1 coverage (overall / storm / Kp>=7 / worst-month storm / 2024-05-10..14 / 2024-10-10..13)
+  DICP+bal|r500hdk+sg         0.953 / 0.917 / 0.870 / 0.825 / 0.913 (n=2317) / 0.872 (n=1657)   H1 PASS
+  DICP-nokp+bal|r500hdk+sg    0.957 / 0.913 / 0.859 / 0.810 / 0.900 (n=2317) / 0.858 (n=1657)
+  DecLookup+bal|r500hdk+sg    0.958 / 0.897 / 0.825 / 0.763 / 0.892 (n=2317) / 0.859 (n=1657)
+  DecLookup+bal|rolling+sg    0.950 / 0.875 / 0.787 / 0.727 / 0.868 (n=2317) / 0.781 (n=1657)   H1 FAIL
+  KpLookup+bal|r500hdk+sg     0.957 / 0.896 / 0.825 / 0.772 / 0.893 (n=2317) / 0.853 (n=1657)
+  KpLookup+bal|rolling+sg     0.950 / 0.874 / 0.789 / 0.742 / 0.866 (n=2317) / 0.775 (n=1657)
+  Lookup+bal|static+sg        0.951 / 0.880 / 0.802 / 0.755 / 0.872 (n=2317) / 0.776 (n=1657)
+  DecLookup+bal|rolling       0.898 / 0.824 / 0.735 / 0.695 / 0.814 (n=2317) / 0.743 (n=1657)
+  DICP+bal|r500hdk            0.894 / 0.843 / 0.762 / 0.729 / 0.865 (n=2317) / 0.813 (n=1657)
+  KpLookup+bal|rolling        0.897 / 0.823 / 0.738 / 0.688 / 0.812 (n=2317) / 0.735 (n=1657)
+  Lookup+bal|static           0.892 / 0.818 / 0.749 / 0.642 / 0.801 (n=2317) / 0.635 (n=1657)
+  KpLookup+bal|r500hdk        0.894 / 0.845 / 0.770 / 0.723 / 0.864 (n=2317) / 0.799 (n=1657)
+
+== H2 storm geometric-volume ratios (deployable), 24 spacecraft clusters; Holm over the 5-member family
+  DecLookup+bal|rolling+sg vs KpLookup+bal|rolling+sg: 0.957 [0.874, 1.028]  sign-flip p=0.0786  Holm 0.3930  fail
+  DecLookup+bal|rolling+sg vs Lookup+bal|static+sg: 0.961 [0.876, 1.029]  sign-flip p=0.0942  Holm 0.3930  fail
+  DICP+bal|r500hdk+sg vs KpLookup+bal|rolling+sg: 3.574 [2.087, 5.228]  sign-flip p=1.0000  Holm 1.0000  fail
+  DICP+bal|r500hdk+sg vs Lookup+bal|static+sg: 3.586 [2.088, 5.252]  sign-flip p=1.0000  Holm 1.0000  fail
+  DICP+bal|r500hdk+sg vs KpLookup+bal|r500hdk+sg: 2.469 [1.528, 3.449]  sign-flip p=0.9980  Holm 1.0000  fail
+  CLAIM DecLookup+bal|rolling+sg: H1 fail, H2 fail -> NOT CONFIRMED
+  CLAIM DICP+bal|r500hdk+sg: H1 pass, H2 fail -> NOT CONFIRMED
+
+== S1 expected false alerts (arithmetic, SATCAT 2024 density), deployable
+  DecLookup+bal|rolling+sg vs KpLookup+bal|rolling+sg: 1.000 [0.978, 1.029]
+  DecLookup+bal|rolling+sg vs Lookup+bal|static+sg: 1.009 [0.992, 1.045]
+  DICP+bal|r500hdk+sg vs KpLookup+bal|rolling+sg: 1.384 [0.863, 2.715]
+  DICP+bal|r500hdk+sg vs Lookup+bal|static+sg: 1.396 [0.870, 2.769]
+  DICP+bal|r500hdk+sg vs KpLookup+bal|r500hdk+sg: 1.027 [0.724, 1.609]
+  DecLookup+bal|rolling+sg vs KpLookup+bal|r500hdk+sg: 0.742 [0.504, 0.884]
+
+== S1 per mission storm geometric-volume ratio vs guarded Kp-lookup (P1, P2) and clusters
+  COSMIC-2   sats   6 storm n   7143  P1 0.971  P2 6.037
+  MetOp-B    sats   1 storm n   2589  P1 1.112  P2 5.942
+  PAZ        sats   1 storm n   1314  P1 0.635  P2 0.427
+  Spire      sats  14 storm n   4806  P1 1.029  P2 3.372
+  TDX        sats   1 storm n    475  P1 0.698  P2 0.450
+  TSX        sats   1 storm n    504  P1 0.717  P2 0.486
+
+== S1 storm guard: storm coverage unguarded -> guarded; quiet / storm volume cost
+  DecLookup+bal|rolling+sg    0.824 -> 0.875  quiet x3.32 storm x2.08
+  DICP+bal|r500hdk+sg         0.843 -> 0.917  quiet x4.24 storm x4.24
+  KpLookup+bal|rolling+sg     0.823 -> 0.874  quiet x3.35 storm x2.04
+  Lookup+bal|static+sg        0.818 -> 0.880  quiet x3.60 storm x2.25
+  KpLookup+bal|r500hdk+sg     0.845 -> 0.896  quiet x3.88 storm x1.95
+
+== S1 matched-miss (shape) storm ratios
+  DecLookup+bal|rolling+sg vs KpLookup+bal|rolling+sg: 0.931
+  DecLookup+bal|rolling+sg vs Lookup+bal|static+sg: 0.996
+  DICP+bal|r500hdk+sg vs KpLookup+bal|rolling+sg: 1.740
+  DICP+bal|r500hdk+sg vs Lookup+bal|static+sg: 1.862
+  DICP+bal|r500hdk+sg vs KpLookup+bal|r500hdk+sg: 1.725
+
+== S3 decay-rate spread vs P1 gain (spacecraft with >= 300 storm forecasts)
+  n=18 spacecraft, Spearman -0.399, one-sided permutation p=0.0484 -> supported

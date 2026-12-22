@@ -12,6 +12,7 @@ FAM = [(P1, KP), (P1, LK), (P2, KP), (P2, LK), (P2, KPF)]
 UNG = {P1: "DecLookup+bal|rolling", P2: "DICP+bal|r500hdk", KP: "KpLookup+bal|rolling", LK: "Lookup+bal|static", KPF: "KpLookup+bal|r500hdk"}
 ids = pd.read_csv("confirmatory/v10_norad_ids.csv"); MIS = dict(zip(ids.norad, ids.mission))
 g = pd.read_csv(glob.glob(RES + "/2024/samples_seed0.csv.gz")[0])
+_n = g.gold_sat.value_counts(); g = g[g.gold_sat.isin(_n[_n >= 300].index)].reset_index(drop=True)   # plan v10: >= 300 test forecasts
 g["norad"] = g.gold_sat.str.replace("SP-", "").astype(int); g["mission"] = g.norad.map(MIS).fillna("other")
 gold = pd.read_csv(GOLD, usecols=["gold_sat", "t_k", "tau", "alt_km", "adot_hat"])
 alt = gold.groupby("gold_sat").alt_km.mean(); g["alt"] = g.gold_sat.map(alt)
