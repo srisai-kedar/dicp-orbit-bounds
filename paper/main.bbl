@@ -117,6 +117,12 @@ O.~Weisman, N.~Shlezinger, and B.~Laufer-Goldshtein, ``Conformalized {Kalman}
   filters for state estimation with trustworthy confidence regions,''
   arXiv:2609.27506, 2026.
 
+\bibitem{bms2027}
+S.~K. Kondavalasa, A.~Das, M.~S. Prashanth, and R.~Aluvalu, ``Which
+  state-of-charge bounds can a {BMS} trust? {A} locked-plan cross-cell
+  benchmark,'' Unpublished manuscript, IEEE ISIE 2027 submission draft; archive
+  \url{https://doi.org/10.5281/zenodo.25522907}, 2026.
+
 \bibitem{emmert2015}
 J.~T. Emmert, ``Thermospheric mass density: A review,'' \emph{Adv. Space Res.},
   vol.~56, no.~5, pp. 773--824, 2015.
@@ -174,6 +180,12 @@ S.~K. Kondavalasa \emph{et~al.}, ``{DI-CP} confirmatory pre-registration (plan
 S.~K. Kondavalasa and A.~Das, ``{DI-CP} analysis plans v2--v7 and selection
   records (version v3 of the pre-registration record),'' Zenodo,
   \url{https://doi.org/10.5281/zenodo.25042403}, 2026.
+
+\bibitem{archive2026}
+------, ``Storm-guarded conformal {TLE} error regions: complete archive of
+  plans v2--v11, amendments, code, results and git history (version v4 of the
+  pre-registration record),'' Zenodo,
+  \url{https://doi.org/10.5281/zenodo.25084873}, 2026.
 
 \bibitem{holm1979}
 S.~Holm, ``A simple sequentially rejective multiple test procedure,''

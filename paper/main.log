@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  23 DEC 2026 12:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  23 DEC 2026 12:10
 entering extended mode
 **main.tex
 (./main.tex
@@ -494,14 +494,14 @@ dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<fig_storm.pdf, id=142, 252.945pt x 169.8345pt>
+<fig_storm.pdf, id=144, 252.945pt x 169.8345pt>
 File: fig_storm.pdf Graphic file (type pdf)
 <use fig_storm.pdf>
 Package pdftex.def Info: fig_storm.pdf  used on input line 58.
 (pdftex.def)             Requested size: 252.0pt x 169.20435pt.
  [2 <./fig_storm.pdf>] (./tab_uni.tex)
 [3]
-<fig_forest.pdf, id=246, 252.945pt x 216.81pt>
+<fig_forest.pdf, id=250, 252.945pt x 216.81pt>
 File: fig_forest.pdf Graphic file (type pdf)
 <use fig_forest.pdf>
 Package pdftex.def Info: fig_forest.pdf  used on input line 118.
@@ -538,13 +538,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5EE6764840FDD80FA831A318E0DC1BC4;2516.
  ) 
 Here is how much of TeX's memory you used:
- 11309 strings out of 476106
- 174417 string characters out of 5793932
+ 11313 strings out of 476106
+ 174467 string characters out of 5793932
  1953975 words of memory out of 5000000
- 33099 multiletter control sequences out of 15000+600000
+ 33101 multiletter control sequences out of 15000+600000
  603245 words of font info for 129 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,11n,79p,1794b,444s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1811b,444s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texliv
@@ -562,10 +562,10 @@ share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/tim
 es/utmri8a.pfb>
-Output written on main.pdf (6 pages, 279238 bytes).
+Output written on main.pdf (6 pages, 279237 bytes).
 PDF statistics:
- 450 PDF objects out of 1000 (max. 8388607)
- 296 compressed objects within 3 object streams
- 66 named destinations out of 1000 (max. 500000)
+ 459 PDF objects out of 1000 (max. 8388607)
+ 304 compressed objects within 4 object streams
+ 68 named destinations out of 1000 (max. 500000)
  155 words of extra memory for PDF output out of 10000 (max. 10000000)
 
