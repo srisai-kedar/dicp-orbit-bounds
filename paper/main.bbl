@@ -181,11 +181,10 @@ S.~K. Kondavalasa and A.~Das, ``{DI-CP} analysis plans v2--v7 and selection
   records (version v3 of the pre-registration record),'' Zenodo,
   \url{https://doi.org/10.5281/zenodo.25042403}, 2026.
 
-\bibitem{archive2026}
-------, ``Storm-guarded conformal {TLE} error regions: complete archive of
-  plans v2--v11, amendments, code, results and git history (version v4 of the
-  pre-registration record),'' Zenodo,
-  \url{https://doi.org/10.5281/zenodo.25084873}, 2026.
+\bibitem{repo2026}
+------, ``dicp-orbit-bounds: analysis plans, amendments, code and result
+  reports,'' GitHub repository,
+  \url{https://github.com/srisai-kedar/dicp-orbit-bounds}, 2026.
 
 \bibitem{holm1979}
 S.~Holm, ``A simple sequentially rejective multiple test procedure,''
