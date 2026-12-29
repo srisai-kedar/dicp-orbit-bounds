@@ -94,19 +94,21 @@ if MODE == "reg":
             "t9": "$\\times$\\,$\\times$", "t10": "$\\times$\\,$\\times$"}
     pc = lambda r, m: f"{100 * r[f'storm|{m}']:.1f}" if f"storm|{m}" in r and np.isfinite(r[f"storm|{m}"]) else "--"
     gv = lambda r, m: (f"{r[f'gv|{m}']:.2f} [{r[f'gv_lo|{m}']:.2f}, {r[f'gv_hi|{m}']:.2f}]" if f"gv|{m}" in r and np.isfinite(r[f"gv|{m}"]) else "--")
+    CI = pd.read_csv("results/storm_block_ci.csv"); CI = CI[(CI.win == "storm") & (CI.what == f"{KG} - {KU}")].set_index("scope")
+    gain = lambda t: f"+{100 * CI.est[t]:.1f} [{100 * CI.lo[t]:.1f}, {100 * CI.hi[t]:.1f}]"   # evaluation/storm_block_ci.py
     L = []
     for t in TESTS[:8] + ["pooled1-8", "t9", "t10"]:
         r = S.loc[t]
         L.append(f"{NAME[t]} & {ORIG[t]} & " + f"{int(r.nstorm):,}".replace(",", "\\,") + " & "
-                 + " & ".join(pc(r, m) for m in (KU, KG, KF, DG, OG)) + " & " + " & ".join(gv(r, m) for m in (KF, DG, OG)) + "\\\\")
+                 + " & ".join([pc(r, KU), pc(r, KG), gain(t)] + [pc(r, m) for m in (KF, DG, OG)]) + " & " + " & ".join(gv(r, m) for m in (KF, DG, OG)) + "\\\\")
         if t in ("t8", "pooled1-8"): L.append("\\midrule")
     tex = r"""\begin{table*}[t]\centering
-\caption{Main results: storm-window coverage and volume of deployable $\alpha=0.10$ boxes. Tests 1--8: unified re-analysis (post hoc; one frozen method set and rule). Tests 9--10: pre-registered. Storm: windows with $K_p\ge5$. Volume: storm-window geometric-mean volume relative to the rolling guard on the Kp-lookup, 95\% satellite$\times$year cluster-bootstrap interval. Verdict: the pre-registered outcome of each test (coverage criterion, volume criterion), as locked at the time.}\label{tab:uni}
+\caption{Main results: storm-window coverage and volume of deployable $\alpha=0.10$ boxes. Tests 1--8: unified re-analysis (post hoc; one frozen method set and rule). Tests 9--10: pre-registered. Storm: windows with $K_p\ge5$. Volume: storm-window geometric-mean volume relative to the rolling guard on the Kp-lookup, 95\% satellite$\times$year cluster-bootstrap interval. Gain: guard minus no guard in points, 95\% storm-block interval. Verdict: the pre-registered outcome of each test (coverage criterion, volume criterion), as locked at the time.}\label{tab:uni}
 \scriptsize\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}llrrrrrrlll@{}}\toprule
- & & Storm & \multicolumn{5}{c}{Storm coverage (\%)} & \multicolumn{3}{c}{Storm volume / rolling guard}\\\cmidrule(lr){4-8}\cmidrule(l){9-11}
- & & fore- & \multicolumn{3}{c}{Kp-lookup} & Decay & DI-CP & Fixed & Decay & DI-CP\\\cmidrule(lr){4-6}
-Test & Verdict & casts & no guard & guard & fixed & guard & guard & inflation & lookup & \\\midrule
+\begin{tabular}{@{}llrrrlrrrlll@{}}\toprule
+ & & Storm & \multicolumn{6}{c}{Storm coverage (\%)} & \multicolumn{3}{c}{Storm volume / rolling guard}\\\cmidrule(lr){4-9}\cmidrule(l){10-12}
+ & & fore- & \multicolumn{4}{c}{Kp-lookup} & Decay & DI-CP & Fixed & Decay & DI-CP\\\cmidrule(lr){4-7}
+Test & Verdict & casts & no guard & guard & gain & fixed & guard & guard & inflation & lookup & \\\midrule
 """ + "\n".join(L) + r"""
 \bottomrule\end{tabular}\\[1pt]
 \parbox{\textwidth}{\scriptsize Guard: rolling storm guard (Sec.~\ref{sec:guard}); fixed: one inflation factor from calibration storms, never updated (post hoc in tests 1--9, registered in test 10). $^a$After amendment D1. $^b$After amendment F1. $^c$Primaries: guarded decay lookup and DI-CP. $^d$Primary: fixed inflation vs rolling guard (total volume 0.87$\times$).}
